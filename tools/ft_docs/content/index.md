@@ -1,6 +1,6 @@
 # Open Logic FT
 
-[![TRL 3](assets/images/trl-3.svg)](https://openspacehdl.org/trl/)
+[![TRL 4](assets/images/trl-4.svg)](https://openspacehdl.org/trl/)
 
 Open Logic FT is the fault-tolerant fork of [Open Logic](https://github.com/open-logic/open-logic), the VHDL standard
 library of FPGA building blocks. It adds the _ft_ area: building blocks for designs in radiation environments such as
@@ -83,14 +83,38 @@ of the entities changed since the previous tag also pass in QuestaSim, with and 
 
 ## Technology readiness
 
-The ft entities are at **TRL 3**: fully verified by simulation (including the injected errors and upsets described
-above), not yet tested on hardware, no flight heritage. This also applies to the ft entities that are already part
-of Open Logic. The [TRL page](https://openspacehdl.org/trl/) explains what the levels mean for an IP core.
+The ft entities that ran in the reference system of the hardware test below are at **TRL 4** (tested on hardware in
+the laboratory) for the functions that the test exercised; the other entities and functions are at **TRL 3**: fully
+verified by simulation (including the injected errors and upsets described above). The fork has no flight heritage.
+The [TRL page](https://openspacehdl.org/trl/) explains what the levels mean for an IP core.
+
+Evidence: hardware test of the Open Space HDL reference system spfi_compress on the AMD VCK190 evaluation kit (Versal
+AI Core XCVC1902), 2026-11-25, with the fork at tag `4.8.0-ft.2`: 23 of 23 test cases passed against a commercial
+SpaceFibre interface; the device image met every timing constraint (worst negative slack 0.529 ns at the system clock
+of 150 MHz). The entities ran inside the system and inside the cores OpenFibre, OpenRMAP, OpenSPP and OpenCompact;
+errors were injected through the error injection inputs of the cores, which drive those of the ft entities. The
+system's hardware test plan and report are the evidence.
+
+| Entity | Exercised on hardware (TRL 4) | Not exercised on hardware |
+| --- | --- | --- |
+| [olo_ft_fifo_sync](doc/ft/olo_ft_fifo_sync.md) | Data path; single error correction, double error detection and counting in the FIFOs of OpenFibre, OpenRMAP and OpenSPP | Correction in the FIFOs of the system and of OpenCompact (no injection path) |
+| [olo_ft_fifo_async](doc/ft/olo_ft_fifo_async.md) with `SyncTmr_g` | Data path of the clock domain crossings of OpenFibre between the lane clock and the system clock; error correction | Voting of the triplicated synchronizers (not observable) |
+| [olo_ft_fifo_packet](doc/ft/olo_ft_fifo_packet.md) | Data path; error correction in OpenFibre and OpenSPP | |
+| [olo_ft_ram_sdp_scrub](doc/ft/olo_ft_ram_sdp_scrub.md) | Data path; repair counted by the scrubber (OpenFibre, OpenSPP) | |
+| [olo_ft_ram_sdp](doc/ft/olo_ft_ram_sdp.md) | Data path in the memories of OpenCompact: every compressed image equal to the model | Correction (no injection path) |
+| [olo_ft_axi_master_full](doc/ft/olo_ft_axi_master_full.md) | Every RMAP command of OpenRMAP; an error response | |
+| [olo_ft_reset_ctrl_axi](doc/ft/olo_ft_reset_ctrl_axi.md) | The command, the ignored writes, `BUSY` and `COUNT` | A command during a running reset and during the system reset |
+| [olo_ft_ecc_monitor](doc/ft/olo_ft_ecc_monitor.md) | Counters and channel select inside OpenFibre (9 channels), OpenRMAP (3) and OpenSPP (8) | Sticky double error flag, interrupts |
+| [olo_ft_ecc_monitor_axi](doc/ft/olo_ft_ecc_monitor_axi.md) | `INFO`, `IRQ_ENA`, the counters read 0 and clear | Counting of errors (no injection path), interrupt |
+| `olo_base_cc_*`, [olo_base_reset_gen](doc/base/olo_base_reset_gen.md), [olo_intf_sync](doc/intf/olo_intf_sync.md) with `SyncTmr_g` | Used by every test case (OpenFibre and its transceiver adapter, the top level) | Voting of the triplicated synchronizers (not observable) |
+
+The other entities of the fork (among them `olo_ft_ram_sp`, `olo_ft_ram_tdp`, `olo_ft_ram_sp_scrub`,
+`olo_ft_delay`, `olo_ft_delay_cfg`, `olo_ft_axi_master_simple`, the Reed-Solomon codec and the CAN controller) and the
+voting of the triplicated synchronizers are verified by simulation only.
 
 | Next level | What is needed | State |
 | --- | --- | --- |
-| TRL 4 | The ft entities in operation inside a reference system of the family on an evaluation board; errors injected through the error injection inputs on hardware, scrubbers running; hardware test report | Open |
-| TRL 5 | Single-event effects test (beam test) on a radiation-tolerant FPGA that confirms the effectiveness of ECC, scrubbing and TMR and quantifies the error rates | Open |
+| TRL 5 | Radiation-tolerant target FPGA; single-event effects test (heavy-ion or proton beam) with the entities in operation that confirms the effectiveness of ECC, scrubbing and TMR and quantifies the error rates (ECSS-E-HB-11A, Annex B, Table B-1); operation over the temperature range | Open |
 
 ## Used by
 
