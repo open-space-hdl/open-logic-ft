@@ -48,7 +48,7 @@ jobs:
       - name: Setup GHDL
         uses: ghdl/setup-ghdl@v1
         with:
-          version: latest
+          version: v6.0.0
           backend: mcode
       #Run Simulation: all tests of the area. --minimal only limits the compilation to the files the tests of the
       #area need (the ft area compiles all), so the five jobs together are the full regression of the library.
