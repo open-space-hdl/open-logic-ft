@@ -61,6 +61,7 @@ Packages with type declarations and functions used in _Open Logic_ internally or
 | [olo_base_pkg_string](./base/olo_base_pkg_string.md)       | String functions (e.g. _toLower_)                            |
 | [olo_base_pkg_crc](./base/olo_base_pkg_crc.md)             | Crc Settings definitions (e.g. _Crc8_DvbS2_c_)               |
 | [olo_base_pkg_gf](./base/olo_base_pkg_gf.md)               | Galois field GF(2^m) arithmetic and Reed-Solomon code tables (e.g. _gfMult_) |
+| [olo_base_pkg_tmr](./base/olo_base_pkg_tmr.md)             | Majority voters of the local TMR of registers (e.g. _majority_) |
 | [olo_base_pkg_attribute](./base/olo_base_pkg_attribute.md) | Definition of synthesis attributes for different tools. **For internal use within Open Logic only** |
 
 ### Clock Crossings (_olo_base_cc_\<...\>_)
