@@ -22,7 +22,6 @@ library ieee;
     use ieee.std_logic_1164.all;
     use ieee.numeric_std.all;
     use ieee.math_real.all;
-    use ieee.std_logic_misc.all;
 
 library work;
     use work.olo_base_pkg_math.all;
@@ -98,7 +97,7 @@ begin
 
             -- Output transaction
             Out_Valid_v  := '0';
-            IsLastBeat_v := or_reduce(r.LastChunk(OutChunks_c - 1 downto 0));
+            IsLastBeat_v := or r.LastChunk(OutChunks_c - 1 downto 0);
             if (r.ChunkCnt >= OutChunks_c) or (IsLastBeat_v = '1') then
                 Out_Valid_v := '1';
             end if;
