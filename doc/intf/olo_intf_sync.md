@@ -43,6 +43,9 @@ Automatic constraining currently only works for verilog only since 2024.2.
 | RstLevel_g   | std_logic | '0'     | Value to set the synchronizer registers to upon reset. <br />Usually this does not play any role but if the value does not match the idle-state of the synchronized signal, a pulse is observed in the first two clock cycles after reset. This can be avoided by setting _RstLevel_g_ to the idle-state of the signals synchronized. |
 | SyncStages_g | positive  | 2       | Number of synchronization stages. <br />Range: 2 ... 4       |
 | SyncTmr_g    | boolean   | false   | Implement every synchronizer as three chains with a majority voter, see [clock-crossing principles](../base/clock_crossing_principles.md#triplicated-synchronizers) |
+| AsyncReset_g | boolean   | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](../base/reset_and_tmr.md) |
+| ResetAll_g   | boolean   | false   | Reset of every register. No effect: this entity resets every register in any case. |
+| Tmr_g        | boolean   | false   | **true**: local TMR. Same as _SyncTmr_g_ = true: three synchronizer chains with a majority voter after the last stage. |
 
 ## Interfaces
 

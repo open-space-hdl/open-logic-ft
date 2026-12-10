@@ -32,6 +32,9 @@ _olo_base_pl_stage_ is used for two main cases:
 | Width_g    | positive | -       | Number of bits per FIFO entry (word-width)                   |
 | Stages_g   | natural  | 1       | Number of register stages to implement                       |
 | UseReady_g | boolean  | true    | Support for backpressure only is implemented if this generic is set to _true_ |
+| AsyncReset_g | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](./reset_and_tmr.md) |
+| ResetAll_g | boolean  | false   | **false**: only registers that hold state are reset<br>**true**: the data registers are reset as well (_Out_Data_ is zero after reset). |
+| Tmr_g      | boolean  | false   | **true**: local TMR. Every register three times with a majority voter. |
 
 ## Interfaces
 

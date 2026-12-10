@@ -33,6 +33,14 @@ Users must therefore:
 - Verify in the synthesis report that TMR was actually applied (and that no storage intended to be TMR protected,
   e.g. small register-based FIFOs, was inferred as a RAM primitive).
 
+As an alternative to the TMR of the synthesis tool, the _ft_ entities [olo_ft_fifo_sync](./olo_ft_fifo_sync.md),
+[olo_ft_ram_sp](./olo_ft_ram_sp.md), [olo_ft_ram_sp_scrub](./olo_ft_ram_sp_scrub.md),
+[olo_ft_ecc_encode](./olo_ft_ecc_encode.md), [olo_ft_ecc_decode](./olo_ft_ecc_decode.md) and
+[olo_ft_ecc_monitor](./olo_ft_ecc_monitor.md), and the _base_, _axi_ and _intf_ entities they build on, triplicate
+their registers in the source code with the generic _Tmr_g_ (local TMR with majority voters). The memories stay
+protected by ECC. The same entities offer an asynchronous reset (_AsyncReset_g_) and the reset of all registers
+(_ResetAll_g_). See [Reset Style and Local TMR](../base/reset_and_tmr.md).
+
 ## SECDED Hamming Code
 
 All ECC-protected entities in the _ft_ area use the same **SECDED** (Single Error Correction, Double Error

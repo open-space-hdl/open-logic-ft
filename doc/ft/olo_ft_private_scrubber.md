@@ -54,6 +54,9 @@ For background on the SECDED scheme and the meaning of the ECC flags, see
 | SinglePortRam_g    | boolean  | false   | When `true`, the scrubber also drives the collapsed single-port address _Ram_Addr_ for [olo_ft_ram_sp_scrub](./olo_ft_ram_sp_scrub.md). Leave `false` (default) for the dual-port wrapper, which maps _Ram_Wr_Addr_ / _Ram_Rd_Addr_ 1:1 onto the RAM and ignores _Ram_Addr_. |
 | ScrubClkHz_g       | real     | -       | Frequency of _Clk_ in Hz, used **only** to size the optional pacer. Set it to the actual clock frequency; must be >= 1000.0 when the pacer is enabled (_ScrubPeriod_g_ > 0.0), and is ignored when free-running. |
 | ScrubPeriod_g      | real     | 0.0     | Pacer period in seconds: one full scrub pass is started every _ScrubPeriod_g_ seconds (1 ms granularity). `0.0` (default) disables the pacer and leaves the scrubber free-running; any value > 0.0 enables it. |
+| AsyncReset_g       | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](../base/reset_and_tmr.md) |
+| ResetAll_g         | boolean  | false   | **false**: only registers that hold state are reset<br>**true**: the write-back data, the decoder flags and the wait counter are reset as well |
+| Tmr_g              | boolean  | false   | **true**: local TMR. Every register (also of the pacer) three times with a majority voter. |
 
 ## Interfaces
 

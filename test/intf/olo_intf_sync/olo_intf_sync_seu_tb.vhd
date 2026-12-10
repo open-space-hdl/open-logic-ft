@@ -28,8 +28,10 @@ library olo;
 -- vunit: run_all_in_same_sim
 entity olo_intf_sync_seu_tb is
     generic (
-        runner_cfg : string;
-        SyncTmr_g  : boolean := true
+        runner_cfg   : string;
+        SyncTmr_g    : boolean := true;
+        Tmr_g        : boolean := false;
+        AsyncReset_g : boolean := false
     );
 end entity;
 
@@ -39,7 +41,8 @@ architecture sim of olo_intf_sync_seu_tb is
     -- Constants
     -----------------------------------------------------------------------------------------------
     constant DataWidth_c : integer := 2;
-    constant Chains_c    : integer := choose(SyncTmr_g, 3, 1);
+    constant Triple_c    : boolean := SyncTmr_g or Tmr_g; -- Tmr_g triplicates the chains as SyncTmr_g
+    constant Chains_c    : integer := choose(Triple_c, 3, 1);
 
     -----------------------------------------------------------------------------------------------
     -- TB Defnitions
@@ -92,8 +95,10 @@ begin
     -----------------------------------------------------------------------------------------------
     i_dut : entity olo.olo_intf_sync
         generic map (
-            Width_g   => DataWidth_c,
-            SyncTmr_g => SyncTmr_g
+            Width_g      => DataWidth_c,
+            SyncTmr_g    => SyncTmr_g,
+            Tmr_g        => Tmr_g,
+            AsyncReset_g => AsyncReset_g
         )
         port map (
             Clk       => Clk,
@@ -136,7 +141,7 @@ begin
                     upset(oneChain(c), UpsetChains, UpsetReq);
                 end loop;
 
-                if SyncTmr_g then
+                if Triple_c then
                     check_equal(OutChanges, Changes_v, "Single upset visible on the output");
                 else
                     -- Without triplication, the upset is visible (validates the injection)
@@ -146,7 +151,7 @@ begin
 
             -- Two upsets at the same time are visible (validates the injection into every chain)
             elsif run("Seu-Double") then
-                if SyncTmr_g then
+                if Triple_c then
                     DataAsync <= "10";
                     wait for 10 * Clk_Period_c;
                     Changes_v := OutChanges;
@@ -160,7 +165,7 @@ begin
             -- Levels of two clock cycles: one chain sees the change one cycle late (skew) and a second chain is upset
             -- back to the old value in the same cycle. Every change must still appear exactly once.
             elsif run("Seu-SkewAndUpset") then
-                if SyncTmr_g then
+                if Triple_c then
                     wait until rising_edge(Clk);
                     Changes_v := OutChanges;
 
@@ -217,7 +222,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- Upset injection, chains 1 and 2
     -----------------------------------------------------------------------------------------------
-    g_tmr : if SyncTmr_g generate
+    g_tmr : if Triple_c generate
 
         g_chain : for c in 1 to 2 generate
 

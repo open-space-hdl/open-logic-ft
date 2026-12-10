@@ -29,10 +29,13 @@ library olo;
 -- vunit: run_all_in_same_sim
 entity olo_ft_ecc_decode_tb is
     generic (
-        runner_cfg : string;
-        Width_g    : positive range 5 to 128 := 32;
-        Pipeline_g : natural  range 0 to 2   := 0;
-        Stalling_g : boolean                 := false
+        runner_cfg   : string;
+        Width_g      : positive range 5 to 128 := 32;
+        Pipeline_g   : natural  range 0 to 2   := 0;
+        Stalling_g   : boolean                 := false;
+        AsyncReset_g : boolean                 := false;
+        ResetAll_g   : boolean                 := false;
+        Tmr_g        : boolean                 := false
     );
 end entity;
 
@@ -238,6 +241,38 @@ begin
                     '0', '0',
                     "latch cleared after first beat");
 
+            -- A reset between two clock edges clears the output register at once (AsyncReset_g) or at the next clock
+            -- edge; a reset clears the injection latch
+            elsif run("ResetStyle") then
+                if Pipeline_g > 0 then
+                    -- A data word waits at the output (nothing is expected by the slave)
+                    push_axi_stream(net, AxisMaster_c, eccEncode(toUslv(16#5A#, Width_g)));
+                    wait until falling_edge(Clk) and Out_Valid = '1';
+                    Rst <= '1';
+                    wait for 0.25 * ClkPeriod_c;
+                    if AsyncReset_g then
+                        check_equal(Out_Valid, '0', "Out_Valid not reset before the clock edge (asynchronous)");
+                    else
+                        check_equal(Out_Valid, '1', "Out_Valid reset before the clock edge (synchronous)");
+                    end if;
+                    wait until rising_edge(Clk);
+                    wait for 0.25 * ClkPeriod_c;
+                    check_equal(Out_Valid, '0', "Out_Valid not reset after the clock edge");
+                    Rst <= '0';
+                end if;
+
+                -- Pattern latched before a reset
+                wait until falling_edge(Clk);
+                ErrInj_BitFlip <= setBits(2, CodewordWidth_c);
+                ErrInj_Valid   <= '1';
+                wait until falling_edge(Clk);
+                ErrInj_Valid   <= '0';
+                Rst            <= '1';
+                wait until falling_edge(Clk);
+                Rst            <= '0';
+                pushExpect(net, toUslv(16#5A#, Width_g), NoFlip_c, NoFlip_c, '0', '0',
+                    "latched pattern not cleared by the reset");
+
             end if;
 
             wait_until_idle(net, as_sync(AxisMaster_c));
@@ -261,8 +296,11 @@ begin
     -----------------------------------------------------------------------------------------------
     i_dut : entity olo.olo_ft_ecc_decode
         generic map (
-            Width_g    => Width_g,
-            Pipeline_g => Pipeline_g
+            Width_g      => Width_g,
+            Pipeline_g   => Pipeline_g,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk            => Clk,

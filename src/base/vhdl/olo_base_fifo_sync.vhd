@@ -25,6 +25,8 @@ library ieee;
 
 library work;
     use work.olo_base_pkg_math.all;
+    use work.olo_base_pkg_attribute.all;
+    use work.olo_base_pkg_tmr.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -39,7 +41,10 @@ entity olo_base_fifo_sync is
         AlmEmptyLevel_g : natural   := 0;
         RamStyle_g      : string    := "auto";
         RamBehavior_g   : string    := "RBW";
-        ReadyRstState_g : std_logic := '1'
+        ReadyRstState_g : std_logic := '1';
+        AsyncReset_g    : boolean   := false;
+        ResetAll_g      : boolean   := false;
+        Tmr_g           : boolean   := false
     );
     port (
         -- Control Ports
@@ -76,6 +81,16 @@ architecture rtl of olo_base_fifo_sync is
         WrAddr  : std_logic_vector(log2ceil(Depth_g) - 1 downto 0);
         RdAddr  : std_logic_vector(log2ceil(Depth_g) - 1 downto 0);
     end record;
+
+    -- Reset value of every register
+    constant TwoProcessRst_c : TwoProcess_r := (
+        WrLevel => (others => '0'),
+        RdLevel => (others => '0'),
+        RdUp    => '0',
+        WrDown  => '0',
+        WrAddr  => (others => '0'),
+        RdAddr  => (others => '0')
+    );
 
     signal r, r_next : TwoProcess_r;
 
@@ -168,21 +183,80 @@ begin
     Out_Level <= r.RdLevel;
     In_Level  <= r.WrLevel;
 
-    p_seq : process (Clk) is
-    begin
-        if rising_edge(Clk) then
-            r <= r_next;
-            if Rst = '1' then
-                r.WrLevel <= (others => '0');
-                r.RdLevel <= (others => '0');
-                r.RdUp    <= '0';
-                r.WrDown  <= '0';
-                r.WrAddr  <= (others => '0');
-                r.RdAddr  <= (others => '0');
-            end if;
-        end if;
-    end process;
+    -- *** Sequential Process ***
+    -- Every register is reset, so ResetAll_g has no effect.
+    g_reg : if not Tmr_g generate
 
+        p_seq : process (Clk, Rst) is
+        begin
+            if AsyncReset_g and Rst = '1' then
+                r <= TwoProcessRst_c;
+            elsif rising_edge(Clk) then
+                r <= r_next;
+                if not AsyncReset_g and Rst = '1' then
+                    r <= TwoProcessRst_c;
+                end if;
+            end if;
+        end process;
+
+    end generate;
+
+    -- *** Sequential Process, local TMR ***
+    -- Three copies of the registers, each loading the next value computed from the voted value
+    g_reg_tmr : if Tmr_g generate
+
+        type TwoProcessTmr_t is array (0 to 2) of TwoProcess_r;
+
+        function majority (a, b, c : TwoProcess_r) return TwoProcess_r is
+        begin
+            return (
+                WrLevel => majority(a.WrLevel, b.WrLevel, c.WrLevel),
+                RdLevel => majority(a.RdLevel, b.RdLevel, c.RdLevel),
+                RdUp    => majority(a.RdUp, b.RdUp, c.RdUp),
+                WrDown  => majority(a.WrDown, b.WrDown, c.WrDown),
+                WrAddr  => majority(a.WrAddr, b.WrAddr, c.WrAddr),
+                RdAddr  => majority(a.RdAddr, b.RdAddr, c.RdAddr)
+            );
+        end function;
+
+        signal RegCopies : TwoProcessTmr_t;
+
+        -- Synthesis attributes - keep the copies apart, no automatic TMR of the copies
+        attribute syn_preserve of RegCopies     : signal is SynPreserve_SuppressChanges_c;
+        attribute dont_touch of RegCopies       : signal is DontTouch_SuppressChanges_c;
+        attribute preserve of RegCopies         : signal is Preserve_SuppressChanges_c;
+        attribute dont_merge of RegCopies       : signal is DontMerge_SuppressChanges_c;
+        attribute syn_radhardlevel of RegCopies : signal is SynRadhardlevel_None_c;
+
+    begin
+
+        g_copy : for i in 0 to 2 generate
+            -- Reset of the copy (own net, so that a testbench can upset a single copy)
+            signal CopyRst : std_logic;
+        begin
+
+            CopyRst <= Rst;
+
+            p_seq : process (Clk, CopyRst) is
+            begin
+                if AsyncReset_g and CopyRst = '1' then
+                    RegCopies(i) <= TwoProcessRst_c;
+                elsif rising_edge(Clk) then
+                    RegCopies(i) <= r_next;
+                    if not AsyncReset_g and CopyRst = '1' then
+                        RegCopies(i) <= TwoProcessRst_c;
+                    end if;
+                end if;
+            end process;
+
+        end generate;
+
+        r <= majority(RegCopies(0), RegCopies(1), RegCopies(2));
+
+    end generate;
+
+    -- The RAM has no register that the reset and TMR generics change here: its read data registers are memory and
+    -- Rd_Valid is not used (its register is removed by synthesis).
     i_ram : entity work.olo_base_ram_sdp
         generic map (
             Depth_g         => Depth_g,

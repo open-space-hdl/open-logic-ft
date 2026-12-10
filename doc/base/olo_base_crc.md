@@ -38,6 +38,9 @@ many commonly used CRCs are listed.
 | ByteOrder_g     | string           | "NONE"      | This generic allows byte-wise processing of the input if required.<br />"NONE" - No byte-wise processing, the whole input is interpreted as one word<br />"MSB_FIRST" - Most significant byte of the input is shifted into the LFSR first. <br />"LSB_FIRST" -  Least significant byte of the input is shifted into the LFSR first. <br />For any other values than "NONE" the setting of _BitOrder_g_ is applied to the ordering of bits within each byte.<br>**Note:** Other values than "NONE" are only allowed if _DataWidth_g_ is a multiple of 8 |
 | BitflipOutput_g | boolean          | false       | If set to _true_ the LFSR content is bit-flipped (MSB to LSB and vice-versa) for output through _Out_Crc_. |
 | XorOutput_g     | std_logic_vector | all '0'     | XOR mask to apply to the output. This is required for certain standards according to [crccalc.com](https://crccalc.com). <br> The XOR mask is applied after bitflip in case of _BitFlipOutput_g=true_. |
+| AsyncReset_g    | boolean          | false       | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](./reset_and_tmr.md) |
+| ResetAll_g      | boolean          | false       | Reset of every register. No effect: this entity resets every register in any case. |
+| Tmr_g           | boolean          | false       | **true**: local TMR. Every register three times with a majority voter. |
 
 **Note:** For cases where no exact protocol specification must be followed (for user defined protocols) it is suggested
 to leave the following generics on their default value. These generics are only used to match exact protocol

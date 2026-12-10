@@ -29,7 +29,10 @@ entity olo_ft_ram_sp_tb is
         Width_g        : positive range 5 to 128 := 32;
         RamBehavior_g  : string                  := "RBW";
         RamRdLatency_g : positive range 1 to 2   := 1;
-        EccPipeline_g  : natural range 0 to 2    := 0
+        EccPipeline_g  : natural range 0 to 2    := 0;
+        AsyncReset_g   : boolean                 := false;
+        ResetAll_g     : boolean                 := false;
+        Tmr_g          : boolean                 := false
     );
 end entity;
 
@@ -158,7 +161,10 @@ begin
             Width_g        => Width_g,
             RamBehavior_g  => RamBehavior_g,
             RamRdLatency_g => RamRdLatency_g,
-            EccPipeline_g  => EccPipeline_g
+            EccPipeline_g  => EccPipeline_g,
+            AsyncReset_g   => AsyncReset_g,
+            ResetAll_g     => ResetAll_g,
+            Tmr_g          => Tmr_g
         )
         port map (
             Clk            => Clk,
@@ -360,6 +366,25 @@ begin
                 check_equal(RdValid, '0', "RdValid pulse is one cycle wide");
 
                 RdEna <= '1';
+
+            -- A reset between two clock edges clears the read valid pipeline at once (AsyncReset_g) or at the next
+            -- clock edge
+            elsif run("ResetStyle") then
+                RdEna <= '1';
+                wait for (RamRdLatency_g + EccPipeline_g + 2) * ClkPeriod_c;
+                wait until falling_edge(Clk);
+                check_equal(RdValid, '1', "RdValid before reset");
+                Rst   <= '1';
+                wait for 0.25 * ClkPeriod_c;
+                if AsyncReset_g then
+                    check_equal(RdValid, '0', "RdValid not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(RdValid, '1', "RdValid reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClkPeriod_c;
+                check_equal(RdValid, '0', "RdValid not reset after the clock edge");
+                Rst <= '0';
 
             end if;
 

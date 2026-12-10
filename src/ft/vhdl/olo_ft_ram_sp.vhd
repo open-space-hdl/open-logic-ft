@@ -38,7 +38,10 @@ entity olo_ft_ram_sp is
         RamRdLatency_g : positive             := 1;
         RamStyle_g     : string               := "auto";
         RamBehavior_g  : string               := "RBW";
-        EccPipeline_g  : natural range 0 to 2 := 0
+        EccPipeline_g  : natural range 0 to 2 := 0;
+        AsyncReset_g   : boolean              := false;
+        ResetAll_g     : boolean              := false;
+        Tmr_g          : boolean              := false
     );
     port (
         -- Clock and Reset
@@ -75,9 +78,12 @@ begin
     -- Encode write data
     i_enc : entity work.olo_ft_ecc_encode
         generic map (
-            Width_g    => Width_g,
-            Pipeline_g => 0,
-            UseReady_g => false
+            Width_g      => Width_g,
+            Pipeline_g   => 0,
+            UseReady_g   => false,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk            => Clk,
@@ -99,7 +105,10 @@ begin
             Width_g       => CodewordWidth_c,
             RdLatency_g   => RamRdLatency_g,
             RamStyle_g    => RamStyle_g,
-            RamBehavior_g => RamBehavior_g
+            RamBehavior_g => RamBehavior_g,
+            AsyncReset_g  => AsyncReset_g,
+            ResetAll_g    => ResetAll_g,
+            Tmr_g         => Tmr_g
         )
         port map (
             Clk     => Clk,
@@ -115,9 +124,12 @@ begin
     -- Decode read data (with optional pipeline)
     i_dec : entity work.olo_ft_ecc_decode
         generic map (
-            Width_g    => Width_g,
-            Pipeline_g => EccPipeline_g,
-            UseReady_g => false
+            Width_g      => Width_g,
+            Pipeline_g   => EccPipeline_g,
+            UseReady_g   => false,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk            => Clk,

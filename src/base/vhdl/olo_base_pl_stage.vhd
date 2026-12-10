@@ -32,9 +32,12 @@ library ieee;
 ---------------------------------------------------------------------------------------------------
 entity olo_base_pl_stage is
     generic (
-        Width_g     : positive;
-        UseReady_g  : boolean := true;
-        Stages_g    : natural := 1
+        Width_g      : positive;
+        UseReady_g   : boolean := true;
+        Stages_g     : natural := 1;
+        AsyncReset_g : boolean := false;
+        ResetAll_g   : boolean := false;
+        Tmr_g        : boolean := false
     );
     port (
         -- Control Ports
@@ -59,8 +62,11 @@ architecture rtl of olo_base_pl_stage is
     -- Single Stage Entity forward-declaration (defined later in this file)
     component olo_private_pl_stage_single is
         generic (
-            Width_g     : positive;
-            UseReady_g  : boolean   := true
+            Width_g      : positive;
+            UseReady_g   : boolean := true;
+            AsyncReset_g : boolean := false;
+            ResetAll_g   : boolean := false;
+            Tmr_g        : boolean := false
         );
         port (
             Clk         : in    std_logic;
@@ -95,8 +101,11 @@ begin
             -- Signle pipeline stage instance
             i_stg : component olo_private_pl_stage_single
                 generic map (
-                    Width_g    => Width_g,
-                    UseReady_g => UseReady_g
+                    Width_g      => Width_g,
+                    UseReady_g   => UseReady_g,
+                    AsyncReset_g => AsyncReset_g,
+                    ResetAll_g   => ResetAll_g,
+                    Tmr_g        => Tmr_g
                 )
                 port map (
                     Clk       => Clk,
@@ -136,14 +145,18 @@ library ieee;
 
 library work;
     use work.olo_base_pkg_attribute.all;
+    use work.olo_base_pkg_tmr.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Single Stage Entity
 ---------------------------------------------------------------------------------------------------
 entity olo_private_pl_stage_single is
     generic (
-        Width_g     : positive;
-        UseReady_g  : boolean := true
+        Width_g      : positive;
+        UseReady_g   : boolean := true;
+        AsyncReset_g : boolean := false;
+        ResetAll_g   : boolean := false;
+        Tmr_g        : boolean := false
     );
     port (
         -- Control Ports
@@ -173,6 +186,15 @@ architecture rtl of olo_private_pl_stage_single is
         DataShadVld : std_logic;
         In_Ready    : std_logic;
     end record;
+
+    -- Reset value of every register
+    constant TwoProcessRst_c : TwoProcess_r := (
+        DataMain    => (others => '0'),
+        DataMainVld => '0',
+        DataShad    => (others => '0'),
+        DataShadVld => '0',
+        In_Ready    => '1'
+    );
 
     signal r, r_next : TwoProcess_r;
 
@@ -226,17 +248,80 @@ begin
         Out_Valid <= r.DataMainVld;
         Out_Data  <= r.DataMain;
 
-        p_seq : process (Clk) is
-        begin
-            if rising_edge(Clk) then
-                r <= r_next;
-                if Rst = '1' then
-                    r.DataMainVld <= '0';
-                    r.DataShadVld <= '0';
-                    r.In_Ready    <= '1';
+        -- Single set of registers
+        g_reg : if not Tmr_g generate
+
+            p_seq : process (Clk, Rst) is
+            begin
+                if AsyncReset_g and Rst = '1' then
+                    r <= TwoProcessRst_c;
+                elsif rising_edge(Clk) then
+                    r <= r_next;
+                    if not AsyncReset_g and Rst = '1' then
+                        if ResetAll_g then
+                            r <= TwoProcessRst_c;
+                        else
+                            r.DataMainVld <= '0';
+                            r.DataShadVld <= '0';
+                            r.In_Ready    <= '1';
+                        end if;
+                    end if;
                 end if;
-            end if;
-        end process;
+            end process;
+
+        end generate;
+
+        -- Local TMR: three copies of the registers, each loading the next value computed from the voted value
+        g_reg_tmr : if Tmr_g generate
+
+            type TwoProcessTmr_t is array (0 to 2) of TwoProcess_r;
+
+            function majority (a, b, c : TwoProcess_r) return TwoProcess_r is
+            begin
+                return (
+                    DataMain    => majority(a.DataMain, b.DataMain, c.DataMain),
+                    DataMainVld => majority(a.DataMainVld, b.DataMainVld, c.DataMainVld),
+                    DataShad    => majority(a.DataShad, b.DataShad, c.DataShad),
+                    DataShadVld => majority(a.DataShadVld, b.DataShadVld, c.DataShadVld),
+                    In_Ready    => majority(a.In_Ready, b.In_Ready, c.In_Ready)
+                );
+            end function;
+
+            signal RegCopies : TwoProcessTmr_t;
+
+            -- Synthesis attributes - keep the copies apart, no automatic TMR of the copies
+            attribute syn_preserve of RegCopies     : signal is SynPreserve_SuppressChanges_c;
+            attribute dont_touch of RegCopies       : signal is DontTouch_SuppressChanges_c;
+            attribute preserve of RegCopies         : signal is Preserve_SuppressChanges_c;
+            attribute dont_merge of RegCopies       : signal is DontMerge_SuppressChanges_c;
+            attribute syn_radhardlevel of RegCopies : signal is SynRadhardlevel_None_c;
+
+        begin
+
+            g_copy : for i in 0 to 2 generate
+                -- Reset of the copy (own net, so that a testbench can upset a single copy)
+                signal CopyRst : std_logic;
+            begin
+
+                CopyRst <= Rst;
+
+                p_seq : process (Clk, CopyRst) is
+                begin
+                    if AsyncReset_g and CopyRst = '1' then
+                        RegCopies(i) <= TwoProcessRst_c;
+                    elsif rising_edge(Clk) then
+                        RegCopies(i) <= r_next;
+                        if not AsyncReset_g and CopyRst = '1' then
+                            RegCopies(i) <= TwoProcessRst_c;
+                        end if;
+                    end if;
+                end process;
+
+            end generate;
+
+            r <= majority(RegCopies(0), RegCopies(1), RegCopies(2));
+
+        end generate;
 
     end generate;
 
@@ -267,16 +352,85 @@ begin
 
     begin
 
-        p_stg : process (Clk) is
-        begin
-            if rising_edge(Clk) then
-                DataReg <= In_Data;
-                VldReg  <= In_Valid;
-                if Rst = '1' then
-                    VldReg <= '0';
+        -- Single set of registers
+        g_reg : if not Tmr_g generate
+
+            p_stg : process (Clk, Rst) is
+            begin
+                if AsyncReset_g and Rst = '1' then
+                    DataReg <= (others => '0');
+                    VldReg  <= '0';
+                elsif rising_edge(Clk) then
+                    DataReg <= In_Data;
+                    VldReg  <= In_Valid;
+                    if not AsyncReset_g and Rst = '1' then
+                        VldReg <= '0';
+                        if ResetAll_g then
+                            DataReg <= (others => '0');
+                        end if;
+                    end if;
                 end if;
-            end if;
-        end process;
+            end process;
+
+        end generate;
+
+        -- Local TMR: three copies of the registers, DataReg and VldReg are the voted values
+        g_reg_tmr : if Tmr_g generate
+
+            type DataCopies_t is array (0 to 2) of std_logic_vector(Width_g-1 downto 0);
+
+            signal VldCopies  : std_logic_vector(0 to 2);
+            signal DataCopies : DataCopies_t;
+
+            -- Synthesis attributes - suppress shift register extraction
+            attribute shreg_extract of VldCopies  : signal is ShregExtract_SuppressExtraction_c;
+            attribute shreg_extract of DataCopies : signal is ShregExtract_SuppressExtraction_c;
+
+            attribute syn_srlstyle of VldCopies  : signal is SynSrlstyle_FlipFlops_c;
+            attribute syn_srlstyle of DataCopies : signal is SynSrlstyle_FlipFlops_c;
+
+            -- Synthesis attributes - keep the copies apart, no automatic TMR of the copies
+            attribute syn_preserve of VldCopies      : signal is SynPreserve_SuppressChanges_c;
+            attribute syn_preserve of DataCopies     : signal is SynPreserve_SuppressChanges_c;
+            attribute dont_touch of VldCopies        : signal is DontTouch_SuppressChanges_c;
+            attribute dont_touch of DataCopies       : signal is DontTouch_SuppressChanges_c;
+            attribute preserve of VldCopies          : signal is Preserve_SuppressChanges_c;
+            attribute preserve of DataCopies         : signal is Preserve_SuppressChanges_c;
+            attribute dont_merge of VldCopies        : signal is DontMerge_SuppressChanges_c;
+            attribute dont_merge of DataCopies       : signal is DontMerge_SuppressChanges_c;
+            attribute syn_radhardlevel of VldCopies  : signal is SynRadhardlevel_None_c;
+            attribute syn_radhardlevel of DataCopies : signal is SynRadhardlevel_None_c;
+
+        begin
+
+            g_copy : for i in 0 to 2 generate
+                -- Reset of the copy (own net, so that a testbench can upset a single copy)
+                signal CopyRst : std_logic;
+            begin
+
+                CopyRst <= Rst;
+
+                p_stg : process (Clk, CopyRst) is
+                begin
+                    if AsyncReset_g and CopyRst = '1' then
+                        DataCopies(i) <= (others => '0');
+                        VldCopies(i)  <= '0';
+                    elsif rising_edge(Clk) then
+                        DataCopies(i) <= In_Data;
+                        VldCopies(i)  <= In_Valid;
+                        if not AsyncReset_g and CopyRst = '1' then
+                            DataCopies(i) <= (others => '0');
+                            VldCopies(i)  <= '0';
+                        end if;
+                    end if;
+                end process;
+
+            end generate;
+
+            DataReg <= majority(DataCopies(0), DataCopies(1), DataCopies(2));
+            VldReg  <= majority(VldCopies(0), VldCopies(1), VldCopies(2));
+
+        end generate;
 
         In_Ready  <= '1'; -- Not used!
         Out_Data  <= DataReg;

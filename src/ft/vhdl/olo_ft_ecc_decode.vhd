@@ -37,9 +37,12 @@ library work;
 ---------------------------------------------------------------------------------------------------
 entity olo_ft_ecc_decode is
     generic (
-        Width_g    : positive;
-        Pipeline_g : natural range 0 to 2 := 0;
-        UseReady_g : boolean              := true
+        Width_g      : positive;
+        Pipeline_g   : natural range 0 to 2 := 0;
+        UseReady_g   : boolean              := true;
+        AsyncReset_g : boolean              := false;
+        ResetAll_g   : boolean              := false;
+        Tmr_g        : boolean              := false
     );
     port (
         -- Clock and Reset
@@ -99,13 +102,16 @@ architecture rtl of olo_ft_ecc_decode is
 
 begin
 
-    -- Injection latch identical to olo_ft_ecc_encode
+    -- Injection latch identical to olo_ft_ecc_encode (not triplicated with Tmr_g: an upset in it flips one bit of one
+    -- codeword, which the decoder corrects)
     ErrInj_Active <= ErrInj_BitFlip when ErrInj_Valid = '1' else ErrInj_Pending;
 
-    p_latch : process (Clk) is
+    p_latch : process (Clk, Rst) is
     begin
-        if rising_edge(Clk) then
-            if Rst = '1' then
+        if AsyncReset_g and Rst = '1' then
+            ErrInj_Pending <= (others => '0');
+        elsif rising_edge(Clk) then
+            if not AsyncReset_g and Rst = '1' then
                 ErrInj_Pending <= (others => '0');
             elsif In_Valid = '1' and In_Ready_i = '1' then
                 ErrInj_Pending <= (others => '0');
@@ -124,9 +130,12 @@ begin
 
     i_pl1 : entity work.olo_base_pl_stage
         generic map (
-            Width_g    => Stage1Width_c,
-            Stages_g   => Stages1_c,
-            UseReady_g => UseReady_g
+            Width_g      => Stage1Width_c,
+            Stages_g     => Stages1_c,
+            UseReady_g   => UseReady_g,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk       => Clk,
@@ -149,9 +158,12 @@ begin
 
     i_pl2 : entity work.olo_base_pl_stage
         generic map (
-            Width_g    => PayloadWidth_c,
-            Stages_g   => Stages2_c,
-            UseReady_g => UseReady_g
+            Width_g      => PayloadWidth_c,
+            Stages_g     => Stages2_c,
+            UseReady_g   => UseReady_g,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk       => Clk,

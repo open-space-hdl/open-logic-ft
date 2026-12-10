@@ -29,6 +29,9 @@ entity olo_intf_sync_tb is
         RstLevel_g     : natural range 0 to 1  := 0;
         SyncStages_g   : positive range 2 to 4 := 2;
         SyncTmr_g      : boolean               := false;
+        AsyncReset_g   : boolean               := false;
+        ResetAll_g     : boolean               := false;
+        Tmr_g          : boolean               := false;
         runner_cfg     : string
     );
 end entity;
@@ -66,7 +69,10 @@ begin
             Width_g      => DataWidth_c,
             RstLevel_g   => RstLevel_c,
             SyncStages_g => SyncStages_g,
-            SyncTmr_g    => SyncTmr_g
+            SyncTmr_g    => SyncTmr_g,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk         => Clk,
@@ -108,6 +114,26 @@ begin
                 wait_for_value_stdlv(DataSync, x"AB", Time_MaxDel_c, "Data not transferred 1");
                 DataAsync <= x"CD";
                 wait_for_value_stdlv(DataSync, x"CD", Time_MaxDel_c, "Data not transferred 2");
+            end if;
+
+            -- A reset between two clock edges sets the reset level at once (AsyncReset_g) or at the next clock edge
+            if run("ResetStyle") then
+                DataAsync <= not RstVal_c;
+                wait for Time_MaxDel_c;
+                wait until falling_edge(Clk);
+                check_equal(DataSync, not RstVal_c, "Data not transferred before reset");
+                Rst       <= '1';
+                wait for 0.25 * Clk_Period_c;
+                if AsyncReset_g then
+                    check_equal(DataSync, RstVal_c, "Not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(DataSync, not RstVal_c, "Reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * Clk_Period_c;
+                check_equal(DataSync, RstVal_c, "Not reset after the clock edge");
+                Rst       <= '0';
+                DataAsync <= RstVal_c;
             end if;
 
         end loop;

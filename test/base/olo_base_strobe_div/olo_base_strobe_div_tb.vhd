@@ -26,7 +26,10 @@ library olo;
 entity olo_base_strobe_div_tb is
     generic (
         runner_cfg      : string;
-        Latency_g       : natural := 1
+        Latency_g       : natural := 1;
+        AsyncReset_g    : boolean := false;
+        ResetAll_g      : boolean := false;
+        Tmr_g           : boolean := false
     );
 end entity;
 
@@ -199,6 +202,32 @@ begin
 
             end if;
 
+            -- A reset between two clock edges clears the strobe at once (AsyncReset_g) or at the next clock edge
+            if run("ResetStyle") then
+                -- Ratio 2, the strobe stays asserted while Out_Ready is low
+                In_Ratio  <= toUslv(2-1, In_Ratio'length);
+                Out_Ready <= '0';
+                wait until falling_edge(Clk);
+                In_Valid  <= '1';
+                wait until falling_edge(Clk);
+                wait until falling_edge(Clk);
+                In_Valid  <= '0';
+                wait until falling_edge(Clk);
+                check_equal(Out_Valid, '1', "Out_Valid before reset");
+                Rst       <= '1';
+                wait for 0.25 * Clk_Period_c;
+                if AsyncReset_g then
+                    check_equal(Out_Valid, '0', "Out_Valid not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(Out_Valid, '1', "Out_Valid reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * Clk_Period_c;
+                check_equal(Out_Valid, '0', "Out_Valid not reset after the clock edge");
+                Rst       <= '0';
+                Out_Ready <= '1';
+            end if;
+
             wait for 1 us;
 
         end loop;
@@ -218,7 +247,10 @@ begin
     i_dut : entity olo.olo_base_strobe_div
         generic map (
             MaxRatio_g      => MaxRatio_c,
-            Latency_g       => Latency_g
+            Latency_g       => Latency_g,
+            AsyncReset_g    => AsyncReset_g,
+            ResetAll_g      => ResetAll_g,
+            Tmr_g           => Tmr_g
         )
         port map (
             Clk         => Clk,

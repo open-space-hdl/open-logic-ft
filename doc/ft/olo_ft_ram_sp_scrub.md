@@ -50,6 +50,9 @@ across the _ft_ area, see [Open Logic Fault-Tolerance Principles](./olo_ft_princ
 | EccPipeline_g  | natural  | 0       | Number of pipeline register stages within the ECC decoder (range _0..2_). Total read latency is _RamRdLatency_g_ + _EccPipeline_g_ cycles. See [olo_ft_ram_sp](./olo_ft_ram_sp.md#ecc-pipeline) for details. |
 | ScrubClkHz_g   | real     | -       | Frequency of _Clk_ in Hz, used **only** to size the optional scrub pacer. Set it to the actual clock frequency; must be >= 1000.0 when the pacer is enabled (_ScrubPeriod_g_ > 0.0), ignored when free-running. See [olo_ft_private_scrubber - Scrub Pacing](./olo_ft_private_scrubber.md#scrub-pacing-optional). |
 | ScrubPeriod_g  | real     | 0.0     | Pacer period in seconds: one scrub pass is started every _ScrubPeriod_g_ seconds (1 ms granularity). `0.0` (default) keeps the scrubber free-running; any value > 0.0 enables the pacer. |
+| AsyncReset_g   | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](../base/reset_and_tmr.md) |
+| ResetAll_g     | boolean  | false   | **false**: only registers that hold state are reset<br>**true**: the registers of the scrubber and of the decoder pipeline (_EccPipeline_g_ > 0) are reset as well. The memory and its read data registers are never reset. |
+| Tmr_g          | boolean  | false   | **true**: local TMR. The registers of the scrubber, the read valid pipeline and the decoder pipeline three times with a majority voter. The memory, its read data registers and the error injection latch are not triplicated. |
 
 ## Interfaces
 

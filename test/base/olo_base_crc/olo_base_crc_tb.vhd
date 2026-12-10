@@ -35,7 +35,10 @@ entity olo_base_crc_tb is
         CrcWidth_g      : positive := 8; -- allowed: 5, 8, 16
         DataWidth_g     : positive := 8; -- allowed: 5, 8, 16
         BitflipOutput_g : boolean  := false;
-        InvertOutput_g  : boolean  := false
+        InvertOutput_g  : boolean  := false;
+        AsyncReset_g    : boolean  := false;
+        ResetAll_g      : boolean  := false;
+        Tmr_g           : boolean  := false
     );
 end entity;
 
@@ -418,6 +421,31 @@ begin
                 check_axi_stream_padded(net, AxisSlave_c, getResponse(beats => 3),  msg => "Pkt2");
             end if;
 
+            -- A reset between two clock edges clears the output at once (AsyncReset_g) or at the next clock edge
+            if run("ResetStyle") then
+                -- The CRC of a packet waits at the output (no response expected)
+                pushPacket(net, beats => 2, useLast => true, useFirst => false);
+                wait until falling_edge(Clk) and Out_Valid = '1';
+                wait until falling_edge(Clk);
+                Rst <= '1';
+                wait for 0.25 * ClkPeriod_c;
+                if AsyncReset_g then
+                    check_equal(Out_Valid, '0', "Out_Valid not reset before the clock edge (asynchronous)");
+                    check_equal(Out_Crc, zerosVector(CrcWidth_g), "Out_Crc not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(Out_Valid, '1', "Out_Valid reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClkPeriod_c;
+                check_equal(Out_Valid, '0', "Out_Valid not reset after the clock edge");
+                check_equal(Out_Crc, zerosVector(CrcWidth_g), "Out_Crc not reset after the clock edge");
+                Rst <= '0';
+
+                -- Normal operation after the reset
+                pushPacket(net, beats => 3, useLast => true, useFirst => false);
+                check_axi_stream_padded(net, AxisSlave_c, getResponse(beats => 3), msg => "Packet after reset");
+            end if;
+
             if run("Test-InDelay") then
                 InDelay_v := 100 ns;
 
@@ -457,7 +485,10 @@ begin
             BitOrder_g      => BitOrder_g,
             ByteOrder_g     => ByteOrder_g,
             BitflipOutput_g => BitflipOutput_g,
-            XorOutput_g     => XorOutput_c
+            XorOutput_g     => XorOutput_c,
+            AsyncReset_g    => AsyncReset_g,
+            ResetAll_g      => ResetAll_g,
+            Tmr_g           => Tmr_g
         )
         port map (
             Clk       => Clk,

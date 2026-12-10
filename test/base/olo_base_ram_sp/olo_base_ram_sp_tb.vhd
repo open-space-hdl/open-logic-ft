@@ -28,7 +28,10 @@ entity olo_base_ram_sp_tb is
         RdLatency_g     : positive range 1 to 2   := 1;
         RamBehavior_g   : string                  := "RBW";
         UseByteEnable_g : boolean                 := false;
-        InitFormat_g    : string                  := "NONE"
+        InitFormat_g    : string                  := "NONE";
+        AsyncReset_g    : boolean                 := false;
+        ResetAll_g      : boolean                 := false;
+        Tmr_g           : boolean                 := false
     );
 end entity;
 
@@ -121,7 +124,10 @@ begin
             RamBehavior_g   => RamBehavior_g,
             UseByteEnable_g => UseByteEnable_g,
             InitString_g    => InitString_c,
-            InitFormat_g    => InitFormat_g
+            InitFormat_g    => InitFormat_g,
+            AsyncReset_g    => AsyncReset_g,
+            ResetAll_g      => ResetAll_g,
+            Tmr_g           => Tmr_g
         )
         port map (
             Clk        => Clk,
@@ -206,6 +212,31 @@ begin
                     write(1, 16#1234#, Clk, Addr, WrData, WrEna);
                     check(1, 16#12CD#, Clk, Addr, RdData, RdEna, RdValid, "BE[1]");
                 end if;
+            end if;
+
+            -- A reset between two clock edges clears the read valid pipeline at once (AsyncReset_g) or at the next clock
+            -- edge
+            if run("ResetStyle") then
+                wait until falling_edge(Clk);
+                RdEna <= '1';
+
+                for i in 1 to RdLatency_g + 1 loop
+                    wait until falling_edge(Clk);
+                end loop;
+
+                check_equal(RdValid, '1', "ResetStyle: RdValid before reset");
+                RdEna <= '0';
+                Rst   <= '1';
+                wait for 0.25 * ClkPeriod_c;
+                if AsyncReset_g then
+                    check_equal(RdValid, '0', "ResetStyle: RdValid not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(RdValid, '1', "ResetStyle: RdValid reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClkPeriod_c;
+                check_equal(RdValid, '0', "ResetStyle: RdValid not reset after the clock edge");
+                Rst <= '0';
             end if;
 
             -- Read while write

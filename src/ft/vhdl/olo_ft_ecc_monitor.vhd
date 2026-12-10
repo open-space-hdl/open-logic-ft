@@ -25,6 +25,8 @@ library ieee;
 
 library work;
     use work.olo_base_pkg_math.all;
+    use work.olo_base_pkg_attribute.all;
+    use work.olo_base_pkg_tmr.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -32,7 +34,10 @@ library work;
 entity olo_ft_ecc_monitor is
     generic (
         Channels_g     : positive range 1 to 255;
-        CounterWidth_g : positive range 1 to 16 := 16
+        CounterWidth_g : positive range 1 to 16 := 16;
+        AsyncReset_g   : boolean                := false;
+        ResetAll_g     : boolean                := false;
+        Tmr_g          : boolean                := false
     );
     port (
         -- Control Ports
@@ -77,6 +82,18 @@ architecture rtl of olo_ft_ecc_monitor is
         RdDedCnt  : std_logic_vector(CounterWidth_g - 1 downto 0);
         RdValid   : std_logic;
     end record;
+
+    -- Reset value of every register
+    constant TwoProcessRst_c : TwoProcess_r := (
+        SecCnt    => (others => (others => '0')),
+        DedCnt    => (others => (others => '0')),
+        DedSticky => (others => '0'),
+        EvtSec    => '0',
+        EvtDed    => '0',
+        RdSecCnt  => (others => '0'),
+        RdDedCnt  => (others => '0'),
+        RdValid   => '0'
+    );
 
     signal r, r_next : TwoProcess_r;
 
@@ -157,19 +174,96 @@ begin
     Rd_Valid  <= r.RdValid;
 
     -- *** Sequential Process ***
-    p_seq : process (Clk) is
-    begin
-        if rising_edge(Clk) then
-            r <= r_next;
-            if Rst = '1' then
-                r.SecCnt    <= (others => (others => '0'));
-                r.DedCnt    <= (others => (others => '0'));
-                r.DedSticky <= (others => '0');
-                r.EvtSec    <= '0';
-                r.EvtDed    <= '0';
-                r.RdValid   <= '0';
+    g_reg : if not Tmr_g generate
+
+        p_seq : process (Clk, Rst) is
+        begin
+            if AsyncReset_g and Rst = '1' then
+                r <= TwoProcessRst_c;
+            elsif rising_edge(Clk) then
+                r <= r_next;
+                if not AsyncReset_g and Rst = '1' then
+                    if ResetAll_g then
+                        r <= TwoProcessRst_c;
+                    else
+                        r.SecCnt    <= (others => (others => '0'));
+                        r.DedCnt    <= (others => (others => '0'));
+                        r.DedSticky <= (others => '0');
+                        r.EvtSec    <= '0';
+                        r.EvtDed    <= '0';
+                        r.RdValid   <= '0';
+                    end if;
+                end if;
             end if;
-        end if;
-    end process;
+        end process;
+
+    end generate;
+
+    -- *** Sequential Process, local TMR ***
+    -- Three copies of the registers, each loading the next value computed from the voted value
+    g_reg_tmr : if Tmr_g generate
+
+        type TwoProcessTmr_t is array (0 to 2) of TwoProcess_r;
+
+        function majority (a, b, c : Counter_a) return Counter_a is
+            variable Result_v : Counter_a;
+        begin
+
+            for i in Result_v'range loop
+                Result_v(i) := majority(a(i), b(i), c(i));
+            end loop;
+
+            return Result_v;
+        end function;
+
+        function majority (a, b, c : TwoProcess_r) return TwoProcess_r is
+        begin
+            return (
+                SecCnt    => majority(a.SecCnt, b.SecCnt, c.SecCnt),
+                DedCnt    => majority(a.DedCnt, b.DedCnt, c.DedCnt),
+                DedSticky => majority(a.DedSticky, b.DedSticky, c.DedSticky),
+                EvtSec    => majority(a.EvtSec, b.EvtSec, c.EvtSec),
+                EvtDed    => majority(a.EvtDed, b.EvtDed, c.EvtDed),
+                RdSecCnt  => majority(a.RdSecCnt, b.RdSecCnt, c.RdSecCnt),
+                RdDedCnt  => majority(a.RdDedCnt, b.RdDedCnt, c.RdDedCnt),
+                RdValid   => majority(a.RdValid, b.RdValid, c.RdValid)
+            );
+        end function;
+
+        signal RegCopies : TwoProcessTmr_t;
+
+        -- Synthesis attributes - keep the copies apart, no automatic TMR of the copies
+        attribute syn_preserve of RegCopies     : signal is SynPreserve_SuppressChanges_c;
+        attribute dont_touch of RegCopies       : signal is DontTouch_SuppressChanges_c;
+        attribute preserve of RegCopies         : signal is Preserve_SuppressChanges_c;
+        attribute dont_merge of RegCopies       : signal is DontMerge_SuppressChanges_c;
+        attribute syn_radhardlevel of RegCopies : signal is SynRadhardlevel_None_c;
+
+    begin
+
+        g_copy : for i in 0 to 2 generate
+            -- Reset of the copy (own net, so that a testbench can upset a single copy)
+            signal CopyRst : std_logic;
+        begin
+
+            CopyRst <= Rst;
+
+            p_seq : process (Clk, CopyRst) is
+            begin
+                if AsyncReset_g and CopyRst = '1' then
+                    RegCopies(i) <= TwoProcessRst_c;
+                elsif rising_edge(Clk) then
+                    RegCopies(i) <= r_next;
+                    if not AsyncReset_g and CopyRst = '1' then
+                        RegCopies(i) <= TwoProcessRst_c;
+                    end if;
+                end if;
+            end process;
+
+        end generate;
+
+        r <= majority(RegCopies(0), RegCopies(1), RegCopies(2));
+
+    end generate;
 
 end architecture;

@@ -42,7 +42,10 @@ entity olo_ft_fifo_sync is
         AlmEmptyLevel_g : natural   := 0;
         RamStyle_g      : string    := "auto";
         RamBehavior_g   : string    := "RBW";
-        ReadyRstState_g : std_logic := '1'
+        ReadyRstState_g : std_logic := '1';
+        AsyncReset_g    : boolean   := false;
+        ResetAll_g      : boolean   := false;
+        Tmr_g           : boolean   := false
     );
     port (
         -- Control Ports
@@ -92,9 +95,12 @@ begin
 
     i_enc : entity work.olo_ft_ecc_encode
         generic map (
-            Width_g    => Width_g,
-            Pipeline_g => 0,
-            UseReady_g => true
+            Width_g      => Width_g,
+            Pipeline_g   => 0,
+            UseReady_g   => true,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk            => Clk,
@@ -119,7 +125,10 @@ begin
             AlmEmptyLevel_g => AlmEmptyLevel_g,
             RamStyle_g      => RamStyle_g,
             RamBehavior_g   => RamBehavior_g,
-            ReadyRstState_g => ReadyRstState_g
+            ReadyRstState_g => ReadyRstState_g,
+            AsyncReset_g    => AsyncReset_g,
+            ResetAll_g      => ResetAll_g,
+            Tmr_g           => Tmr_g
         )
         port map (
             Clk       => Clk,
@@ -140,9 +149,12 @@ begin
 
     i_dec : entity work.olo_ft_ecc_decode
         generic map (
-            Width_g    => Width_g,
-            Pipeline_g => 0,
-            UseReady_g => true
+            Width_g      => Width_g,
+            Pipeline_g   => 0,
+            UseReady_g   => true,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk            => Clk,

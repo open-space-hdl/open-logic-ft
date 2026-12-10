@@ -29,7 +29,10 @@ entity olo_base_pl_stage_tb is
         runner_cfg      : string;
         Stages_g        : natural := 1;
         UseReady_g      : boolean := true;
-        RandomStall_g   : boolean := false
+        RandomStall_g   : boolean := false;
+        AsyncReset_g    : boolean := false;
+        ResetAll_g      : boolean := false;
+        Tmr_g           : boolean := false
     );
 end entity;
 
@@ -152,6 +155,43 @@ begin
                 push100(net);
             end if;
 
+            -- A reset between two clock edges acts at once (AsyncReset_g) or at the next clock edge. The data registers
+            -- are reset only if every register is reset (ResetAll_g, AsyncReset_g or Tmr_g).
+            if run("ResetStyle") then
+                if Stages_g > 0 then
+                    -- Without ready, the stage passes a stream of words; with ready, one word waits at the output
+                    if UseReady_g then
+                        push_axi_stream(net, AxisMaster_c, toUslv(7, DataWidth_c));
+                    else
+
+                        for i in 0 to 49 loop
+                            push_axi_stream(net, AxisMaster_c, toUslv(7, DataWidth_c));
+                        end loop;
+
+                    end if;
+                    wait until falling_edge(Clk) and Out_Valid = '1';
+                    check_equal(Out_Data, 7, "ResetStyle: Out_Data before reset");
+
+                    -- Reset in the middle of the clock cycle
+                    Rst <= '1';
+                    wait for 0.25 * Clk_Period_c;
+                    if AsyncReset_g then
+                        check_equal(Out_Valid, '0', "ResetStyle: Out_Valid not reset before the clock edge (asynchronous)");
+                    else
+                        check_equal(Out_Valid, '1', "ResetStyle: Out_Valid reset before the clock edge (synchronous)");
+                    end if;
+                    wait until rising_edge(Clk);
+                    wait for 0.25 * Clk_Period_c;
+                    check_equal(Out_Valid, '0', "ResetStyle: Out_Valid not reset after the clock edge");
+                    if AsyncReset_g or ResetAll_g or Tmr_g then
+                        check_equal(Out_Data, 0, "ResetStyle: Out_Data not reset (every register is reset)");
+                    elsif UseReady_g then
+                        check_equal(Out_Data, 7, "ResetStyle: Out_Data reset (only the state is reset)");
+                    end if;
+                    Rst <= '0';
+                end if;
+            end if;
+
             wait for 1 us;
             wait_until_idle(net, as_sync(AxisMaster_c));
             wait_until_idle(net, as_sync(AxisSlave_c));
@@ -174,7 +214,10 @@ begin
         generic map (
             Width_g       => DataWidth_c,
             UseReady_g    => UseReady_g,
-            Stages_g      => Stages_g
+            Stages_g      => Stages_g,
+            AsyncReset_g  => AsyncReset_g,
+            ResetAll_g    => ResetAll_g,
+            Tmr_g         => Tmr_g
         )
         port map (
             Clk         => Clk,

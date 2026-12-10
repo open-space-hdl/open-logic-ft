@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------------------------------------------
 # Imports
 # ---------------------------------------------------------------------------------------------------
-from .utils import named_config
+from .utils import named_config, reset_tmr_configs, seu_configs
 
 # ---------------------------------------------------------------------------------------------------
 # Functionality
@@ -34,6 +34,7 @@ def add_configs(olo_tb):
     # and the registered (Pipeline_g=1) configurations are stressed.
     for Pipeline in [0, 1]:
         named_config(tb, {'Stalling_g': True, 'Pipeline_g': Pipeline})
+    reset_tmr_configs(tb, {'Stalling_g': True, 'Pipeline_g': 1})
 
     ### olo_ft_ecc_decode ###
     tb = olo_tb.test_bench('olo_ft_ecc_decode_tb')
@@ -47,6 +48,7 @@ def add_configs(olo_tb):
     # demanding configuration for the distributed pipeline.
     for Pipeline in [0, 1, 2]:
         named_config(tb, {'Stalling_g': True, 'Pipeline_g': Pipeline})
+    reset_tmr_configs(tb, {'Stalling_g': True, 'Pipeline_g': 2})
 
     ### olo_ft_private_scrubber ###
     # Unit test benches for the private scrubber engine (behavioral RAM model, direct port
@@ -59,6 +61,7 @@ def add_configs(olo_tb):
     for Latency in [1, 2, 3]:
         for SinglePort in [False, True]:
             named_config(tb, {'TotalReadLatency_g': Latency, 'SinglePortRam_g': SinglePort})
+    reset_tmr_configs(tb, {'TotalReadLatency_g': 2, 'SinglePortRam_g': True})
 
     ### olo_ft_private_scrubber_paced ###
     tb = olo_tb.test_bench('olo_ft_private_scrubber_paced_tb')
@@ -76,6 +79,7 @@ def add_configs(olo_tb):
         named_config(tb, {'Width_g': Width})
     for EccPipeline in [0, 1, 2]:
         named_config(tb, {'EccPipeline_g': EccPipeline})
+    reset_tmr_configs(tb, {'RamRdLatency_g': 2, 'EccPipeline_g': 1})
 
     ### olo_ft_ram_sp_scrub ###
     tb = olo_tb.test_bench('olo_ft_ram_sp_scrub_tb')
@@ -87,6 +91,10 @@ def add_configs(olo_tb):
                               'EccPipeline_g': EccPipeline})
     for Width in Widths:
         named_config(tb, {'Width_g': Width})
+    reset_tmr_configs(tb, {'RamRdLatency_g': 1, 'EccPipeline_g': 2})
+
+    ### olo_ft_ram_sp_scrub SEU (local TMR) ###
+    seu_configs(olo_tb, 'olo_ft_ram_sp_scrub_seu_tb')
 
     ### olo_ft_ram_sdp ###
     tb = olo_tb.test_bench('olo_ft_ram_sdp_tb')
@@ -133,6 +141,10 @@ def add_configs(olo_tb):
         named_config(tb, {'ReadyRstState_g': RstState})
     for Depth in [31, 53, 128]:
         named_config(tb, {'Depth_g': Depth})
+    reset_tmr_configs(tb)
+
+    ### olo_ft_fifo_sync SEU (local TMR) ###
+    seu_configs(olo_tb, 'olo_ft_fifo_sync_seu_tb')
     for AlmFull in [True, False]:
         for AlmEmpty in [True, False]:
             named_config(tb, {'AlmFullOn_g': AlmFull, 'AlmEmptyOn_g': AlmEmpty})
@@ -234,6 +246,10 @@ def add_configs(olo_tb):
     # Narrow counter: full saturation sweep runs in bounded time
     named_config(tb, {'CounterWidth_g': 4})
     named_config(tb, {'CounterWidth_g': 1})
+    reset_tmr_configs(tb, {'Channels_g': 5})
+
+    ### olo_ft_ecc_monitor SEU (local TMR) ###
+    seu_configs(olo_tb, 'olo_ft_ecc_monitor_seu_tb')
 
     ### olo_ft_ecc_monitor_axi ###
     tb = olo_tb.test_bench('olo_ft_ecc_monitor_axi_tb')

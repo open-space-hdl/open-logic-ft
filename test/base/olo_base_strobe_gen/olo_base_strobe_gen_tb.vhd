@@ -27,7 +27,10 @@ entity olo_base_strobe_gen_tb is
     generic (
         runner_cfg       : string;
         FreqStrobeHz_g   : string  := "10.0e6";
-        FractionalMode_g : boolean := true
+        FractionalMode_g : boolean := true;
+        AsyncReset_g     : boolean := false;
+        ResetAll_g       : boolean := false;
+        Tmr_g            : boolean := false
     );
 end entity;
 
@@ -162,6 +165,26 @@ begin
 
             end if;
 
+            -- A reset between two clock edges clears the strobe at once (AsyncReset_g) or at the next clock edge
+            if run("ResetStyle") then
+                -- The strobe stays asserted while Out_Ready is low
+                Out_Ready <= '0';
+                wait until falling_edge(Clk) and Out_Valid = '1';
+                wait until falling_edge(Clk);
+                Rst       <= '1';
+                wait for 0.25 * Clk_Period_c;
+                if AsyncReset_g then
+                    check_equal(Out_Valid, '0', "Out_Valid not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(Out_Valid, '1', "Out_Valid reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * Clk_Period_c;
+                check_equal(Out_Valid, '0', "Out_Valid not reset after the clock edge");
+                Rst       <= '0';
+                Out_Ready <= '1';
+            end if;
+
             wait for 1 us;
 
         end loop;
@@ -182,7 +205,10 @@ begin
         generic map (
             FreqClkHz_g      => FreqClkHz_c,
             FreqStrobeHz_g   => FreqStrobeHz_c,
-            FractionalMode_g => FractionalMode_g
+            FractionalMode_g => FractionalMode_g,
+            AsyncReset_g     => AsyncReset_g,
+            ResetAll_g       => ResetAll_g,
+            Tmr_g            => Tmr_g
         )
         port map (
             Clk         => Clk,

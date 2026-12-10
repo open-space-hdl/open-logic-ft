@@ -49,6 +49,9 @@ Note that components are split into categories.
 
 This area contains all base functionality that is required in most FPGA designs.
 
+Several entities of the areas _base_, _axi_, _intf_ and _ft_ offer an asynchronous reset, the reset of all registers and
+local TMR of their registers as options, see [Reset Style and Local TMR](./base/reset_and_tmr.md).
+
 ### Packages (olo_base_pkg_\<...\>)
 
 Packages with type declarations and functions used in _Open Logic_ internally or on its interfaces.
@@ -342,7 +345,8 @@ All RAM entities use SECDED (Single Error Correction, Double Error Detection).
 > _ft_ entities protect only RAM storage contents (by ECC). All regular logic (LUTs and flip-flops, including control
 > logic, counters and pipeline registers) is written under the assumption that **TMR (Triple Modular Redundancy) is
 > enabled in synthesis**. Without TMR, upsets in this logic are not covered. See
-> [Protection Scope](./ft/olo_ft_principles.md#protection-scope) for details.
+> [Protection Scope](./ft/olo_ft_principles.md#protection-scope) for details. Some entities offer TMR of their
+> registers in the source code as an alternative (_Tmr_g_, see [Reset Style and Local TMR](./base/reset_and_tmr.md)).
 
 The cross-cutting concepts (codeword layout, ECC overhead, error injection semantics, status flags, ECC pipeline,
 common constraints) are described once in

@@ -45,6 +45,9 @@ apply across the _ft_ area, see [Open Logic Fault-Tolerance Principles](./olo_ft
 | RamStyle_g     | string   | "auto"  | Controls the RAM implementation resource. Passed through to [olo_base_ram_sp](../base/olo_base_ram_sp.md). |
 | RamBehavior_g  | string   | "RBW"   | Controls the RAM behavior. <br>"RBW": Read-before-write<br>"WBR": Write-before-read |
 | EccPipeline_g  | natural  | 0       | Number of pipeline register stages within the ECC decoder (range _0..2_). <br>0 = combinational decode (default). <br>1 = single register at the decoder output - breaks the path from the RAM read port to the user's logic. <br>2 = distributed pipeline: register between syndrome compute and correction, plus a register at the output - use this when both halves of the SECDED logic need their own clock cycle to close timing. <br>See [ECC Pipeline](#ecc-pipeline) for details. Total read latency is _RamRdLatency_g_ + _EccPipeline_g_ cycles. |
+| AsyncReset_g   | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](../base/reset_and_tmr.md) |
+| ResetAll_g     | boolean  | false   | **false**: only registers that hold state are reset<br>**true**: the data registers of the decoder pipeline (_EccPipeline_g_ > 0) are reset as well. The memory and its read data registers are never reset. |
+| Tmr_g          | boolean  | false   | **true**: local TMR. The read valid pipeline and the decoder pipeline three times with a majority voter. The memory, its read data registers and the error injection latch are not triplicated. |
 
 ## Interfaces
 

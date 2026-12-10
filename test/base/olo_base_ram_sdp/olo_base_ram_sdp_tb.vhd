@@ -29,7 +29,10 @@ entity olo_base_ram_sdp_tb is
         UseByteEnable_g : boolean                 := false;
         IsAsync_g       : boolean                 := false;
         RdLatency_g     : positive range 1 to 2   := 1;
-        InitFormat_g    : string                  := "NONE"
+        InitFormat_g    : string                  := "NONE";
+        AsyncReset_g    : boolean                 := false;
+        ResetAll_g      : boolean                 := false;
+        Tmr_g           : boolean                 := false
     );
 end entity;
 
@@ -117,7 +120,10 @@ begin
             IsAsync_g       => IsAsync_g,
             RdLatency_g     => RdLatency_g,
             InitString_g    => InitString_c,
-            InitFormat_g    => InitFormat_g
+            InitFormat_g    => InitFormat_g,
+            AsyncReset_g    => AsyncReset_g,
+            ResetAll_g      => ResetAll_g,
+            Tmr_g           => Tmr_g
         )
         port map (
             Clk         => Clk,
@@ -196,6 +202,48 @@ begin
                 check_equal(Rd_Valid, '0', "ResetState: Rd_Valid not low after reset");
                 Rst    <= '0';
                 Rd_Rst <= '0';
+            end if;
+
+            -- A reset between two clock edges clears the read valid pipeline at once (AsyncReset_g) or at the next clock
+            -- edge of the read side
+            if run("ResetStyle") then
+                Rd_Ena <= '1';
+                if IsAsync_g then
+                    wait until rising_edge(Rd_Clk);
+                    wait until rising_edge(Rd_Clk);
+                    wait until rising_edge(Rd_Clk);
+                    wait until falling_edge(Rd_Clk);
+                    check_equal(Rd_Valid, '1', "ResetStyle: Rd_Valid before reset");
+                    Rd_Ena <= '0';
+                    Rd_Rst <= '1';
+                    wait for 0.25 * RdClkPeriod_c;
+                else
+                    wait until rising_edge(Clk);
+                    wait until rising_edge(Clk);
+                    wait until rising_edge(Clk);
+                    wait until falling_edge(Clk);
+                    check_equal(Rd_Valid, '1', "ResetStyle: Rd_Valid before reset");
+                    Rd_Ena <= '0';
+                    Rst    <= '1';
+                    wait for 0.25 * ClkPeriod_c;
+                end if;
+
+                if AsyncReset_g then
+                    check_equal(Rd_Valid, '0', "ResetStyle: Rd_Valid not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(Rd_Valid, '1', "ResetStyle: Rd_Valid reset before the clock edge (synchronous)");
+                end if;
+
+                if IsAsync_g then
+                    wait until rising_edge(Rd_Clk);
+                else
+                    wait until rising_edge(Clk);
+                end if;
+                wait for 1 ns;
+                check_equal(Rd_Valid, '0', "ResetStyle: Rd_Valid not reset after the clock edge");
+                Rst    <= '0';
+                Rd_Rst <= '0';
+                Rd_Ena <= '1';
             end if;
 
             -- test initialization values
