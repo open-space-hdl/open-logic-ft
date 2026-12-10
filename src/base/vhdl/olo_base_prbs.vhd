@@ -21,7 +21,6 @@
 ---------------------------------------------------------------------------------------------------
 library ieee;
     use ieee.std_logic_1164.all;
-    use ieee.std_logic_misc.all;
     use ieee.numeric_std.all;
 
 library work;
@@ -79,7 +78,7 @@ architecture rtl of olo_base_prbs is
         -- Update LFSR
         for bit in 0 to bits - 1 loop
             LfsrMasked_v := Lfsr_v(Polynomial_g'length-1 downto 0) and Polynomial_g;
-            NextBit_v    := xor_reduce(LfsrMasked_v);
+            NextBit_v    := xor LfsrMasked_v;
             Lfsr_v       := Lfsr_v(Lfsr_v'high-1 downto 0) & NextBit_v;
         end loop;
 
