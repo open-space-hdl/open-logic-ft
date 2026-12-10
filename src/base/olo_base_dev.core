@@ -38,6 +38,7 @@ filesets:
       - "vhdl/olo_base_pkg_logic.vhd"
       - "vhdl/olo_base_pkg_math.vhd"
       - "vhdl/olo_base_pkg_string.vhd"
+      - "vhdl/olo_base_pkg_tmr.vhd"
       - "vhdl/olo_base_pl_stage.vhd"
       - "vhdl/olo_base_prbs.vhd"
       - "vhdl/olo_base_ram_sdp.vhd"
