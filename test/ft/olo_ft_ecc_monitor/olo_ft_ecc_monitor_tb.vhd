@@ -24,7 +24,10 @@ entity olo_ft_ecc_monitor_tb is
     generic (
         runner_cfg     : string;
         Channels_g     : positive range 1 to 255 := 4;
-        CounterWidth_g : positive range 1 to 16  := 16
+        CounterWidth_g : positive range 1 to 16  := 16;
+        AsyncReset_g   : boolean                 := false;
+        ResetAll_g     : boolean                 := false;
+        Tmr_g          : boolean                 := false
     );
 end entity;
 
@@ -124,7 +127,10 @@ begin
     i_dut : entity olo.olo_ft_ecc_monitor
         generic map (
             Channels_g     => Channels_g,
-            CounterWidth_g => CounterWidth_g
+            CounterWidth_g => CounterWidth_g,
+            AsyncReset_g   => AsyncReset_g,
+            ResetAll_g     => ResetAll_g,
+            Tmr_g          => Tmr_g
         )
         port map (
             Clk        => Clk,
@@ -323,6 +329,33 @@ begin
                 check_equal(DedSticky(0), '0', "sticky cleared by reset");
                 wait until rising_edge(Clk);
                 expectRead(0, 0, 0, "counters cleared by reset", '0', Clk, Rd_Channel, Rd_Ena, Rd_Clr, Rd_Valid, Rd_SecCnt, Rd_DedCnt);
+
+            -- A reset between two clock edges acts at once (AsyncReset_g) or at the next clock edge. The read data
+            -- registers are reset only if every register is reset (ResetAll_g, AsyncReset_g or Tmr_g).
+            elsif run("ResetStyle") then
+                pulseEvent(0, '1', '1', Clk, In_EccSec, In_EccDed);
+                expectRead(0, 1, 1, "before reset", '0', Clk, Rd_Channel, Rd_Ena, Rd_Clr, Rd_Valid, Rd_SecCnt, Rd_DedCnt);
+                wait until falling_edge(Clk);
+                check_equal(DedSticky(0), '1', "DedSticky before reset");
+                Rst <= '1';
+                wait for 0.25 * ClkPeriod_c;
+                if AsyncReset_g then
+                    check_equal(DedSticky(0), '0', "DedSticky not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(DedSticky(0), '1', "DedSticky reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClkPeriod_c;
+                check_equal(DedSticky(0), '0', "DedSticky not reset after the clock edge");
+                if AsyncReset_g or ResetAll_g or Tmr_g then
+                    check_equal(Rd_SecCnt, 0, "Rd_SecCnt not reset (every register is reset)");
+                    check_equal(Rd_DedCnt, 0, "Rd_DedCnt not reset (every register is reset)");
+                else
+                    check_equal(Rd_SecCnt, 1, "Rd_SecCnt reset (only the state is reset)");
+                    check_equal(Rd_DedCnt, 1, "Rd_DedCnt reset (only the state is reset)");
+                end if;
+                Rst <= '0';
+                expectRead(0, 0, 0, "after reset", '0', Clk, Rd_Channel, Rd_Ena, Rd_Clr, Rd_Valid, Rd_SecCnt, Rd_DedCnt);
             end if;
 
         end loop;

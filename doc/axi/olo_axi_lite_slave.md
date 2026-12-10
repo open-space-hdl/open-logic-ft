@@ -43,6 +43,9 @@ maximum performance anyways.
 | AxiAddrWidth_g    | positive | 8       | AXI4 address width (width of _AwAddr_ and _ArAddr_ signals)  |
 | AxiDataWidth_g    | positive | 32      | AXI data width (must be a power of 2)                        |
 | ReadTimeoutClks_g | positive | 100     | Read timeout in clock cycles (see [Description](#description)) |
+| AsyncReset_g      | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](../base/reset_and_tmr.md) |
+| ResetAll_g        | boolean  | false   | **false**: only registers that hold state are reset<br>**true**: the address, data, response and timer registers are reset as well. |
+| Tmr_g             | boolean  | false   | **true**: local TMR. Every register three times with a majority voter. |
 
 ## Interfaces
 

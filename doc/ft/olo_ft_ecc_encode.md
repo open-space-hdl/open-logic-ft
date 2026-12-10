@@ -55,6 +55,9 @@ The `Pipeline_g` generic inserts register stages on the encode datapath. The ran
 | Width_g    | positive | -       | Number of uncoded data bits                                  |
 | Pipeline_g | natural  | 0       | Number of register stages (range _0..1_). 0 = combinational output, 1 = register near output. |
 | UseReady_g | boolean  | true    | If _true_, _In\_Ready_ honours back-pressure from _Out\_Ready_ (shadow-register pipeline). If _false_, _In\_Ready_ is hard-wired to '1' and the pipeline is a plain register chain. |
+| AsyncReset_g | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](../base/reset_and_tmr.md) |
+| ResetAll_g | boolean  | false   | **false**: only registers that hold state are reset<br>**true**: the data registers of the pipeline (_Pipeline_g_ > 0) are reset as well. |
+| Tmr_g      | boolean  | false   | **true**: local TMR. The pipeline registers three times with a majority voter. The error injection latch is not triplicated: an upset in it flips one bit of one codeword, which the SECDED code corrects. |
 
 ## Interfaces
 

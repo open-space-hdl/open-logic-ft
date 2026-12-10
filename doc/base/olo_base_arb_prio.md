@@ -29,6 +29,9 @@ and without output register (_Latency\_g = 0_ resp. 1).
 | :-------- | :------- | ------- | :----------------------------------------------------------- |
 | Width_g   | positive | -       | Number of requesters (number of bits in _In_Req_ and _Out_Grant_ vectors) |
 | Latency_g | natural  | 1       | Number of output registers (0 means combinatorial output)    |
+| AsyncReset_g | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](./reset_and_tmr.md) |
+| ResetAll_g | boolean  | false   | Reset of every register. No effect: this entity resets every register in any case. |
+| Tmr_g     | boolean  | false   | **true**: local TMR. The output registers (_Latency_g_ > 0) three times with a majority voter. |
 
 ## Interfaces
 

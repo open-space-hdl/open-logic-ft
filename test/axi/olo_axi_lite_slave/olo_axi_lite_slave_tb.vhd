@@ -33,6 +33,9 @@ entity olo_axi_lite_slave_tb is
     generic (
         AxiAddrWidth_g      : positive                          := 32;
         AxiDataWidth_g      : positive range 8 to positive'high := 16;
+        AsyncReset_g        : boolean                           := false;
+        ResetAll_g          : boolean                           := false;
+        Tmr_g               : boolean                           := false;
         runner_cfg          : string
     );
 end entity;
@@ -141,6 +144,45 @@ begin
                 -- Check de-assertion or Write
                 wait until rising_edge(Clk);
                 check_equal(Rb_Wr, '0', "Rb_Wr not de-asserted");
+            end if;
+
+            -- A reset between two clock edges acts at once (AsyncReset_g) or at the next clock edge. The address and data
+            -- registers are reset only if every register is reset (ResetAll_g, AsyncReset_g or Tmr_g).
+            if run("ResetStyle") then
+                push_single_write(net, AxiMaster_c, to_unsigned(32, AddrWidth_c), X"1D");
+                wait_until_idle(net, as_sync(AxiMaster_c));
+                wait until falling_edge(Clk);
+                check_equal(Rb_Addr, 32, "Rb_Addr before reset");
+                check_equal(Rb_WrData, 16#1D#, "Rb_WrData before reset");
+
+                -- Reset in the middle of the clock cycle
+                Rst <= '1';
+                wait for 0.25 * Clk_Period_c;
+                if AsyncReset_g then
+                    check_equal(Rb_Addr, 0, "Rb_Addr not reset before the clock edge (asynchronous)");
+                    check_equal(Rb_WrData, 0, "Rb_WrData not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(Rb_Addr, 32, "Rb_Addr reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * Clk_Period_c;
+                if AsyncReset_g or ResetAll_g or Tmr_g then
+                    check_equal(Rb_Addr, 0, "Rb_Addr not reset (every register is reset)");
+                    check_equal(Rb_WrData, 0, "Rb_WrData not reset (every register is reset)");
+                    check_equal(Rb_ByteEna, 0, "Rb_ByteEna not reset (every register is reset)");
+                else
+                    check_equal(Rb_Addr, 32, "Rb_Addr reset (only the state is reset)");
+                    check_equal(Rb_WrData, 16#1D#, "Rb_WrData reset (only the state is reset)");
+                end if;
+                check_equal(Rb_Wr, '0', "Rb_Wr after reset");
+                check_equal(Rb_Rd, '0', "Rb_Rd after reset");
+                Rst <= '0';
+
+                -- Normal operation after the reset
+                push_single_write(net, AxiMaster_c, to_unsigned(64, AddrWidth_c), X"2E");
+                wait until rising_edge(Clk) and Rb_Wr = '1';
+                check_equal(Rb_Addr, 64, "Rb_Addr after reset");
+                check_equal(Rb_WrData, 16#2E#, "Rb_WrData after reset");
             end if;
 
             -- Single read from registers
@@ -295,7 +337,10 @@ begin
     i_dut : entity olo.olo_axi_lite_slave
         generic map (
             AxiAddrWidth_g      => AxiAddrWidth_g,
-            AxiDataWidth_g      => AxiDataWidth_g
+            AxiDataWidth_g      => AxiDataWidth_g,
+            AsyncReset_g        => AsyncReset_g,
+            ResetAll_g          => ResetAll_g,
+            Tmr_g               => Tmr_g
         )
         port map (
             -- System

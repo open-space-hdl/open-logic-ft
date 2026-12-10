@@ -28,6 +28,9 @@ For an AXI4-Lite attached variant, see [olo_ft_ecc_monitor_axi](./olo_ft_ecc_mon
 | :------------- | :------- | ------- | :----------------------------------------------------------- |
 | Channels_g     | positive | -       | Number of monitored channels (range 1 to 255). One channel is one SEC/DED source pair (one ft instance, or one port of a dual-port one). |
 | CounterWidth_g | positive | 16      | Width of each saturating counter (range 1 to 16). The 16-bit maximum lets one channel's SEC and DED counters share a single 32-bit register word. |
+| AsyncReset_g   | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](../base/reset_and_tmr.md) |
+| ResetAll_g     | boolean  | false   | **false**: only registers that hold state are reset<br>**true**: the read data registers (_Rd_SecCnt_, _Rd_DedCnt_) are reset as well. |
+| Tmr_g          | boolean  | false   | **true**: local TMR. Every register three times with a majority voter. |
 
 ## Interfaces
 

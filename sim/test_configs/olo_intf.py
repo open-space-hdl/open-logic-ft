@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------------------------------------------
 # Imports
 # ---------------------------------------------------------------------------------------------------
-from .utils import named_config
+from .utils import named_config, reset_tmr_configs
 import importlib.util
 import os
 
@@ -88,12 +88,18 @@ def add_configs(olo_tb):
         for ResetLvel in [0, 1]:
             named_config(tb, {'SyncStages_g': SyncStages, 'RstLevel_g': ResetLvel})
             named_config(tb, {'SyncStages_g': SyncStages, 'RstLevel_g': ResetLvel, 'SyncTmr_g': True})
+    for ResetLvel in [0, 1]:
+        reset_tmr_configs(tb, {'SyncStages_g': 3, 'RstLevel_g': ResetLvel})
 
     ### olo_intf_sync SEU ###
     # SEU testbenches are skipped for GHDL with the LLVM backend (see run.py)
     for tb in olo_tb.get_test_benches('*olo_intf_sync_seu_tb', allow_empty=True):
         for Tmr in [True, False]:
             named_config(tb, {'SyncTmr_g': Tmr})
+        # Tmr_g triplicates the chains as SyncTmr_g; both reset styles
+        for AsyncReset in [False, True]:
+            named_config(tb, {'SyncTmr_g': False, 'Tmr_g': True, 'AsyncReset_g': AsyncReset})
+        named_config(tb, {'SyncTmr_g': True, 'AsyncReset_g': True})
 
     ### olo_intf_clk_meas ###
     clk_meas_tb = 'olo_intf_clk_meas_tb'

@@ -36,7 +36,10 @@ entity olo_ft_fifo_sync_tb is
         AlmFullOn_g     : boolean                 := true;
         AlmEmptyOn_g    : boolean                 := true;
         RamBehavior_g   : string                  := "RBW";
-        ReadyRstState_g : integer range 0 to 1    := 1
+        ReadyRstState_g : integer range 0 to 1    := 1;
+        AsyncReset_g    : boolean                 := false;
+        ResetAll_g      : boolean                 := false;
+        Tmr_g           : boolean                 := false
     );
 end entity;
 
@@ -446,6 +449,40 @@ begin
                 end loop;
 
             ---------------------------------------------------------------------------------------
+            -- A reset between two clock edges acts at once (AsyncReset_g) or at the next clock edge
+            elsif run("ResetStyle") then
+
+                for i in 0 to 2 loop
+                    push_axi_stream(net, AxisMaster_c, toUslv(i + 16#50#, Width_g));
+                end loop;
+
+                wait_until_idle(net, as_sync(AxisMaster_c));
+                wait for 5 * ClkPeriod_c;
+                wait until falling_edge(Clk);
+                check_equal(In_Level, 3, "In_Level before reset");
+
+                -- Reset in the middle of the clock cycle
+                Rst <= '1';
+                wait for 0.25 * ClkPeriod_c;
+                if AsyncReset_g then
+                    check_equal(In_Level, 0, "In_Level not reset before the clock edge (asynchronous)");
+                    check_equal(Out_Valid, '0', "Out_Valid not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(In_Level, 3, "In_Level reset before the clock edge (synchronous)");
+                    check_equal(Out_Valid, '1', "Out_Valid reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClkPeriod_c;
+                check_equal(In_Level, 0, "In_Level not reset after the clock edge");
+                check_equal(Empty, '1', "Empty not set after the clock edge");
+                Rst <= '0';
+
+                -- Clean recovery
+                Flip_v := (others => '0');
+                ftPushBeat(net, AxisMaster_c, Clk, In_ErrInj_BitFlip, In_ErrInj_Valid, toUslv(16#78#, Width_g), Flip_v);
+                ftExpectBeat(net, AxisSlave_c, toUslv(16#78#, Width_g), Flip_v, "Beat after reset");
+
+            ---------------------------------------------------------------------------------------
             elsif run("ReadyRstState") then
                 wait until rising_edge(Clk);
                 Rst <= '1';
@@ -504,7 +541,10 @@ begin
             AlmEmptyOn_g    => AlmEmptyOn_g,
             AlmEmptyLevel_g => AlmEmptyLevel_c,
             RamBehavior_g   => RamBehavior_g,
-            ReadyRstState_g => toStdl(ReadyRstState_g)
+            ReadyRstState_g => toStdl(ReadyRstState_g),
+            AsyncReset_g    => AsyncReset_g,
+            ResetAll_g      => ResetAll_g,
+            Tmr_g           => Tmr_g
         )
         port map (
             Clk               => Clk,

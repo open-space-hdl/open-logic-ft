@@ -40,6 +40,9 @@ every third pulse to the output, _In_Ratio_ must be set to 2.
 | :--------- | :------- | ------- | :----------------------------------------------------------- |
 | MaxRatio_g | positive | -       | Maximum ratio supported.<br />If _In_Ratio_ is left unconnected, exactly the ratio assigned to _MaxRatio_g_ is implemented. |
 | Latency_g  | natural  | 1       | 0 = Combinatorial output, 1 = Registered output              |
+| AsyncReset_g | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](./reset_and_tmr.md) |
+| ResetAll_g | boolean  | false   | Reset of every register. No effect: this entity resets every register in any case. |
+| Tmr_g      | boolean  | false   | **true**: local TMR. Every register three times with a majority voter. |
 
 ## Interfaces
 

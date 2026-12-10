@@ -29,6 +29,8 @@ library ieee;
 
 library work;
     use work.olo_base_pkg_math.all;
+    use work.olo_base_pkg_attribute.all;
+    use work.olo_base_pkg_tmr.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -43,7 +45,11 @@ entity olo_ft_private_scrubber is
         -- Optional internal pacer: one scrub pass every ScrubPeriod_g seconds. Free-running when
         -- ScrubPeriod_g = 0.0 (the default). ScrubClkHz_g must be the actual Clk frequency.
         ScrubClkHz_g       : real;
-        ScrubPeriod_g      : real    := 0.0
+        ScrubPeriod_g      : real    := 0.0;
+        -- Reset style and local TMR of the registers (see the wrappers)
+        AsyncReset_g       : boolean := false;
+        ResetAll_g         : boolean := false;
+        Tmr_g              : boolean := false
     );
     port (
         -- Clock and Reset
@@ -111,6 +117,20 @@ architecture rtl of olo_ft_private_scrubber is
         WbData      : std_logic_vector(Width_g - 1 downto 0);
     end record;
 
+    -- Reset value of every register
+    constant TwoProcessRst_c : TwoProcess_r := (
+        Fsm         => Idle_s,
+        ScrubAddr   => (others => '0'),
+        WaitCnt     => 0,
+        ValidPipe   => (others => '0'),
+        PassDone    => '0',
+        ScrubActive => '0',
+        Overrun     => '0',
+        EccSecReg   => '0',
+        EccDedReg   => '0',
+        WbData      => (others => '0')
+    );
+
     signal r, r_next : TwoProcess_r;
 
     -- Scrubber-internal requests (FSM -> muxes). Scrub_RdReq/Scrub_WrReq are mutually exclusive,
@@ -169,7 +189,10 @@ begin
         i_strobe : entity work.olo_base_strobe_gen
             generic map (
                 FreqClkHz_g    => ScrubClkHz_g,
-                FreqStrobeHz_g => BaseHz_c
+                FreqStrobeHz_g => BaseHz_c,
+                AsyncReset_g   => AsyncReset_g,
+                ResetAll_g     => ResetAll_g,
+                Tmr_g          => Tmr_g
             )
             port map (
                 Clk       => Clk,
@@ -179,7 +202,10 @@ begin
 
         i_div : entity work.olo_base_strobe_div
             generic map (
-                MaxRatio_g => DivRatio_c
+                MaxRatio_g   => DivRatio_c,
+                AsyncReset_g => AsyncReset_g,
+                ResetAll_g   => ResetAll_g,
+                Tmr_g        => Tmr_g
             )
             port map (
                 Clk       => Clk,
@@ -333,29 +359,111 @@ begin
 
     end process;
 
-    -- *** Sequential Process ***
-    p_seq : process (Clk) is
+    -- *** Overrun warning (simulation only) ***
+    -- synthesis translate_off
+    p_overrun : process (Clk) is
     begin
         if rising_edge(Clk) then
-            r <= r_next;
-
-            -- synthesis translate_off
             assert r_next.Overrun = '0'
                 report "olo_ft_private_scrubber: scrub pass did not complete within ScrubPeriod_g (overrun)"
                 severity warning;
-            -- synthesis translate_on
-
-            if Rst = '1' then
-                r.Fsm         <= Idle_s;
-                r.ScrubAddr   <= (others => '0');
-                r.PassDone    <= '0';
-                r.ScrubActive <= '0';
-                r.Overrun     <= '0';
-                -- WaitCnt is intentionally not reset (loaded in Idle_s before ReadWait_s reads it).
-                -- ValidPipe is reset so no spurious read-return pulse occurs at startup.
-                r.ValidPipe <= (others => '0');
-            end if;
         end if;
     end process;
+
+    -- synthesis translate_on
+
+    -- *** Sequential Process ***
+    g_reg : if not Tmr_g generate
+
+        p_seq : process (Clk, Rst) is
+        begin
+            if AsyncReset_g and Rst = '1' then
+                r <= TwoProcessRst_c;
+            elsif rising_edge(Clk) then
+                r <= r_next;
+                if not AsyncReset_g and Rst = '1' then
+                    if ResetAll_g then
+                        r <= TwoProcessRst_c;
+                    else
+                        r.Fsm         <= Idle_s;
+                        r.ScrubAddr   <= (others => '0');
+                        r.PassDone    <= '0';
+                        r.ScrubActive <= '0';
+                        r.Overrun     <= '0';
+                        -- WaitCnt is intentionally not reset (loaded in Idle_s before ReadWait_s reads it).
+                        -- ValidPipe is reset so no spurious read-return pulse occurs at startup.
+                        r.ValidPipe <= (others => '0');
+                    end if;
+                end if;
+            end if;
+        end process;
+
+    end generate;
+
+    -- *** Sequential Process, local TMR ***
+    -- Three copies of the registers, each loading the next value computed from the voted value
+    g_reg_tmr : if Tmr_g generate
+
+        type TwoProcessTmr_t is array (0 to 2) of TwoProcess_r;
+
+        function majority (a, b, c : ScrubFsm_t) return ScrubFsm_t is
+        begin
+            if a = b or a = c then
+                return a;
+            end if;
+            return b;
+        end function;
+
+        function majority (a, b, c : TwoProcess_r) return TwoProcess_r is
+        begin
+            return (
+                Fsm         => majority(a.Fsm, b.Fsm, c.Fsm),
+                ScrubAddr   => majority(a.ScrubAddr, b.ScrubAddr, c.ScrubAddr),
+                WaitCnt     => majority(a.WaitCnt, b.WaitCnt, c.WaitCnt),
+                ValidPipe   => majority(a.ValidPipe, b.ValidPipe, c.ValidPipe),
+                PassDone    => majority(a.PassDone, b.PassDone, c.PassDone),
+                ScrubActive => majority(a.ScrubActive, b.ScrubActive, c.ScrubActive),
+                Overrun     => majority(a.Overrun, b.Overrun, c.Overrun),
+                EccSecReg   => majority(a.EccSecReg, b.EccSecReg, c.EccSecReg),
+                EccDedReg   => majority(a.EccDedReg, b.EccDedReg, c.EccDedReg),
+                WbData      => majority(a.WbData, b.WbData, c.WbData)
+            );
+        end function;
+
+        signal RegCopies : TwoProcessTmr_t;
+
+        -- Synthesis attributes - keep the copies apart, no automatic TMR of the copies
+        attribute syn_preserve of RegCopies     : signal is SynPreserve_SuppressChanges_c;
+        attribute dont_touch of RegCopies       : signal is DontTouch_SuppressChanges_c;
+        attribute preserve of RegCopies         : signal is Preserve_SuppressChanges_c;
+        attribute dont_merge of RegCopies       : signal is DontMerge_SuppressChanges_c;
+        attribute syn_radhardlevel of RegCopies : signal is SynRadhardlevel_None_c;
+
+    begin
+
+        g_copy : for i in 0 to 2 generate
+            -- Reset of the copy (own net, so that a testbench can upset a single copy)
+            signal CopyRst : std_logic;
+        begin
+
+            CopyRst <= Rst;
+
+            p_seq : process (Clk, CopyRst) is
+            begin
+                if AsyncReset_g and CopyRst = '1' then
+                    RegCopies(i) <= TwoProcessRst_c;
+                elsif rising_edge(Clk) then
+                    RegCopies(i) <= r_next;
+                    if not AsyncReset_g and CopyRst = '1' then
+                        RegCopies(i) <= TwoProcessRst_c;
+                    end if;
+                end if;
+            end process;
+
+        end generate;
+
+        r <= majority(RegCopies(0), RegCopies(1), RegCopies(2));
+
+    end generate;
 
 end architecture;

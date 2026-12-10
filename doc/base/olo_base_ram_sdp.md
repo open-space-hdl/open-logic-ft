@@ -34,6 +34,9 @@ The RAM is implemented in pure VHDL but in a way that allows tools to implement 
 | RamBehavior_g   | string   | "RBW"   | Controls the RAM behavior. Must match the behavior of RAM resources of the target technology for efficient implementation.<br>"RBW": Read-before-write - more common common, hence the default <br>"WBR": Write-before-read<br>If you are unsure what behavior your target device offers, try both settings and check which one is correctly mapped to RAM resources using the synthesis report. |
 | InitString_g    | string   | ""      | Initialization data for the memory formatted as comma separated list of hex calues (e.g. "0x1234, 0x0ABC"). Each value _MUST_ have the 0x prefix.<br />The first value goes to address 0, the second one to address 1 and so on. |
 | InitFormat_g    | string   | "NONE"  | "NONE": RAM is not initialized<br />"HEX": RAM is initialized with InitString_g interpreted as list of hex values.<br />**Note:** Not all technologies support RAM initialization. Check the documentation of your technology/tools for details. |
+| AsyncReset_g    | boolean  | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](./reset_and_tmr.md) |
+| ResetAll_g      | boolean  | false   | Reset of every register. No effect: this entity resets every register in any case. The memory and its read data registers are never reset. |
+| Tmr_g           | boolean  | false   | **true**: local TMR. The read valid pipeline three times with a majority voter. The memory and its read data registers are not triplicated. |
 
 For some technologies, _RamBehavior_g="WBR" must be used to allow mapping RAM to distributed memory. It's best to
 verify correct mappping by a quick test-synthesis with the target toolchain.

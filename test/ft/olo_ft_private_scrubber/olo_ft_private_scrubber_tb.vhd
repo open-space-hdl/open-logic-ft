@@ -16,6 +16,7 @@ library vunit_lib;
 
 library olo;
     use olo.olo_base_pkg_math.all;
+    use olo.olo_base_pkg_logic.all;
 
 library work;
     use work.olo_test_ft_pkg.all;
@@ -39,7 +40,10 @@ entity olo_ft_private_scrubber_tb is
         Width_g            : positive range 2 to 32 := 8;
         Depth_g            : positive               := 16;
         TotalReadLatency_g : positive range 1 to 3  := 1;
-        SinglePortRam_g    : boolean                := false
+        SinglePortRam_g    : boolean                := false;
+        AsyncReset_g       : boolean                := false;
+        ResetAll_g         : boolean                := false;
+        Tmr_g              : boolean                := false
     );
 end entity;
 
@@ -144,7 +148,10 @@ begin
             TotalReadLatency_g => TotalReadLatency_g,
             SinglePortRam_g    => SinglePortRam_g,
             ScrubClkHz_g       => 100.0e6,
-            ScrubPeriod_g      => 0.0
+            ScrubPeriod_g      => 0.0,
+            AsyncReset_g       => AsyncReset_g,
+            ResetAll_g         => ResetAll_g,
+            Tmr_g              => Tmr_g
         )
         port map (
             Clk            => Clk,
@@ -700,6 +707,45 @@ begin
                 ftWaitPasses(1, Clk, Scrub_PassDone);
 
                 check_equal(ErrState(0), ErrNone_c, "ResetMidPassSweep: scrubbing recovers after reset");
+
+            -- A reset between two clock edges acts at once (AsyncReset_g) or at the next clock edge. The write-back
+            -- register (visible on Ram_Wr_Data without a user write) is reset only if every register is reset
+            -- (ResetAll_g, AsyncReset_g or Tmr_g).
+            elsif run("ResetStyle") then
+
+                -- Every word all ones, so that the scrubber reads non-zero data
+                for a in 0 to Depth_g - 1 loop
+                    User_Wr_Addr <= toUslv(a, AddrWidth_c);
+                    User_Wr_Data <= onesVector(Width_g);
+                    User_Wr_Ena  <= '1';
+                    wait until rising_edge(Clk);
+                end loop;
+
+                User_Wr_Ena <= '0';
+
+                for i in 1 to 2 * OpCycles_c loop
+                    wait until rising_edge(Clk);
+                end loop;
+
+                wait until falling_edge(Clk);
+                check_equal(Ram_Wr_Data, onesVector(Width_g), "ResetStyle: write-back data before reset");
+
+                -- Reset in the middle of the clock cycle
+                Rst <= '1';
+                wait for 0.25 * ClkPeriod_c;
+                if AsyncReset_g then
+                    check_equal(Ram_Wr_Data, zerosVector(Width_g), "ResetStyle: not reset before the clock edge (asynchronous)");
+                else
+                    check_equal(Ram_Wr_Data, onesVector(Width_g), "ResetStyle: reset before the clock edge (synchronous)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClkPeriod_c;
+                if AsyncReset_g or ResetAll_g or Tmr_g then
+                    check_equal(Ram_Wr_Data, zerosVector(Width_g), "ResetStyle: not reset (every register is reset)");
+                else
+                    check_equal(Ram_Wr_Data, onesVector(Width_g), "ResetStyle: reset (only the state is reset)");
+                end if;
+                Rst <= '0';
 
             end if;
 

@@ -39,6 +39,9 @@ flags indicate whether a single-bit error was corrected or a double-bit error wa
 | RamStyle_g      | string    | "auto"  | Controls the RAM implementation resource                     |
 | RamBehavior_g   | string    | "RBW"   | Controls the RAM behavior. "RBW" or "WBR"                    |
 | ReadyRstState_g | std_logic | '1'     | Value of _In_Ready_ during reset. Behaves exactly as in [olo_base_fifo_sync](../base/olo_base_fifo_sync.md). |
+| AsyncReset_g    | boolean   | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](../base/reset_and_tmr.md) |
+| ResetAll_g      | boolean   | false   | Reset of every register. No effect: this entity resets every register in any case. |
+| Tmr_g           | boolean   | false   | **true**: local TMR. The registers of the FIFO three times with a majority voter. The memory and the error injection latch are not triplicated. |
 
 ## Interfaces
 

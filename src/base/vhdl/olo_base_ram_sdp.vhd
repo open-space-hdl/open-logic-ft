@@ -27,6 +27,7 @@ library work;
     use work.olo_base_pkg_math.all;
     use work.olo_base_pkg_attribute.all;
     use work.olo_base_pkg_string.all;
+    use work.olo_base_pkg_tmr.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -41,7 +42,10 @@ entity olo_base_ram_sdp is
         RamBehavior_g   : string   := "RBW";
         UseByteEnable_g : boolean  := false;
         InitString_g    : string   := "";
-        InitFormat_g    : string   := "NONE"
+        InitFormat_g    : string   := "NONE";
+        AsyncReset_g    : boolean  := false;
+        ResetAll_g      : boolean  := false;
+        Tmr_g           : boolean  := false
     );
     port (
         Clk         : in    std_logic;
@@ -171,17 +175,22 @@ begin
 
     end generate;
 
-    -- RdValid pipeline - synchronous
-    g_sync_valid : if not IsAsync_g generate
+    -- The read data registers are memory: they are neither reset nor triplicated. Every other register is reset, so
+    -- ResetAll_g has no effect.
 
-        p_rdvalid : process (Clk) is
+    -- RdValid pipeline - synchronous
+    g_sync_valid : if not IsAsync_g and not Tmr_g generate
+
+        p_rdvalid : process (Clk, Rst) is
         begin
-            if rising_edge(Clk) then
+            if AsyncReset_g and Rst = '1' then
+                RdValidPipe <= (others => '0');
+            elsif rising_edge(Clk) then
                 RdValidPipe(1)                <= Rd_Ena;
                 RdValidPipe(2 to RdLatency_g) <= RdValidPipe(1 to RdLatency_g-1);
 
                 -- Reset
-                if Rst = '1' then
+                if not AsyncReset_g and Rst = '1' then
                     RdValidPipe <= (others => '0');
                 end if;
             end if;
@@ -190,20 +199,92 @@ begin
     end generate;
 
     -- RdValid pipeline - asynchronous
-    g_async_valid : if IsAsync_g generate
+    g_async_valid : if IsAsync_g and not Tmr_g generate
 
-        p_rdvalid : process (Rd_Clk) is
+        p_rdvalid : process (Rd_Clk, Rd_Rst) is
         begin
-            if rising_edge(Rd_Clk) then
+            if AsyncReset_g and Rd_Rst = '1' then
+                RdValidPipe <= (others => '0');
+            elsif rising_edge(Rd_Clk) then
                 RdValidPipe(1)                <= Rd_Ena;
                 RdValidPipe(2 to RdLatency_g) <= RdValidPipe(1 to RdLatency_g-1);
 
                 -- Reset
-                if Rd_Rst = '1' then
+                if not AsyncReset_g and Rd_Rst = '1' then
                     RdValidPipe <= (others => '0');
                 end if;
             end if;
         end process;
+
+    end generate;
+
+    -- RdValid pipeline, local TMR: three copies, each loading the shifted voted value
+    g_valid_tmr : if Tmr_g generate
+
+        type RdValidCopies_t is array (0 to 2) of std_logic_vector(1 to RdLatency_g);
+
+        signal RdValidCopies : RdValidCopies_t;
+
+        -- Synthesis attributes - suppress shift register extraction
+        attribute shreg_extract of RdValidCopies : signal is ShregExtract_SuppressExtraction_c;
+
+        -- Synthesis attributes - keep the copies apart, no automatic TMR of the copies
+        attribute syn_preserve of RdValidCopies     : signal is SynPreserve_SuppressChanges_c;
+        attribute dont_touch of RdValidCopies       : signal is DontTouch_SuppressChanges_c;
+        attribute preserve of RdValidCopies         : signal is Preserve_SuppressChanges_c;
+        attribute dont_merge of RdValidCopies       : signal is DontMerge_SuppressChanges_c;
+        attribute syn_radhardlevel of RdValidCopies : signal is SynRadhardlevel_None_c;
+
+    begin
+
+        g_copy : for i in 0 to 2 generate
+            -- Reset of the copy (own net, so that a testbench can upset a single copy)
+            signal CopyRst : std_logic;
+        begin
+
+            -- Read side on Clk (IsAsync_g = false)
+            g_clk : if not IsAsync_g generate
+
+                CopyRst <= Rst;
+
+                p_rdvalid : process (Clk, CopyRst) is
+                begin
+                    if AsyncReset_g and CopyRst = '1' then
+                        RdValidCopies(i) <= (others => '0');
+                    elsif rising_edge(Clk) then
+                        RdValidCopies(i)(1)                <= Rd_Ena;
+                        RdValidCopies(i)(2 to RdLatency_g) <= RdValidPipe(1 to RdLatency_g-1);
+                        if not AsyncReset_g and CopyRst = '1' then
+                            RdValidCopies(i) <= (others => '0');
+                        end if;
+                    end if;
+                end process;
+
+            end generate;
+
+            -- Read side on Rd_Clk (IsAsync_g = true)
+            g_rd_clk : if IsAsync_g generate
+
+                CopyRst <= Rd_Rst;
+
+                p_rdvalid : process (Rd_Clk, CopyRst) is
+                begin
+                    if AsyncReset_g and CopyRst = '1' then
+                        RdValidCopies(i) <= (others => '0');
+                    elsif rising_edge(Rd_Clk) then
+                        RdValidCopies(i)(1)                <= Rd_Ena;
+                        RdValidCopies(i)(2 to RdLatency_g) <= RdValidPipe(1 to RdLatency_g-1);
+                        if not AsyncReset_g and CopyRst = '1' then
+                            RdValidCopies(i) <= (others => '0');
+                        end if;
+                    end if;
+                end process;
+
+            end generate;
+
+        end generate;
+
+        RdValidPipe <= majority(RdValidCopies(0), RdValidCopies(1), RdValidCopies(2));
 
     end generate;
 

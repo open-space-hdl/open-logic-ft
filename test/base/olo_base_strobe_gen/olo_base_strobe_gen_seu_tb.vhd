@@ -1,0 +1,200 @@
+---------------------------------------------------------------------------------------------------
+-- Copyright (c) 2026 by Julian Schneider
+-- Authors: Julian Schneider
+---------------------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------------------
+-- Description
+---------------------------------------------------------------------------------------------------
+-- Upset tests of the local TMR (Tmr_g) of olo_base_strobe_gen. A copy of the registers is upset by
+-- forcing its reset through a VHDL-2008 external name for one clock cycle.
+
+---------------------------------------------------------------------------------------------------
+-- Libraries
+---------------------------------------------------------------------------------------------------
+library ieee;
+    use ieee.std_logic_1164.all;
+    use ieee.numeric_std.all;
+
+library vunit_lib;
+    context vunit_lib.vunit_context;
+
+library olo;
+    use olo.olo_base_pkg_math.all;
+    use olo.olo_base_pkg_logic.all;
+
+---------------------------------------------------------------------------------------------------
+-- Entity
+---------------------------------------------------------------------------------------------------
+-- vunit: run_all_in_same_sim
+entity olo_base_strobe_gen_seu_tb is
+    generic (
+        runner_cfg   : string;
+        AsyncReset_g : boolean := false
+    );
+end entity;
+
+architecture sim of olo_base_strobe_gen_seu_tb is
+
+    -----------------------------------------------------------------------------------------------
+    -- Constants
+    -----------------------------------------------------------------------------------------------
+    constant FreqClkHz_c    : real    := 100.0e6;
+    constant FreqStrobeHz_c : real    := 10.0e6;
+    constant PeriodClks_c   : natural := 10;
+    constant ClkPeriod_c    : time    := (1 sec) / FreqClkHz_c;
+
+    -----------------------------------------------------------------------------------------------
+    -- Interface Signals
+    -----------------------------------------------------------------------------------------------
+    signal Clk       : std_logic := '0';
+    signal Rst       : std_logic := '1';
+    signal Out_Valid : std_logic;
+
+    -----------------------------------------------------------------------------------------------
+    -- TB Signals
+    -----------------------------------------------------------------------------------------------
+    signal UpsetReq    : natural                  := 0;
+    signal UpsetCopies : std_logic_vector(0 to 2) := "000";
+    signal Strobes     : natural                  := 0;
+    signal WrongPeriod : natural                  := 0;
+
+    -----------------------------------------------------------------------------------------------
+    -- Procedures
+    -----------------------------------------------------------------------------------------------
+    -- Copy mask with only copy c selected
+    function oneCopy (c : natural) return std_logic_vector is
+        variable Mask_v : std_logic_vector(0 to 2) := "000";
+    begin
+        Mask_v(c) := '1';
+        return Mask_v;
+    end function;
+
+begin
+
+    -----------------------------------------------------------------------------------------------
+    -- DUT
+    -----------------------------------------------------------------------------------------------
+    i_dut : entity olo.olo_base_strobe_gen
+        generic map (
+            FreqClkHz_g    => FreqClkHz_c,
+            FreqStrobeHz_g => FreqStrobeHz_c,
+            AsyncReset_g   => AsyncReset_g,
+            Tmr_g          => true
+        )
+        port map (
+            Clk       => Clk,
+            Rst       => Rst,
+            Out_Valid => Out_Valid
+        );
+
+    -----------------------------------------------------------------------------------------------
+    -- Clock
+    -----------------------------------------------------------------------------------------------
+    Clk <= not Clk after 0.5 * ClkPeriod_c;
+
+    -----------------------------------------------------------------------------------------------
+    -- TB Control
+    -----------------------------------------------------------------------------------------------
+    test_runner_watchdog(runner, 100 us);
+
+    p_control : process is
+        variable Wrong_v   : natural;
+        variable Strobes_v : natural;
+    begin
+        test_runner_setup(runner, runner_cfg);
+
+        while test_suite loop
+
+            -- Reset
+            wait until falling_edge(Clk);
+            Rst <= '1';
+            wait for 5 * ClkPeriod_c;
+            wait until falling_edge(Clk);
+            Rst <= '0';
+            wait for 3 * PeriodClks_c * ClkPeriod_c;
+
+            -- An upset of one copy at a time is masked: every strobe period stays exact
+            if run("Upset-Single") then
+                Wrong_v   := WrongPeriod;
+                Strobes_v := Strobes;
+
+                -- Upsets at every phase of the counter
+                for i in 0 to 29 loop
+                    UpsetCopies <= oneCopy(i mod 3);
+                    UpsetReq    <= UpsetReq + 1;
+                    wait for (PeriodClks_c + 1) * ClkPeriod_c;
+                end loop;
+
+                wait for 2 * PeriodClks_c * ClkPeriod_c;
+                check_equal(WrongPeriod, Wrong_v, "Strobe period changed by an upset of one copy");
+                check(Strobes - Strobes_v >= 30, "Strobes missing");
+
+            -- An upset of two copies at the same time is visible: the counter restarts and a period is longer (proves
+            -- that the injection reaches every copy)
+            elsif run("Upset-Double") then
+
+                for c in 0 to 2 loop
+                    Wrong_v     := WrongPeriod;
+                    wait until falling_edge(Clk) and Out_Valid = '1';
+                    wait for 4 * ClkPeriod_c;
+                    UpsetCopies <= not oneCopy(c);
+                    UpsetReq    <= UpsetReq + 1;
+                    wait for 3 * PeriodClks_c * ClkPeriod_c;
+                    check(WrongPeriod > Wrong_v, "Strobe period not changed by an upset of all copies but " & integer'image(c));
+                end loop;
+
+            end if;
+
+        end loop;
+
+        -- TB done
+        test_runner_cleanup(runner);
+    end process;
+
+    -----------------------------------------------------------------------------------------------
+    -- Strobe period monitor (in clock cycles)
+    -----------------------------------------------------------------------------------------------
+    p_monitor : process (Clk) is
+        variable Cycles_v : natural := 0;
+        variable Ref_v    : boolean := false;
+    begin
+        if rising_edge(Clk) then
+            Cycles_v := Cycles_v + 1;
+            if Rst = '1' then
+                Cycles_v := 0;
+                Ref_v    := false;
+            elsif Out_Valid = '1' then
+                -- The first strobe after reset has no reference
+                if Cycles_v /= PeriodClks_c and Ref_v then
+                    WrongPeriod <= WrongPeriod + 1;
+                end if;
+                Strobes  <= Strobes + 1;
+                Cycles_v := 0;
+                Ref_v    := true;
+            end if;
+        end if;
+    end process;
+
+    -----------------------------------------------------------------------------------------------
+    -- Upset injection: the reset of the selected copies is forced for one clock cycle
+    -----------------------------------------------------------------------------------------------
+    g_upset : for c in 0 to 2 generate
+
+        p_upset : process is
+            alias CopyRst is << signal .olo_base_strobe_gen_seu_tb.i_dut.g_reg_tmr.g_copy(c).CopyRst : std_logic >>;
+        begin
+            wait on UpsetReq;
+            if UpsetCopies(c) = '1' then
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClkPeriod_c;
+                CopyRst <= force '1';
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClkPeriod_c;
+                CopyRst <= release;
+            end if;
+        end process;
+
+    end generate;
+
+end architecture;

@@ -14,6 +14,32 @@ import re
 # ---------------------------------------------------------------------------------------------------
 # Functionality
 # ---------------------------------------------------------------------------------------------------
+# Reset style and local TMR (generics AsyncReset_g, ResetAll_g and Tmr_g): every option alone and TMR with the
+# asynchronous reset. Added to a representative configuration of each test bench of an entity with these generics.
+RESET_TMR_OPTIONS = [{'AsyncReset_g': True}, {'ResetAll_g': True}, {'Tmr_g': True},
+                     {'Tmr_g': True, 'AsyncReset_g': True}]
+
+def reset_tmr_configs(tb, base : dict = None):
+    """
+    Add the configurations of RESET_TMR_OPTIONS to a test bench
+    :param tb: Test bench
+    :param base: Generics of the representative configuration the options are added to
+    """
+    for options in RESET_TMR_OPTIONS:
+        named_config(tb, (base or {}) | options)
+
+def seu_configs(olo_tb, tb_name : str, base : dict = None):
+    """
+    Add both reset styles to an upset test bench of the local TMR (Tmr_g). The upset test benches force signals
+    through VHDL-2008 external names and are skipped for GHDL with the LLVM backend (see run.py).
+    :param olo_tb: Testbench library
+    :param tb_name: Name of the upset test bench
+    :param base: Further generics of both configurations
+    """
+    for tb in olo_tb.get_test_benches(f'*{tb_name}', allow_empty=True):
+        for AsyncReset in [False, True]:
+            named_config(tb, (base or {}) | {'AsyncReset_g': AsyncReset})
+
 def named_config(tb, map : dict, pre_config = None, short_name = None):
     cfg_name = "-".join([f"{k}={v}" for k, v in map.items()])
     if short_name is not None:

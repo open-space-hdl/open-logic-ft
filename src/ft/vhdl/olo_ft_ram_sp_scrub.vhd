@@ -40,7 +40,10 @@ entity olo_ft_ram_sp_scrub is
         RamBehavior_g  : string               := "RBW";
         EccPipeline_g  : natural range 0 to 2 := 0;
         ScrubClkHz_g   : real;
-        ScrubPeriod_g  : real                 := 0.0
+        ScrubPeriod_g  : real                 := 0.0;
+        AsyncReset_g   : boolean              := false;
+        ResetAll_g     : boolean              := false;
+        Tmr_g          : boolean              := false
     );
     port (
         -- Clock and Reset
@@ -99,7 +102,10 @@ begin
             TotalReadLatency_g => RamRdLatency_g + EccPipeline_g,
             SinglePortRam_g    => true,
             ScrubClkHz_g       => ScrubClkHz_g,
-            ScrubPeriod_g      => ScrubPeriod_g
+            ScrubPeriod_g      => ScrubPeriod_g,
+            AsyncReset_g       => AsyncReset_g,
+            ResetAll_g         => ResetAll_g,
+            Tmr_g              => Tmr_g
         )
         port map (
             Clk             => Clk,
@@ -135,7 +141,10 @@ begin
             RamRdLatency_g => RamRdLatency_g,
             RamStyle_g     => RamStyle_g,
             RamBehavior_g  => RamBehavior_g,
-            EccPipeline_g  => EccPipeline_g
+            EccPipeline_g  => EccPipeline_g,
+            AsyncReset_g   => AsyncReset_g,
+            ResetAll_g     => ResetAll_g,
+            Tmr_g          => Tmr_g
         )
         port map (
             Clk            => Clk,

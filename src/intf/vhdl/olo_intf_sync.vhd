@@ -35,7 +35,10 @@ entity olo_intf_sync is
         Width_g      : positive              := 1;
         RstLevel_g   : std_logic             := '0';
         SyncStages_g : positive range 2 to 4 := 2;
-        SyncTmr_g    : boolean               := false
+        SyncTmr_g    : boolean               := false;
+        AsyncReset_g : boolean               := false;
+        ResetAll_g   : boolean               := false;
+        Tmr_g        : boolean               := false
     );
     port (
         -- control signals
@@ -52,6 +55,10 @@ end entity;
 ---------------------------------------------------------------------------------------------------
 
 architecture struct of olo_intf_sync is
+
+    -- Triplicated chains: requested for the synchronizer (SyncTmr_g) or for every register (Tmr_g). Every register is
+    -- reset, so ResetAll_g has no effect.
+    constant TripleChains_c : boolean := SyncTmr_g or Tmr_g;
 
     -- Types
     type SyncStages_t is array(0 to SyncStages_g - 2) of std_logic_vector(Width_g - 1 downto 0);
@@ -91,9 +98,12 @@ architecture struct of olo_intf_sync is
 begin
 
     -- Synchronizer process
-    p_outff : process (Clk) is
+    p_outff : process (Clk, Rst) is
     begin
-        if rising_edge(Clk) then
+        if AsyncReset_g and Rst = '1' then
+            Reg0 <= (others => RstLevel_g);
+            RegN <= (others => (others => RstLevel_g));
+        elsif rising_edge(Clk) then
             -- *** Synchronization ***
             -- First two stages
             Reg0    <= DataAsync;
@@ -105,7 +115,7 @@ begin
             end loop;
 
             -- *** Reset ***
-            if Rst = '1' then
+            if not AsyncReset_g and Rst = '1' then
                 Reg0 <= (others => RstLevel_g);
                 RegN <= (others => (others => RstLevel_g));
             end if;
@@ -113,12 +123,12 @@ begin
     end process;
 
     -- Single synchronizer chain: output is content of last sync stage
-    g_single : if not SyncTmr_g generate
+    g_single : if not TripleChains_c generate
         DataSync <= RegN(RegN'high);
     end generate;
 
     -- Triplicated synchronizer chains: two more chains, majority voter after the last sync stages
-    g_tmr : if SyncTmr_g generate
+    g_tmr : if TripleChains_c generate
 
         type ChainOut_t is array (0 to 2) of std_logic_vector(Width_g - 1 downto 0);
 
@@ -161,9 +171,12 @@ begin
 
         begin
 
-            p_outff : process (Clk) is
+            p_outff : process (Clk, Rst) is
             begin
-                if rising_edge(Clk) then
+                if AsyncReset_g and Rst = '1' then
+                    Reg0 <= (others => RstLevel_g);
+                    RegN <= (others => (others => RstLevel_g));
+                elsif rising_edge(Clk) then
                     Reg0    <= DataAsync;
                     RegN(0) <= Reg0;
 
@@ -171,7 +184,7 @@ begin
                         RegN(i) <= RegN(i - 1);
                     end loop;
 
-                    if Rst = '1' then
+                    if not AsyncReset_g and Rst = '1' then
                         Reg0 <= (others => RstLevel_g);
                         RegN <= (others => (others => RstLevel_g));
                     end if;

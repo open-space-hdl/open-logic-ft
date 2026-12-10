@@ -56,6 +56,9 @@ Use _aequidistant mode_ if a constant number of clock cycles between _Out_Valid_
 | FreqClkHz_g      | real    | -       | Clock frequency in Hz                              |
 | FreqStrobeHz_g   | real    | -       | Pulse frequency to generate in Hz                  |
 | FractionalMode_g | boolean | false   | true: Fractional mode <br>false: Aequidistant mode |
+| AsyncReset_g     | boolean | false   | **false**: synchronous reset<br>**true**: asynchronous reset, every register is reset<br>See [Reset Style and Local TMR](./reset_and_tmr.md) |
+| ResetAll_g       | boolean | false   | Reset of every register. No effect: this entity resets every register in any case. |
+| Tmr_g            | boolean | false   | **true**: local TMR. Every register three times with a majority voter. |
 
 **Note:** Fractional Mode is only supported for a factor of less than 1'000'000 between _FreqClkHz_g_ and
 _FreqStrobeHz_g_.

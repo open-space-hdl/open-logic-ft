@@ -28,6 +28,8 @@ library work;
     use work.olo_base_pkg_math.all;
     use work.olo_base_pkg_logic.all;
     use work.olo_base_pkg_string.all;
+    use work.olo_base_pkg_attribute.all;
+    use work.olo_base_pkg_tmr.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -36,7 +38,10 @@ entity olo_axi_lite_slave is
     generic (
         AxiAddrWidth_g      : positive := 8;
         AxiDataWidth_g      : positive := 32;
-        ReadTimeoutClks_g   : positive := 100
+        ReadTimeoutClks_g   : positive := 100;
+        AsyncReset_g        : boolean  := false;
+        ResetAll_g          : boolean  := false;
+        Tmr_g               : boolean  := false
     );
     port (
         -- Control Sgignals
@@ -101,6 +106,24 @@ architecture rtl of olo_axi_lite_slave is
         RResp   : Resp_t;
         ToCnt   : natural range 0 to ReadTimeoutClks_g-1;
     end record;
+
+    -- Reset value of every register
+    constant TwoProcessRst_c : TwoProcess_r := (
+        State   => Idle,
+        ArReady => '0',
+        AwReady => '0',
+        WReady  => '0',
+        BValid  => '0',
+        RValid  => '0',
+        RData   => (others => '0'),
+        Addr    => (others => '0'),
+        ByteEna => (others => '0'),
+        WrData  => (others => '0'),
+        Wr      => '0',
+        Rd      => '0',
+        RResp   => AxiResp_Okay_c,
+        ToCnt   => 0
+    );
 
     signal r, r_next : TwoProcess_r;
 
@@ -229,21 +252,101 @@ begin
     end process;
 
     -- *** Sequential Process ***
-    p_seq : process (Clk) is
-    begin
-        if rising_edge(Clk) then
-            r <= r_next;
-            if Rst = '1' then
-                r.State   <= Idle;
-                r.ArReady <= '0';
-                r.AwReady <= '0';
-                r.WReady  <= '0';
-                r.Wr      <= '0';
-                r.BValid  <= '0';
-                r.Rd      <= '0';
-                r.RValid  <= '0';
+    g_reg : if not Tmr_g generate
+
+        p_seq : process (Clk, Rst) is
+        begin
+            if AsyncReset_g and Rst = '1' then
+                r <= TwoProcessRst_c;
+            elsif rising_edge(Clk) then
+                r <= r_next;
+                if not AsyncReset_g and Rst = '1' then
+                    if ResetAll_g then
+                        r <= TwoProcessRst_c;
+                    else
+                        r.State   <= Idle;
+                        r.ArReady <= '0';
+                        r.AwReady <= '0';
+                        r.WReady  <= '0';
+                        r.Wr      <= '0';
+                        r.BValid  <= '0';
+                        r.Rd      <= '0';
+                        r.RValid  <= '0';
+                    end if;
+                end if;
             end if;
-        end if;
-    end process;
+        end process;
+
+    end generate;
+
+    -- *** Sequential Process, local TMR ***
+    -- Three copies of the registers, each loading the next value computed from the voted value
+    g_reg_tmr : if Tmr_g generate
+
+        type TwoProcessTmr_t is array (0 to 2) of TwoProcess_r;
+
+        function majority (a, b, c : Fsm_t) return Fsm_t is
+        begin
+            if a = b or a = c then
+                return a;
+            end if;
+            return b;
+        end function;
+
+        function majority (a, b, c : TwoProcess_r) return TwoProcess_r is
+        begin
+            return (
+                State   => majority(a.State, b.State, c.State),
+                ArReady => majority(a.ArReady, b.ArReady, c.ArReady),
+                AwReady => majority(a.AwReady, b.AwReady, c.AwReady),
+                WReady  => majority(a.WReady, b.WReady, c.WReady),
+                BValid  => majority(a.BValid, b.BValid, c.BValid),
+                RValid  => majority(a.RValid, b.RValid, c.RValid),
+                RData   => majority(a.RData, b.RData, c.RData),
+                Addr    => majority(a.Addr, b.Addr, c.Addr),
+                ByteEna => majority(a.ByteEna, b.ByteEna, c.ByteEna),
+                WrData  => majority(a.WrData, b.WrData, c.WrData),
+                Wr      => majority(a.Wr, b.Wr, c.Wr),
+                Rd      => majority(a.Rd, b.Rd, c.Rd),
+                RResp   => majority(a.RResp, b.RResp, c.RResp),
+                ToCnt   => majority(a.ToCnt, b.ToCnt, c.ToCnt)
+            );
+        end function;
+
+        signal RegCopies : TwoProcessTmr_t;
+
+        -- Synthesis attributes - keep the copies apart, no automatic TMR of the copies
+        attribute syn_preserve of RegCopies     : signal is SynPreserve_SuppressChanges_c;
+        attribute dont_touch of RegCopies       : signal is DontTouch_SuppressChanges_c;
+        attribute preserve of RegCopies         : signal is Preserve_SuppressChanges_c;
+        attribute dont_merge of RegCopies       : signal is DontMerge_SuppressChanges_c;
+        attribute syn_radhardlevel of RegCopies : signal is SynRadhardlevel_None_c;
+
+    begin
+
+        g_copy : for i in 0 to 2 generate
+            -- Reset of the copy (own net, so that a testbench can upset a single copy)
+            signal CopyRst : std_logic;
+        begin
+
+            CopyRst <= Rst;
+
+            p_seq : process (Clk, CopyRst) is
+            begin
+                if AsyncReset_g and CopyRst = '1' then
+                    RegCopies(i) <= TwoProcessRst_c;
+                elsif rising_edge(Clk) then
+                    RegCopies(i) <= r_next;
+                    if not AsyncReset_g and CopyRst = '1' then
+                        RegCopies(i) <= TwoProcessRst_c;
+                    end if;
+                end if;
+            end process;
+
+        end generate;
+
+        r <= majority(RegCopies(0), RegCopies(1), RegCopies(2));
+
+    end generate;
 
 end architecture;

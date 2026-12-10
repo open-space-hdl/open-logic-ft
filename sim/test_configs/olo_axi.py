@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------------------------------------
 # Imports
 # ---------------------------------------------------------------------------------------------------
-from .utils import named_config, ieee_warning_configs
+from .utils import named_config, ieee_warning_configs, reset_tmr_configs, seu_configs
 
 # ---------------------------------------------------------------------------------------------------
 # Functionality
@@ -23,6 +23,10 @@ def add_configs(olo_tb):
     for AxiAddrWidth in [8, 12, 16, 32]:
         for AxiDataWidth in [8, 16, 32, 128]:
             named_config(tb, {'AxiAddrWidth_g': AxiAddrWidth, 'AxiDataWidth_g': AxiDataWidth})
+    reset_tmr_configs(tb, {'AxiAddrWidth_g': 12, 'AxiDataWidth_g': 32})
+
+    ### olo_axi_lite_slave SEU (local TMR) ###
+    seu_configs(olo_tb, 'olo_axi_lite_slave_seu_tb')
 
     ### olo_axi_master_simple ###
     axi_master_simple_tb = 'olo_axi_master_simple_tb'

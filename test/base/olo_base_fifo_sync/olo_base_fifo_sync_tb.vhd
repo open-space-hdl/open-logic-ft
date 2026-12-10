@@ -30,7 +30,10 @@ entity olo_base_fifo_sync_tb is
         AlmEmptyOn_g    : boolean              := true;
         Depth_g         : natural              := 32;
         RamBehavior_g   : string               := "RBW";
-        ReadyRstState_g : integer range 0 to 1 := 1
+        ReadyRstState_g : integer range 0 to 1 := 1;
+        AsyncReset_g    : boolean              := false;
+        ResetAll_g      : boolean              := false;
+        Tmr_g           : boolean              := false
     );
 end entity;
 
@@ -81,7 +84,10 @@ begin
             AlmEmptyOn_g        => AlmEmptyOn_g,
             AlmEmptyLevel_g     => AlmEmptyLevel_c,
             RamBehavior_g       => RamBehavior_g,
-            ReadyRstState_g     => toStdl(ReadyRstState_g)
+            ReadyRstState_g     => toStdl(ReadyRstState_g),
+            AsyncReset_g        => AsyncReset_g,
+            ResetAll_g          => ResetAll_g,
+            Tmr_g               => Tmr_g
         )
         port map (
             Clk       => Clk,
@@ -144,6 +150,49 @@ begin
                 if AlmEmptyOn_g then
                     check_equal(AlmEmpty, '1',  "AlmEmpty reset state not '1'");
                 end if;
+
+            -- A reset between two clock edges acts at once (AsyncReset_g) or at the next clock edge
+            elsif run("ResetStyle") then
+                -- Write three words
+                wait until falling_edge(Clk);
+                Out_Ready <= '0';
+                In_Valid  <= '1';
+
+                for i in 1 to 3 loop
+                    In_Data <= toUslv(i, DataWidth_c);
+                    wait until falling_edge(Clk);
+                end loop;
+
+                In_Valid <= '0';
+                wait until falling_edge(Clk);
+                check_equal(In_Level, 3, "In_Level before reset");
+
+                -- Reset in the middle of the clock cycle
+                Rst <= '1';
+                wait for 0.25 * ClockPeriod_c;
+                if AsyncReset_g then
+                    check_equal(In_Level, 0, "In_Level not reset before the clock edge (asynchronous reset)");
+                    check_equal(Out_Valid, '0', "Out_Valid not reset before the clock edge (asynchronous reset)");
+                else
+                    check_equal(In_Level, 3, "In_Level reset before the clock edge (synchronous reset)");
+                    check_equal(Out_Valid, '1', "Out_Valid reset before the clock edge (synchronous reset)");
+                end if;
+                wait until rising_edge(Clk);
+                wait for 0.25 * ClockPeriod_c;
+                check_equal(In_Level, 0, "In_Level not reset after the clock edge");
+                check_equal(Out_Level, 0, "Out_Level not reset after the clock edge");
+                check_equal(Empty, '1', "Empty not set after the clock edge");
+                Rst <= '0';
+
+                -- Normal operation after the reset
+                wait until falling_edge(Clk);
+                In_Data  <= x"00A5";
+                In_Valid <= '1';
+                wait until falling_edge(Clk);
+                In_Valid <= '0';
+                wait until falling_edge(Clk);
+                check_equal(Out_Valid, '1', "Out_Valid after reset");
+                check_equal(Out_Data, 16#00A5#, "Out_Data after reset");
 
             elsif run("TwoWordsWriteAndRead") then
 

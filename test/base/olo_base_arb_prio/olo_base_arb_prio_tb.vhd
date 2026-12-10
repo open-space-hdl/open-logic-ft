@@ -25,7 +25,10 @@ library olo;
 entity olo_base_arb_prio_tb is
     generic (
         runner_cfg          : string;
-        Latency_g           : natural := 1
+        Latency_g           : natural := 1;
+        AsyncReset_g        : boolean := false;
+        ResetAll_g          : boolean := false;
+        Tmr_g               : boolean := false
     );
 end entity;
 
@@ -64,8 +67,11 @@ begin
     -----------------------------------------------------------------------------------------------
     i_dut : entity olo.olo_base_arb_prio
         generic map (
-            Width_g   => Width_c,
-            Latency_g => Latency_g
+            Width_g      => Width_c,
+            Latency_g    => Latency_g,
+            AsyncReset_g => AsyncReset_g,
+            ResetAll_g   => ResetAll_g,
+            Tmr_g        => Tmr_g
         )
         port map (
             Clk         => Clk,
@@ -150,6 +156,33 @@ begin
                 wait until rising_edge(Clk);
                 wait for 1 ns;
                 CheckGrant    <= false;
+            end if;
+
+            -- A reset between two clock edges clears the output registers at once (AsyncReset_g) or at the next clock
+            -- edge
+            if run("ResetStyle") then
+                if Latency_g > 0 then
+                    wait until falling_edge(Clk);
+                    In_Req <= "01000";
+
+                    for i in 1 to Latency_g + 1 loop
+                        wait until falling_edge(Clk);
+                    end loop;
+
+                    check_equal(Out_Grant, 2#01000#, "Out_Grant before reset");
+                    Rst <= '1';
+                    wait for 0.25 * Clk_Period_c;
+                    if AsyncReset_g then
+                        check_equal(Out_Grant, 0, "Out_Grant not reset before the clock edge (asynchronous)");
+                    else
+                        check_equal(Out_Grant, 2#01000#, "Out_Grant reset before the clock edge (synchronous)");
+                    end if;
+                    wait until rising_edge(Clk);
+                    wait for 0.25 * Clk_Period_c;
+                    check_equal(Out_Grant, 0, "Out_Grant not reset after the clock edge");
+                    In_Req <= "00000";
+                    Rst    <= '0';
+                end if;
             end if;
 
             wait for 1 us; -- Wait for all checks to complete before stopping

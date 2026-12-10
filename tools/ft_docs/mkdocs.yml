@@ -55,6 +55,7 @@ nav:
   - Entity list: doc/EntityList.md
   - base:
       - Clock crossing principles: doc/base/clock_crossing_principles.md
+      - Reset style and local TMR: doc/base/reset_and_tmr.md
       - doc/base/*.md
   - axi: doc/axi/*.md
   - intf: doc/intf/*.md

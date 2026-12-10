@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------------------------------------
 # Imports
 # ---------------------------------------------------------------------------------------------------
-from .utils import named_config
+from .utils import named_config, reset_tmr_configs, seu_configs
 import importlib.util
 import os
 
@@ -132,6 +132,18 @@ def add_configs(olo_tb):
         for Be in [True, False]:
             for Width in [8, 16]: 
                 named_config(tb, {'InitFormat_g': 'HEX', 'Width_g': Width, 'UseByteEnable_g' : Be})
+        # Reset style and local TMR (not offered by olo_base_ram_tdp)
+        if tb_name == "olo_base_ram_sp_tb":
+            reset_tmr_configs(tb, {'RdLatency_g': 2})
+        if tb_name == "olo_base_ram_sdp_tb":
+            for Async in [False, True]:
+                reset_tmr_configs(tb, {'RdLatency_g': 2, 'IsAsync_g': Async})
+
+    ### olo_base_ram_sp / olo_base_ram_sdp SEU (local TMR) ###
+    for RdLatency in [1, 2]:
+        seu_configs(olo_tb, 'olo_base_ram_sp_seu_tb', {'RdLatency_g': RdLatency})
+    for Async in [False, True]:
+        seu_configs(olo_tb, 'olo_base_ram_sdp_seu_tb', {'IsAsync_g': Async})
 
     ### olo_base_fifo_... non-packet ###
     fifo_tbs = ['olo_base_fifo_sync_tb', 'olo_base_fifo_async_tb']
@@ -146,6 +158,7 @@ def add_configs(olo_tb):
         if tb_name == "olo_base_fifo_sync_tb":
             Depth = 53 #For Sync FIFO, completely odd depths are allowed
             named_config(tb, {'Depth_g': Depth})
+            reset_tmr_configs(tb)
         for AlmFull in [True, False]:
             for AlmEmpty in [True, False]:
                 named_config(tb, {"AlmFullOn_g": AlmFull, "AlmEmptyOn_g": AlmEmpty})
@@ -156,6 +169,9 @@ def add_configs(olo_tb):
                 named_config(tb, {"SyncStages_g": Stages, "SyncTmr_g": True})
             for Opt in ["SPEED", "LATENCY"]:
                 named_config(tb, {"Optimization_g": Opt})
+
+    ### olo_base_fifo_sync SEU (local TMR) ###
+    seu_configs(olo_tb, 'olo_base_fifo_sync_seu_tb')
 
     ### olo_base_wconv_xn2n ###
     wconv_xn2n_tb = 'olo_base_wconv_xn2n_tb'
@@ -216,6 +232,12 @@ def add_configs(olo_tb):
         for UseReady in [True, False]:
             RandomStall = True
             named_config(tb, {'Stages_g': Stages, 'UseReady_g': UseReady, 'RandomStall_g': RandomStall})
+    for UseReady in [True, False]:
+        reset_tmr_configs(tb, {'Stages_g': 2, 'UseReady_g': UseReady, 'RandomStall_g': True})
+
+    ### olo_base_pl_stage SEU (local TMR) ###
+    for UseReady in [True, False]:
+        seu_configs(olo_tb, 'olo_base_pl_stage_seu_tb', {'UseReady_g': UseReady})
 
     ### olo_base_delay ###
     delay_tb = 'olo_base_delay_tb'
@@ -277,6 +299,11 @@ def add_configs(olo_tb):
     tb = olo_tb.test_bench(arb_prio_tb)
     for Latency in [0, 1, 3]:
         named_config(tb, {'Latency_g': Latency})
+    reset_tmr_configs(tb, {'Latency_g': 2})
+
+    ### olo_base_arb_prio SEU (local TMR) ###
+    for Latency in [1, 3]:
+        seu_configs(olo_tb, 'olo_base_arb_prio_seu_tb', {'Latency_g': Latency})
 
     ### olo_base_arb_rr ###
     arb_rr_tb = 'olo_base_arb_rr_tb'
@@ -295,6 +322,11 @@ def add_configs(olo_tb):
     for Freq in ["10.0e6", "13.2e6"]:
         for FMode in [False, True]:
             named_config(tb, {'FreqStrobeHz_g': Freq, 'FractionalMode_g' : FMode})
+    for FMode in [False, True]:
+        reset_tmr_configs(tb, {'FreqStrobeHz_g': "13.2e6", 'FractionalMode_g' : FMode})
+
+    ### olo_base_strobe_gen SEU (local TMR) ###
+    seu_configs(olo_tb, 'olo_base_strobe_gen_seu_tb')
 
     ### olo_base_strobe_div ###
     strobe_div_tbs = ['olo_base_strobe_div_tb', 'olo_base_strobe_div_backpressonly_tb']
@@ -302,6 +334,13 @@ def add_configs(olo_tb):
         tb = olo_tb.test_bench(tb_name)
         for Latency in [0, 1]:
             named_config(tb, {'Latency_g': Latency})
+    tb = olo_tb.test_bench('olo_base_strobe_div_tb')
+    for Latency in [0, 1]:
+        reset_tmr_configs(tb, {'Latency_g': Latency})
+
+    ### olo_base_strobe_div SEU (local TMR) ###
+    for Latency in [0, 1]:
+        seu_configs(olo_tb, 'olo_base_strobe_div_seu_tb', {'Latency_g': Latency})
     strobe_div_fixratio_tb ='olo_base_strobe_div_fixratio_tb'
     tb = olo_tb.test_bench(strobe_div_fixratio_tb)
     for Latency in [0, 1]:
@@ -411,6 +450,10 @@ def add_configs(olo_tb):
     for BitFlip in [True, False]:
         for InvertOutput in [True, False]:
             named_config(tb, {'BitflipOutput_g': BitFlip, 'InvertOutput_g' : InvertOutput})
+    reset_tmr_configs(tb, {'CrcWidth_g': 16, 'DataWidth_g': 8})
+
+    ### olo_base_crc SEU (local TMR) ###
+    seu_configs(olo_tb, 'olo_base_crc_seu_tb')
 
     # Test Be feature
     crc_tb = 'olo_base_crc_be_tb'
