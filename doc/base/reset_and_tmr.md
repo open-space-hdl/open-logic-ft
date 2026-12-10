@@ -133,5 +133,7 @@ wait until rising_edge(Clk);
 CopyRst <= release;
 ```
 
-The upset testbenches of _Open Logic_ (_\*\_seu_tb.vhd_) use this mechanism. GHDL with the LLVM backend does not support
-external names; these testbenches are skipped there.
+With the asynchronous reset, the copy keeps its reset value after the release until the next clock edge; keep
+upsets of different copies at least three clock cycles apart, otherwise two copies can hold a wrong value at the same
+time. The upset testbenches of _Open Logic_ (_\*\_seu_tb.vhd_) use this mechanism. GHDL with the LLVM backend does not
+support external names; these testbenches are skipped there.

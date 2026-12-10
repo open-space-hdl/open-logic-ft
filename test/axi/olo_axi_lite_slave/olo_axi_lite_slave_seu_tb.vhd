@@ -143,14 +143,16 @@ begin
             wait until rising_edge(Clk);
 
             -- An upset of one copy at a time, at every phase of the transactions, is masked: every write reaches the
-            -- register file and every read returns the written value
+            -- register file and every read returns the written value. The upsets are at least three clock cycles
+            -- apart: with the asynchronous reset a copy keeps its reset value until the clock edge after the release,
+            -- so upsets one clock cycle apart could hit two copies at the same time.
             if run("Upset-Single") then
 
                 for r in 0 to Regs_c - 1 loop
                     push_single_write(net, AxiMaster_c, to_unsigned(4 * r, AddrWidth_c), regValue(r));
                     UpsetCopies <= oneCopy(r mod 3);
                     UpsetReq    <= UpsetReq + 1;
-                    wait for (r mod 5 + 1) * Clk_Period_c;
+                    wait for (r mod 5 + 3) * Clk_Period_c;
                 end loop;
 
                 wait_until_idle(net, as_sync(AxiMaster_c));
@@ -159,7 +161,7 @@ begin
                     expect_single_read(net, AxiMaster_c, to_unsigned(4 * r, AddrWidth_c), regValue(r));
                     UpsetCopies <= oneCopy((r + 1) mod 3);
                     UpsetReq    <= UpsetReq + 1;
-                    wait for (r mod 5 + 1) * Clk_Period_c;
+                    wait for (r mod 5 + 3) * Clk_Period_c;
                 end loop;
 
                 wait_until_idle(net, as_sync(AxiMaster_c));
