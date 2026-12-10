@@ -377,14 +377,17 @@ begin
                 -- Packet 0 (2 beats)
                 pushPacket(net, beats => 2, useLast => false, useFirst => true);
                 wait_until_idle(net, as_sync(AxisMaster_c));
+                wait until falling_edge(Clk); -- Out_Crc is a register output: check it after the clock edge
                 check_equal(getResponse(beats => 2), Out_Crc, "Pkt0");
                 -- Packet 1 (1 beat)
                 pushPacket(net, beats => 1, useLast => false, useFirst => true);
                 wait_until_idle(net, as_sync(AxisMaster_c));
+                wait until falling_edge(Clk);
                 check_equal(getResponse(beats => 1), Out_Crc, "Pkt1");
                 -- Packet 2 (3 beats)
                 pushPacket(net, beats => 3, useLast => false, useFirst => true);
                 wait_until_idle(net, as_sync(AxisMaster_c));
+                wait until falling_edge(Clk);
                 check_equal(getResponse(beats => 3), Out_Crc, "Pkt2");
             end if;
 
