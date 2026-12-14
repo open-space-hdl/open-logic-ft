@@ -118,6 +118,17 @@ package olo_base_pkg_attribute is
     attribute syn_ramstyle : string;
     attribute syn_romstyle : string;
 
+    -- *** Keep a State Machine as Written ***
+    -- No state machine extraction: the state register keeps the encoding of the code, and the next-state logic,
+    -- including the recovery from unused codes (when others), is implemented as written.
+    -- For Synplify use syn_preserve (above) on the state register: it also stops the sequential optimizations that
+    -- treat unused codes as don't care, which syn_state_machine and syn_encoding do not.
+
+    -- Tools:
+    -- - Vivado (AMD)
+    attribute fsm_encoding : string;
+    constant FsmEncoding_SuppressExtraction_c : string := "none";
+
     -- *** Exclude Registers from automatic TMR (Triple Modular Redundancy) ***
     -- Used for synchronizer registers: voters between the stages of a synchronizer reduce the metastability MTBF.
     -- Tools:
