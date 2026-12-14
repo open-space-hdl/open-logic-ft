@@ -99,9 +99,20 @@ Further properties:
   from merging them: _syn_preserve_ (Synplify, Efinity, Gowin), _dont_touch_ (Vivado), _preserve_ and _dont_merge_
   (Quartus). _syn_radhardlevel_ = "none" keeps the automatic TMR of Synplify from triplicating the copies once more.
   Synplify still removes the copies of registers whose outputs are not used, like other unused logic.
-- Check in the synthesis report that the number of registers has tripled. That the copies are kept was checked with
-  GHDL synthesis and with Synplify Pro of Libero SoC 2025.2 (PolarFire); for the other tools the attributes are in
-  place but have not been checked.
+- Check in the synthesis report that the number of registers has tripled. The entities of this page were synthesized
+  with all outputs used in five configurations (default, _AsyncReset_g_, _ResetAll_g_, _Tmr_g_, _Tmr_g_ with
+  _AsyncReset_g_):
+  - Synplify Pro of Libero SoC 2025.2 (PolarFire): all copies are kept by _syn_preserve_; _dont_touch_ or _keep_
+    alone do not keep them.
+  - Vivado 2022.1 (UltraScale+): all copies are kept by _dont_touch_, also after _opt_design_; _keep_ keeps them as
+    well, _syn_preserve_ alone does not. With _dont_touch_ on the copies, Vivado may implement the synchronous reset
+    in the logic before the D input instead of the reset pin of the flip-flop; the reset stays synchronous.
+  - GHDL synthesis: the copies are kept without attributes.
+  - Yosys 0.69 reading the Verilog netlist of the GHDL synthesis merges the copies: the attributes arrive as
+    attributes of nets, not of the registers. The flow with the GHDL plugin of Yosys has not been checked.
+
+  In both tools every register that is reset used the reset of the selected style: the asynchronous reset input of
+  the flip-flop with _AsyncReset_g_ = true, a synchronous reset otherwise.
 
 Not triplicated, by design:
 
@@ -137,3 +148,37 @@ With the asynchronous reset, the copy keeps its reset value after the release un
 upsets of different copies at least three clock cycles apart, otherwise two copies can hold a wrong value at the same
 time. The upset testbenches of _Open Logic_ (_\*\_seu_tb.vhd_) use this mechanism. GHDL with the LLVM backend does not
 support external names; these testbenches are skipped there.
+
+## Recovery of State Machines
+
+A state machine leaves a state code that no state uses (after an upset of the state register) only if synthesis
+implements its _when others_ branch. Synthesis tools extract state machines, may re-encode them (for example one-hot)
+and treat the codes that cannot be reached as "don't care", which removes the recovery. For a state register of type
+_std_logic_vector_ with named state constants, the following attributes on the register signal keep the encoding and
+the next-state logic as written, including the _when others_ branch:
+
+| Tool     | Attribute               | Constant in [olo_base_pkg_attribute](./olo_base_pkg_attribute.md) |
+| :------- | :---------------------- | :----------------------------------------------------------------- |
+| Vivado   | _fsm_encoding_ = "none" | _FsmEncoding_SuppressExtraction_c_                                 |
+| Synplify | _syn_preserve_ = 1      | _SynPreserve_SuppressChanges_c_                                    |
+
+```vhdl
+signal r, r_next : TwoProcess_r;
+
+attribute fsm_encoding of r : signal is FsmEncoding_SuppressExtraction_c;
+attribute syn_preserve of r : signal is SynPreserve_SuppressChanges_c;
+```
+
+The attributes act on all registers of the signal; Synplify then also keeps registers with a constant value. Synplify
+still treats unreachable codes as "don't care" with _syn_state_machine_ = false or _syn_encoding_ = "original";
+_syn_preserve_ stops these sequential optimizations as well. With _Tmr_g_ = true, the copies carry _syn_preserve_ and
+_dont_touch_, under which neither tool extracts a state machine.
+
+This was checked with a nine-state machine (four state bits, seven unused codes) in Vivado 2022.1 (UltraScale+) and
+Synplify Pro of Libero SoC 2025.2 (PolarFire), in both reset styles: without the attributes both tools encoded the state
+machine one-hot, and from many of the unused one-hot codes the state machine never returned to a state; with the
+attributes the state register kept its four bits and every unused code led to the recovery state of the _when others_
+branch at the next clock edge.
+
+For an enumerated state type the unused codes are not values of the type, so the language defines no recovery for
+them. Such state machines, also those of _Open Logic_, rely on the safe state machine option of the synthesis tool.
