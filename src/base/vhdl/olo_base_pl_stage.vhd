@@ -377,29 +377,30 @@ begin
         -- Local TMR: three copies of the registers, DataReg and VldReg are the voted values
         g_reg_tmr : if Tmr_g generate
 
-            type DataCopies_t is array (0 to 2) of std_logic_vector(Width_g-1 downto 0);
+            -- One record per copy: Vivado does not elaborate a std_logic_vector whose elements are driven by the
+            -- processes of the copies (multiple drivers on every element)
+            type StgCopy_r is record
+                Vld  : std_logic;
+                Data : std_logic_vector(Width_g-1 downto 0);
+            end record;
 
-            signal VldCopies  : std_logic_vector(0 to 2);
-            signal DataCopies : DataCopies_t;
+            type StgCopies_t is array (0 to 2) of StgCopy_r;
+
+            constant StgCopyRst_c : StgCopy_r := (Vld => '0', Data => (others => '0'));
+
+            signal StgCopies : StgCopies_t;
 
             -- Synthesis attributes - suppress shift register extraction
-            attribute shreg_extract of VldCopies  : signal is ShregExtract_SuppressExtraction_c;
-            attribute shreg_extract of DataCopies : signal is ShregExtract_SuppressExtraction_c;
+            attribute shreg_extract of StgCopies : signal is ShregExtract_SuppressExtraction_c;
 
-            attribute syn_srlstyle of VldCopies  : signal is SynSrlstyle_FlipFlops_c;
-            attribute syn_srlstyle of DataCopies : signal is SynSrlstyle_FlipFlops_c;
+            attribute syn_srlstyle of StgCopies : signal is SynSrlstyle_FlipFlops_c;
 
             -- Synthesis attributes - keep the copies apart, no automatic TMR of the copies
-            attribute syn_preserve of VldCopies      : signal is SynPreserve_SuppressChanges_c;
-            attribute syn_preserve of DataCopies     : signal is SynPreserve_SuppressChanges_c;
-            attribute dont_touch of VldCopies        : signal is DontTouch_SuppressChanges_c;
-            attribute dont_touch of DataCopies       : signal is DontTouch_SuppressChanges_c;
-            attribute preserve of VldCopies          : signal is Preserve_SuppressChanges_c;
-            attribute preserve of DataCopies         : signal is Preserve_SuppressChanges_c;
-            attribute dont_merge of VldCopies        : signal is DontMerge_SuppressChanges_c;
-            attribute dont_merge of DataCopies       : signal is DontMerge_SuppressChanges_c;
-            attribute syn_radhardlevel of VldCopies  : signal is SynRadhardlevel_None_c;
-            attribute syn_radhardlevel of DataCopies : signal is SynRadhardlevel_None_c;
+            attribute syn_preserve of StgCopies     : signal is SynPreserve_SuppressChanges_c;
+            attribute dont_touch of StgCopies       : signal is DontTouch_SuppressChanges_c;
+            attribute preserve of StgCopies         : signal is Preserve_SuppressChanges_c;
+            attribute dont_merge of StgCopies       : signal is DontMerge_SuppressChanges_c;
+            attribute syn_radhardlevel of StgCopies : signal is SynRadhardlevel_None_c;
 
         begin
 
@@ -413,22 +414,19 @@ begin
                 p_stg : process (Clk, CopyRst) is
                 begin
                     if AsyncReset_g and CopyRst = '1' then
-                        DataCopies(i) <= (others => '0');
-                        VldCopies(i)  <= '0';
+                        StgCopies(i) <= StgCopyRst_c;
                     elsif rising_edge(Clk) then
-                        DataCopies(i) <= In_Data;
-                        VldCopies(i)  <= In_Valid;
+                        StgCopies(i) <= (Vld => In_Valid, Data => In_Data);
                         if not AsyncReset_g and CopyRst = '1' then
-                            DataCopies(i) <= (others => '0');
-                            VldCopies(i)  <= '0';
+                            StgCopies(i) <= StgCopyRst_c;
                         end if;
                     end if;
                 end process;
 
             end generate;
 
-            DataReg <= majority(DataCopies(0), DataCopies(1), DataCopies(2));
-            VldReg  <= majority(VldCopies(0), VldCopies(1), VldCopies(2));
+            DataReg <= majority(StgCopies(0).Data, StgCopies(1).Data, StgCopies(2).Data);
+            VldReg  <= majority(StgCopies(0).Vld, StgCopies(1).Vld, StgCopies(2).Vld);
 
         end generate;
 
