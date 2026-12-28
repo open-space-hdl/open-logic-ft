@@ -97,6 +97,15 @@ package osh_base_pkg_attribute is
     attribute keep : string;
     constant Keep_SuppressChanges_c : string := "yes";
 
+    -- *** Keep the Hierarchy of an Instance ***
+    -- No optimization across the boundary of the instance, for example no merging of identical instances. The
+    -- registers inside the instance can still be packed into DSP blocks.
+
+    -- Tools:
+    -- - Vivado (AMD)
+    attribute keep_hierarchy : string;
+    constant KeepHierarchy_SuppressChanges_c : string := "yes";
+
     -- *** RAM/ROM Style ***
     -- Those attributes do not come with values. They are controlled by strings entered by the user directly.
 
