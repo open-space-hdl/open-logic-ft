@@ -12,25 +12,25 @@ from .utils import named_config, ieee_warning_configs, reset_tmr_configs, seu_co
 # Functionality
 # ---------------------------------------------------------------------------------------------------
 
-def add_configs(olo_tb):
+def add_configs(osh_tb):
     """
     Add all axi testbench configurations to the VUnit Library
-    :param olo_tb: Testbench library
+    :param osh_tb: Testbench library
     """
     ### osh_axi_lite_slave ###
     axi_lite_slave_tb = 'osh_axi_lite_slave_tb'
-    tb = olo_tb.test_bench(axi_lite_slave_tb)
+    tb = osh_tb.test_bench(axi_lite_slave_tb)
     for AxiAddrWidth in [8, 12, 16, 32]:
         for AxiDataWidth in [8, 16, 32, 128]:
             named_config(tb, {'AxiAddrWidth_g': AxiAddrWidth, 'AxiDataWidth_g': AxiDataWidth})
     reset_tmr_configs(tb, {'AxiAddrWidth_g': 12, 'AxiDataWidth_g': 32})
 
     ### osh_axi_lite_slave SEU ###
-    seu_configs(olo_tb, 'osh_axi_lite_slave_seu_tb')
+    seu_configs(osh_tb, 'osh_axi_lite_slave_seu_tb')
 
     ### osh_axi_master_simple ###
     axi_master_simple_tb = 'osh_axi_master_simple_tb'
-    tb = olo_tb.test_bench(axi_master_simple_tb)
+    tb = osh_tb.test_bench(axi_master_simple_tb)
     for ImplRead in [True, False]:
         for ImplWrite in [True, False]:
             #Skip illegal case where no functionality is implemented
@@ -52,7 +52,7 @@ def add_configs(olo_tb):
 
     ### osh_axi_master_full ###
     axi_master_full_tb = 'osh_axi_master_full_tb'
-    tb = olo_tb.test_bench(axi_master_full_tb)
+    tb = osh_tb.test_bench(axi_master_full_tb)
     #Check Widths
     for AddrWidth in [16, 20, 32]:
         named_config(tb, {'ImplRead_g': True, 'ImplWrite_g': True, 'AxiAddrWidth_g': AddrWidth})
@@ -82,7 +82,7 @@ def add_configs(olo_tb):
 
     ### osh_axi_master_full (random back-to-back commands) ###
     axi_master_full_random_tb = 'osh_axi_master_full_random_tb'
-    tb = olo_tb.test_bench(axi_master_full_random_tb)
+    tb = osh_tb.test_bench(axi_master_full_random_tb)
     #Throughput bounds in per mille of the expected rate (write, read). Where the chaining of the commands sets
     #the rate, each bound lies between the measured rate and the rate with one lost clock cycle per command.
     #Throughput runs without stalls in any case, so it runs only in the configurations without stalls.
@@ -101,7 +101,7 @@ def add_configs(olo_tb):
 
     ### osh_axi_pl_stage ###
     axi_pl_stage_tb = 'osh_axi_pl_stage_tb'
-    tb = olo_tb.test_bench(axi_pl_stage_tb)
+    tb = osh_tb.test_bench(axi_pl_stage_tb)
     for AddrWidth in [32, 64]:
         named_config(tb, {'AddrWidth_g': AddrWidth})
     for DataWidth in [16, 64]:
@@ -115,17 +115,17 @@ def add_configs(olo_tb):
 
     ### osh_axi_lite_decoder ###
     axi_lite_decoder_tb = 'osh_axi_lite_decoder_tb'
-    tb = olo_tb.test_bench(axi_lite_decoder_tb)
+    tb = osh_tb.test_bench(axi_lite_decoder_tb)
     for Ports in [1, 3, 4]:
         named_config(tb, {'Ports_g': Ports})
     named_config(tb, {'Ports_g': 5, 'PortAddrWidth_g': 12, 'AxiAddrWidth_g': 15})
     named_config(tb, {'Ports_g': 2, 'AxiDataWidth_g': 64, 'PortAddrWidth_g': 4})
     named_config(tb, {'Ports_g': 16, 'AxiDataWidth_g': 16, 'PortAddrWidth_g': 10, 'AxiAddrWidth_g': 14})
 
-def add_ieee_configs(olo_tb):
+def add_ieee_configs(osh_tb):
     """
     Add the IEEE warning check configurations of the AXI masters (GHDL only, see ieee_warning_configs)
-    :param olo_tb: Testbench library
+    :param osh_tb: Testbench library
     """
     for tb_name in ['osh_axi_master_simple_tb', 'osh_axi_master_full_tb']:
-        ieee_warning_configs(olo_tb.test_bench(tb_name))
+        ieee_warning_configs(osh_tb.test_bench(tb_name))

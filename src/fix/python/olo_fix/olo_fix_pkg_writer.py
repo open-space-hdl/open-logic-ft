@@ -90,12 +90,12 @@ class olo_fix_pkg_writer:
         # Implementation
         self._vectors[name] = MemberData(type, value, as_string)
 
-    def write_vhdl_pkg(self, pkg_name : str, directory : str, olo_library : str = "olo") -> None:
+    def write_vhdl_pkg(self, pkg_name : str, directory : str, olo_library : str = "osh") -> None:
         """
         Generate the VHDL package
         :param pkg_name: VHDL package name (used as file name too, with .vhd suffix)
         :param directory: Target directory
-        :param olo_library: Name of the VHDL library osh_fix_pkg is compiled into. This argument is optional and the default library is "olo".
+        :param olo_library: Name of the VHDL library osh_fix_pkg is compiled into. This argument is optional and the default library is "osh".
         """
         
         # Assemble Data

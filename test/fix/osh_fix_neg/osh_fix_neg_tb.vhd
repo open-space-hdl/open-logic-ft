@@ -18,9 +18,9 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 
 library work;
     use work.olo_test_fix_stimuli_pkg.all;
@@ -140,7 +140,7 @@ begin
         RstDut <= '0';
     end generate;
 
-    i_dut : entity olo.osh_fix_neg
+    i_dut : entity osh.osh_fix_neg
         generic map (
             AFmt_g      => AFmt_g,
             ResultFmt_g => ResultFmt_g,

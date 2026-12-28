@@ -38,7 +38,7 @@ class ToolEfinity(ToolBase):
             f.write(rendered_template)
 
         # Add Open Logic
-        os.system(f"python3 {self.IMPORT_SOURCES} --project {self.PROJECT_FOLDER}/project.xml --library olo")
+        os.system(f"python3 {self.IMPORT_SOURCES} --project {self.PROJECT_FOLDER}/project.xml --library osh")
 
         # Call Sythesis
         os.chdir(self.PROJECT_FOLDER)

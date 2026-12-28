@@ -18,9 +18,9 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -161,7 +161,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut_a : entity olo.osh_intf_uart
+    i_dut_a : entity osh.osh_intf_uart
         generic map (
             ClkFreq_g       => ClkA_Frequency_c,
             BaudRate_g      => real(BaudRate_g),
@@ -182,7 +182,7 @@ begin
             Uart_Rx         => Uart_B2a
         );
 
-    i_dut_b : entity olo.osh_intf_uart
+    i_dut_b : entity osh.osh_intf_uart
         generic map (
             ClkFreq_g       => ClkA_Frequency_c,    -- This is A Frequency, to make sure i_dut_b has a slightly drifting sampling point
             BaudRate_g      => real(BaudRate_g),

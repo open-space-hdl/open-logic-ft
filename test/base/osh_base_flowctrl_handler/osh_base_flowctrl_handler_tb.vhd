@@ -16,9 +16,9 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -196,7 +196,7 @@ begin
     -- DUT
     -----------------------------------------------------------------------------------------------
     -- Instantiate the osh_base_flowctrl_handler entity
-    i_dut : entity olo.osh_base_flowctrl_handler
+    i_dut : entity osh.osh_base_flowctrl_handler
         generic map (
             InWidth_g           => InWidth_c,
             OutWidth_g          => OutWidth_c,
@@ -220,7 +220,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- Processing Emulation
     -----------------------------------------------------------------------------------------------
-    i_proc : entity olo.osh_base_delay
+    i_proc : entity osh.osh_base_delay
         generic map (
             Width_g         => OutWidth_c+1,
             Delay_g         => Delay_c,

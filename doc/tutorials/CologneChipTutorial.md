@@ -136,7 +136,7 @@ details worth mentioning are discussed.
 The FIFO instance only sets two generics:
 
 ```vhdl
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         generic map ( 
             Width_g         => 4,               
             Depth_g         => 4096                 
@@ -169,7 +169,7 @@ The same concept applies to unused ports. In this case we do neither require ful
 Full/Empty/Level - hence all these signals can be omitted:
 
 ```vhdl
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         ...
         port map (    
               Clk           => Clk,

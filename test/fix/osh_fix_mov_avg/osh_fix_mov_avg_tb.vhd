@@ -18,9 +18,9 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 
 library work;
     use work.olo_test_fix_stimuli_pkg.all;
@@ -135,7 +135,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_fix_mov_avg
+    i_dut : entity osh.osh_fix_mov_avg
         generic map (
             Channels_g        => Channels_g,
             InFmt_g           => InFmt_g,

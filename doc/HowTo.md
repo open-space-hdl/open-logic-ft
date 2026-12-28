@@ -84,7 +84,7 @@ To run the script, follow the steps below:
 
 That's it. Nothing more.
 
-- All _Open Logic_ sources are configured to be compiled into the library _olo_ <br>
+- All _Open Logic_ sources are configured to be compiled into the library _osh_ <br>
   ![Sources](./general/gowin/result.png)
 
 Because Gowin does not support scoped constraints, **NO** constraints are imported. They have to be created
@@ -105,26 +105,26 @@ To run the script, follow the steps below:
    ![MenuEntry](./general/libero/import_sources_run.png)
 3. Select the script _\<open-logic-root\>/tools/libero/import_sources.tcl_ and press _Run_.<br>
    **For VHDL, no arguments are required**, which leads to all files being compiled into the default Open Logic library
-   _olo_. If you wish to compile them into another library, pass the argument `lib=<library-name>`<br>
+   _osh_. If you wish to compile them into another library, pass the argument `lib=<library-name>`<br>
    **For Verilog, pass the argument `lib=work`**. When instantiating VHDL entities from Verilog, SynplifyPro only
    searches for them in the library _work_.<br>
    ![Dialog](./general/libero/import_sources_dialog.png)
 4. In the _Files_ tab you can now see all Open Logic source files showing up. Links are made to the files in their
    original location, they are not copied into the project. All sources are imported into the library selected (see
-   point 3, default is _olo_) and are available to be used.<br>
+   point 3, default is _osh_) and are available to be used.<br>
    In case you do not need all open-logic files and you don't want to clutter the project, just manually remove the
    files you do not need.<br>![Dialog](./general/libero/import_sources_files.png)
 
 ## Use Open Logic in a Questasim Simulation
 
-There is a script to compile all _Open Logic_ sources into a library _olo_. To run the script, follow the steps below:
+There is a script to compile all _Open Logic_ sources into a library _osh_. To run the script, follow the steps below:
 
 1. Open Questasim
 2. In the Questasim TCL shell, execute the command `source <open-logic-root>/tools/questa/vcom_sources.tcl`
 
 That's it. Nothing more.
 
-- All _Open Logic_ sources are configured to be compiled into the library _olo_ <br>
+- All _Open Logic_ sources are configured to be compiled into the library _osh_ <br>
   ![Sources](./general/questa/vcom_sources.png)
 
 ## Use Open Logic in a Efinix Efinity Project
@@ -142,7 +142,7 @@ To run the script, follow the steps below:
 4. Run the command `python3 ./import_sources.py --project <path-to-project-xml> --library <library-name>`<br>
    Replace `<path-to-project-xml>` by the path to the project file (to the _project.xml_ file,
    NOT the _project.peri.xml_).<br>
-   Replace `<library-name>` by the library to compile open-logic sources into (_olo_ for VHDL, _default_ for Verilog)
+   Replace `<library-name>` by the library to compile open-logic sources into (_osh_ for VHDL, _default_ for Verilog)
 5. Open the project in Efinity again. You should now see all _Open Logic_ sources being added.<br>
    In case you do not need all open-logic files and you don't want to clutter the project, just manually remove the
    files you do not need. <br>![Sources](./general/efinity/import_sources.png)
@@ -151,7 +151,7 @@ Two more notes:
 
 - For the usage of _Open Logic_ from Verilog, the _default_ library has to be chosen because Efinity does require the
   top-entity to be in the _default_ library and for Verilog Efinity does only allow using VHDL entities in the same
-  library as the module instantiating them. That's why using VHDL entities in any other library (e.g. named _olo_)
+  library as the module instantiating them. That's why using VHDL entities in any other library (e.g. named _osh_)
   is not possible.
 - You can get help regarding the _import_sources.py_ script by calling `python3 ./import_sources.py -h`
 - The _import_sources.py_ script does create a backup of the project file, so you can restore it if something goes
@@ -171,7 +171,7 @@ the script, follow the steps below:
 
 That's it. Nothing more.
 
-- All _Open Logic_ sources are configured to be compiled into the library _olo_ <br>
+- All _Open Logic_ sources are configured to be compiled into the library _osh_ <br>
   ![Sources](./general/vivado/import_sources_sources.png)
 - A new constraints file for importing all scoped constraints is added to the Vivado project by the script.
   
@@ -200,7 +200,7 @@ To run the script, follow the steps below:
 
 That's it. Nothing more.
 
-- All _Open Logic_ sources are configured to be compiled into the library _olo_ <br>
+- All _Open Logic_ sources are configured to be compiled into the library _osh_ <br>
   ![Sources](./general/quartus/import_sources.png)
 
 Because Quartus does not support scoped constraints, **NO** constraints are imported. They have to be created
@@ -220,7 +220,7 @@ That's it. From there on Open Logic can be used in your project.
 
 An example of this flow is available in the [Cologne Chip Tutorial](./tutorials/CologneChipTutorial.md).
 
-Note: By default Open Logic is compiled into the library _olo_. If you want to use another library, pass the name of
+Note: By default Open Logic is compiled into the library _osh_. If you want to use another library, pass the name of
 the target library through the `--library=<library-name>` argument to the script. For usage from Verilog, use
 `--library=work`.
 
@@ -243,8 +243,8 @@ fusesoc library add --sync-version feature/osh-selectable-tmr open-logic https:/
 > [Open Logic](https://github.com/open-logic/open-logic), which has the entities with the prefix _olo_ and without
 > selectable TMR.
 
-Like for all other tool integrations, Open Logic entities are compiled into the library _olo_ and can be
-instantiated using e.g. `i_fifo : entity olo.osh_base_fifo_sync`.
+Like for all other tool integrations, Open Logic entities are compiled into the library _osh_ and can be
+instantiated using e.g. `i_fifo : entity osh.osh_base_fifo_sync`.
 
 You should now get one package listed for every area in Open Logic (plus the _en_cl_fix_ third-party library the
 _fix_ area depends on). You can use the areas independently (dependencies are modeled in FuseSoC correctly and resolved
@@ -494,11 +494,11 @@ To show simulation results in the GUI, navigate to _\<root\>/sim_ and execute th
 python3 run.py <testcase> --gui
 ```
 
-Where test-case is the exact test-case to display, e.g. "olo_tb.osh_base_cc_bits_tb.D=19-N=20.SimpleTransfer" in above
+Where test-case is the exact test-case to display, e.g. "osh_tb.osh_base_cc_bits_tb.D=19-N=20.SimpleTransfer" in above
 printscreen.
 
 ```shell
-python3 run.py olo_tb.osh_base_cc_bits_tb.D=19-N=20.SimpleTransfer --gui
+python3 run.py osh_tb.osh_base_cc_bits_tb.D=19-N=20.SimpleTransfer --gui
 ```
 
 The simulator GUI will show up (the example is showing GTKWave - the GHDL/NVC GUI): <br>
@@ -588,7 +588,7 @@ To analyze the coverage of a single entity (recommended for NVC, see note above)
 analysis:
 
 ```shell
-python3 run.py --nvc --coverage "olo_tb.osh_base_fifo_sync_tb*"
+python3 run.py --nvc --coverage "osh_tb.osh_base_fifo_sync_tb*"
 python3 ./AnalyzeCoverage.py --simulator=nvc --filter="osh_base_fifo_sync"
 ```
 

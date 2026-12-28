@@ -14,7 +14,7 @@ import shutil
 HELP_LIBRARY = \
 """
 VHDL library to compile into".
-For using from VHDL, files are usually compiled into the library 'olo'.
+For using from VHDL, files are usually compiled into the library 'osh'.
 For using from Verilog, files are usually compiled into the library 'default'.
 For details and reasoning, see markdown documentation.
 """

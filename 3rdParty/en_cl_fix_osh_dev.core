@@ -1,0 +1,21 @@
+CAPI=2:
+
+name : open-logic:open-logic-dev:en_cl_fix_osh:2.4.0
+description : local files (release plus WIP);  see https://github.com/enclustra/en_cl_fix/blob/main/README.md
+
+filesets:
+  rtl:
+    files:
+      - en_cl_fix/hdl/en_cl_fix_pkg.vhd
+      - en_cl_fix/hdl/en_cl_fix_private_pkg.vhd
+      - en_cl_fix/hdl/en_cl_fix_resize.vhd
+      - en_cl_fix/hdl/en_cl_fix_round.vhd
+      - en_cl_fix/hdl/en_cl_fix_saturate.vhd
+    file_type : vhdlSource-2008
+    logical_name : osh
+
+targets:
+  default:
+    filesets :
+      - rtl
+  

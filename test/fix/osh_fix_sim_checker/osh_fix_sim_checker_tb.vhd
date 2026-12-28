@@ -18,9 +18,9 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 
 library work;
     use work.olo_test_fix_stimuli_pkg.all;
@@ -114,7 +114,7 @@ begin
     -- DUT
     -----------------------------------------------------------------------------------------------
 
-    i_dut_timing_master : entity olo.osh_fix_sim_checker
+    i_dut_timing_master : entity osh.osh_fix_sim_checker
         generic map (
             FilePath_g         => FileOut_c,
             Fmt_g              => Fmt_g,
@@ -128,7 +128,7 @@ begin
             Data     => Data
         );
 
-    i_dut_timing_slave : entity olo.osh_fix_sim_checker
+    i_dut_timing_slave : entity osh.osh_fix_sim_checker
         generic map (
             FilePath_g         => FileOut_c,
             IsTimingMaster_g   => false,

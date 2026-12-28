@@ -13,9 +13,9 @@ library ieee;
 library work;
     use work.fix_formats_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity Declaration
@@ -63,7 +63,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- Static Calculations
     -----------------------------------------------------------------------------------------------
-    i_ilim_neg : entity olo.osh_fix_neg
+    i_ilim_neg : entity osh.osh_fix_neg
         generic map (
             AFmt_g      => to_string(FmtIlim_c),
             ResultFmt_g => to_string(FmtIlimNeg_c)
@@ -80,7 +80,7 @@ begin
     -----------------------------------------------------------------------------------------------
 
     -- Error Calculation
-    i_error_sub : entity olo.osh_fix_sub
+    i_error_sub : entity osh.osh_fix_sub
         generic map (
             AFmt_g      => to_string(FmtIn_c),
             BFmt_g      => to_string(FmtIn_c),
@@ -97,7 +97,7 @@ begin
         );
 
     -- P Part
-    i_p_mult : entity olo.osh_fix_mult
+    i_p_mult : entity osh.osh_fix_mult
         generic map (
             AFmt_g      => to_string(FmtErr_c),
             BFmt_g      => to_string(FmtKp_c),
@@ -117,7 +117,7 @@ begin
         );
 
     -- I Part
-    i_i_mult : entity olo.osh_fix_mult
+    i_i_mult : entity osh.osh_fix_mult
         generic map (
             AFmt_g      => to_string(FmtErr_c),
             BFmt_g      => to_string(FmtKi_c),
@@ -133,7 +133,7 @@ begin
             Out_Result  => I1
         );
 
-    i_i_add : entity olo.osh_fix_add
+    i_i_add : entity osh.osh_fix_add
         generic map (
             AFmt_g      => to_string(FmtI_c),
             BFmt_g      => to_string(FmtImult_c),
@@ -149,7 +149,7 @@ begin
             Out_Result  => IPresat
         );
 
-    i_limit : entity olo.osh_fix_limit
+    i_limit : entity osh.osh_fix_limit
         generic map (
             InFmt_g          => to_string(FmtIadd_c),
             LimLoFmt_g       => to_string(FmtIlimNeg_c),
@@ -167,7 +167,7 @@ begin
             Out_Result => ILimited
         );
 
-    i_feedback : entity olo.osh_fix_sample_hold
+    i_feedback : entity osh.osh_fix_sample_hold
         generic map (
             Fmt_g         => to_string(FmtI_c),
             ResetValue_g  => 0.0,
@@ -182,7 +182,7 @@ begin
         );
 
     -- Output Adder
-    i_out_add : entity olo.osh_fix_add
+    i_out_add : entity osh.osh_fix_add
         generic map (
             AFmt_g      => to_string(FmtI_c),
             BFmt_g      => to_string(FmtPpart_c),

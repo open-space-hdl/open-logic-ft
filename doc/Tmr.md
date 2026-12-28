@@ -37,7 +37,7 @@ copy, the same ports.
 
 ```vhdl
 -- Local TMR
-i_fifo : entity olo.osh_base_fifo_sync
+i_fifo : entity osh.osh_base_fifo_sync
     generic map (
         Width_g => 16,
         Depth_g => 32,
@@ -51,7 +51,7 @@ i_fifo : entity olo.osh_base_fifo_sync
     );
 
 -- Distributed TMR
-i_fifo_dtmr : entity olo.osh_base_fifo_sync_dtmr
+i_fifo_dtmr : entity osh.osh_base_fifo_sync_dtmr
     generic map (
         Width_g => 16,
         Depth_g => 32
@@ -166,7 +166,7 @@ output are equal in every time step.
 ```shell
 cd sim
 python3 run.py                          # without TMR
-python3 run.py --tmr LOCAL "olo_tb.osh_base_*"
+python3 run.py --tmr LOCAL "osh_tb.osh_base_*"
 python3 run.py --tmr DISTRIBUTED
 python3 run.py --tmr SINGLE_RAM         # distributed TMR with RamTmr_g = false
 ```
@@ -176,7 +176,7 @@ They instantiate the core with distributed TMR and reset one copy only: every co
 testbenches of the synchronizers force single registers instead.
 
 ```vhdl
-i_dut : entity olo.osh_base_strobe_div_core
+i_dut : entity osh.osh_base_strobe_div_core
     generic map (
         Tmr_g => TmrDistributed_c
     )
@@ -205,10 +205,11 @@ python3 InferenceTest.py --yml=./yaml/tmr.yml --tool=vivado --entity=osh_base_fi
 The modules are derived from the entities of [Open Logic](https://github.com/open-logic/open-logic). To move a design
 from Open Logic, or from the tags up to `4.8.0-ft.4` of this repository:
 
+- Replace the VHDL library _olo_ by _osh_. Both libraries can be used in the same design.
 - Replace the prefix _olo_ by _osh_ in the names of entities and VHDL packages. The generics and ports of
   `osh_<area>_<name>` are the ones of `olo_<area>_<name>`, except for the TMR generics.
 - _Tmr_g_ was a boolean of some entities in this repository: _true_ becomes `"LOCAL"`.
 - _SyncTmr_g_ does not exist. Synchronizers follow _Tmr_g_.
 
-These names keep _olo_ on purpose: the VHDL library, the Python packages (_olo_fix_, _olo_base_rs_), the FuseSoC cores
+These names keep _olo_ on purpose: the Python packages (_olo_fix_, _olo_base_rs_), the FuseSoC cores
 and the verification components in _test/tb_.

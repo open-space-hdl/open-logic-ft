@@ -19,10 +19,10 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_intf_i2c_master_pkg.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_intf_i2c_master_pkg.all;
 
 library work;
     use work.olo_test_i2c_pkg.all;
@@ -681,7 +681,7 @@ begin
     -----------------------------------------------------------------------------------------------
     g_internal_tristate : if InternalTriState_g = true generate
 
-        i_dut : entity olo.osh_intf_i2c_master
+        i_dut : entity osh.osh_intf_i2c_master
             generic map (
                 ClkFrequency_g      => Clk_Frequency_c,
                 I2cFrequency_g      => real(BusFrequency_g),
@@ -723,7 +723,7 @@ begin
 
     g_external_tristate : if InternalTriState_g = false generate
 
-        i_dut : entity olo.osh_intf_i2c_master
+        i_dut : entity osh.osh_intf_i2c_master
             generic map (
                 ClkFrequency_g      => Clk_Frequency_c,
                 I2cFrequency_g      => real(BusFrequency_g),

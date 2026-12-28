@@ -87,7 +87,7 @@ Same as _add_constant_ but for vectors (1D arrays).
 ### write_vhdl_pkg
 
 ```python
-def write_vhdl_pkg(self, pkg_name: str, out_dir: str, olo_library: str = "olo"):
+def write_vhdl_pkg(self, pkg_name: str, out_dir: str, olo_library: str = "osh"):
 ```
 
 Write VHDL package.
@@ -96,7 +96,7 @@ Write VHDL package.
   - The file-name is `<pkg_name>.vhd`
 - _out_dir_: Directory to write the package to
 - _olo_library_: Library Open Logic is compiled into
-  - By default Open Logic is compoled to the VHDL library `olo`
+  - By default Open Logic is compoled to the VHDL library `osh`
   - Only change this setting if you manually changed the library Open Logic is compiled into
 
 ### write_verilog_header

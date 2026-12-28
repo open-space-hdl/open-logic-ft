@@ -47,7 +47,7 @@ namespace eval olo_import_sources {
 	    foreach f $files {
 			variable pathRelative [relpath $f $curDir]
 			add_file -type vhdl "$pathRelative"
-			set_file_prop "$pathRelative" -lib {olo}
+			set_file_prop "$pathRelative" -lib {osh}
 	    }
     }
 
@@ -56,7 +56,7 @@ namespace eval olo_import_sources {
 	foreach f $files {
 		variable pathRelative [relpath $f $curDir]
 		add_file -type vhdl "$pathRelative"
-		set_file_prop "$pathRelative" -lib {olo}
+		set_file_prop "$pathRelative" -lib {osh}
 	}
 
 	#VHDL 2008 is required for OLO to work

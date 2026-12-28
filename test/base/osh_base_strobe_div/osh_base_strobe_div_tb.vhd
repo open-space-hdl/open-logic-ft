@@ -16,8 +16,8 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -244,7 +244,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_strobe_div
+    i_dut : entity osh.osh_base_strobe_div
         generic map (
             MaxRatio_g      => MaxRatio_c,
             Latency_g       => Latency_g,

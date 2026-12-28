@@ -146,7 +146,7 @@ stopping the clock once all samples are checked.
 my_approx.generate_tb("./testbench", vunit=False)   # Plain VHDL testbench (no VUnit required)
 ```
 
-If _Open Logic_ is compiled into a library other than _olo_, the library name can be passed to both functions through
+If _Open Logic_ is compiled into a library other than _osh_, the library name can be passed to both functions through
 the _olo_library_ argument.
 
 ### Using the Bit-True Model

@@ -15,8 +15,8 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
 
 library work;
     use work.olo_test_pkg_axi.all;
@@ -137,7 +137,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_ft_ecc_monitor_axi
+    i_dut : entity osh.osh_ft_ecc_monitor_axi
         generic map (
             Channels_g     => Channels_g,
             CounterWidth_g => CounterWidth_g,

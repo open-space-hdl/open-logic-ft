@@ -122,7 +122,7 @@ for state in ["dev", "stable"]:
         }
         # Add external dependencies where required
         if area == "fix":
-            data["ext_dependencies"] = [f"^open-logic:{library}:en_cl_fix:{CL_FIX_VERSION}"]
+            data["ext_dependencies"] = [f"^open-logic:{library}:en_cl_fix_osh:{CL_FIX_VERSION}"]
         rendered_template = template.render(data)
         with open(f"{targetDir}/olo_{area}{filepostfix}.core", "w+") as f:
             f.write(rendered_template)
@@ -131,20 +131,22 @@ for state in ["dev", "stable"]:
     # Get all VHDL files
     os.chdir(f"{repoRoot}/3rdParty/en_cl_fix/hdl")
     vhdlFiles = sorted(os.listdir())
-    # Navigate to cl_fix root
-    os.chdir("..")
+    # Navigate to the folder of the submodule. The core of the submodule itself compiles into the library olo, so the osh
+    # entities need their own core. It has a different name to avoid conflicts.
+    os.chdir("../..")
     # Select proper repo root or .core file as reference
-    fileDir = "hdl/"
-    if state == "dev":   
+    if state == "dev":
+        fileDir = "en_cl_fix/hdl/"
         targetDir = "."
     elif state == "stable":
+        fileDir = "hdl/"
         targetDir = f"{repoRoot}/tools/fusesoc/stable"
     else:
         raise ValueError("Invalid state (dev/stable)")
     # Generaete core-file
     template = env.get_template("en_cl_fix.template")
     data = {
-        "submodule" : "en_cl_fix",
+        "submodule" : "en_cl_fix_osh",
         "fileDir" : fileDir,
         "vhdlFiles" : vhdlFiles,
         "version" : CL_FIX_VERSION,
@@ -152,7 +154,7 @@ for state in ["dev", "stable"]:
         "codebase" : codebase,
     }
     rendered_template = template.render(data)
-    with open(f"{targetDir}/en_cl_fix{filepostfix}.core", "w+") as f:
+    with open(f"{targetDir}/en_cl_fix_osh{filepostfix}.core", "w+") as f:
         f.write(rendered_template)
 
     # Select proper repo root or .core file as reference

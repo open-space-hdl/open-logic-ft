@@ -18,9 +18,9 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -91,7 +91,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut_port : entity olo.osh_fix_sim_from_real
+    i_dut_port : entity osh.osh_fix_sim_from_real
         generic map (
             ResultFmt_g => ResultFmt_g,
             Saturate_g  => Saturate_g
@@ -101,7 +101,7 @@ begin
             Out_Value => Out_ValuePort
         );
 
-    i_dut_generic : entity olo.osh_fix_sim_from_real
+    i_dut_generic : entity osh.osh_fix_sim_from_real
         generic map (
             ResultFmt_g => ResultFmt_g,
             Saturate_g  => Saturate_g,
@@ -111,7 +111,7 @@ begin
             Out_Value => Out_ValueGeneric
         );
 
-    i_dut_synth : entity olo.osh_fix_from_real
+    i_dut_synth : entity osh.osh_fix_from_real
         generic map (
             ResultFmt_g => ResultFmt_g,
             Saturate_g  => Saturate_g,

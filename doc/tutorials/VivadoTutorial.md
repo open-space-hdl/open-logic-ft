@@ -51,7 +51,7 @@ In the screenshot below the path on my local PC is shown - the path on your syst
 
 ![Screenshot](./VivadoTutorial/Pictures/integrate_olo_01.png)
 
-You should now see one constraints file and many source files in the library _olo_. The exact number of source files may
+You should now see one constraints file and many source files in the library _osh_. The exact number of source files may
 vary as _Open Logic_ still grows.
 
 ![Screenshot](./VivadoTutorial/Pictures/integrate_olo_02.png)
@@ -184,7 +184,7 @@ comments apply as well.
 The FIFO instance only sets two generics:
 
 ```vhdl
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         generic map ( 
             Width_g         => 4,               
             Depth_g         => 4096                 
@@ -217,7 +217,7 @@ The same concept applies to unused ports. In this case we do neither require ful
 Full/Empty/Level - hence all these signals can be omitted:
 
 ```vhdl
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         ...
         port map (    
               Clk           => Clk,

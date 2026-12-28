@@ -14,9 +14,9 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -82,7 +82,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_fifo_async
+    i_dut : entity osh.osh_base_fifo_async
         generic map (
             Width_g         => DataWidth_c,
             Depth_g         => Depth_g,

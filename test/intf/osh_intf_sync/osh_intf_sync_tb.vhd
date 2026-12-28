@@ -17,8 +17,8 @@ library vunit_lib;
 library work;
     use work.olo_test_activity_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -63,7 +63,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_intf_sync
+    i_dut : entity osh.osh_intf_sync
         generic map (
             Width_g      => DataWidth_c,
             RstLevel_g   => RstLevel_c,

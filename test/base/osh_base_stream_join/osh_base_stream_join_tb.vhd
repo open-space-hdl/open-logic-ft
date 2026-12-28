@@ -18,9 +18,9 @@ library vunit_lib;
 library osvvm;
     use osvvm.RandomPkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -345,7 +345,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_stream_join
+    i_dut : entity osh.osh_base_stream_join
         generic map (
             Width_g    => Width_g
         )

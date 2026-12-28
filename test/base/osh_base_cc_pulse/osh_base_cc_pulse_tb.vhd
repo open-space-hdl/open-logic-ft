@@ -16,7 +16,7 @@ library vunit_lib;
 library work;
     use work.olo_test_activity_pkg.all;
 
-library olo;
+library osh;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -67,7 +67,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_cc_pulse
+    i_dut : entity osh.osh_base_cc_pulse
         generic map (
             NumPulses_g  => NumPulses_c,
             SyncStages_g => SyncStages_g,

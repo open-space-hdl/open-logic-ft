@@ -22,9 +22,9 @@ library work;
 library osvvm;
     use osvvm.RandomPkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -278,7 +278,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_chunker
+    i_dut : entity osh.osh_base_chunker
         generic map (
             Width_g      => Width_g,
             ChunkBeats_g => ChunkBeats_g

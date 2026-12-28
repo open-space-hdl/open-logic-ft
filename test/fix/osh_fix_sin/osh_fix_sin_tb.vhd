@@ -18,10 +18,10 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
+    use osh.osh_base_pkg_math.all;
 
 library work;
     use work.olo_test_fix_stimuli_pkg.all;
@@ -53,7 +53,7 @@ architecture sim of osh_fix_sin_tb is
 
     -- Latency: osh_fix_private_lin_approx_qsin (same as osh_fix_lin_approx_calc with a table read
     -- latency of two clock cycles) plus the input, phase mapping and output stage.
-    constant ExpectedLatency_c : natural := olo.osh_fix_lin_approx_pkg.linApproxLatency(2) + 3;
+    constant ExpectedLatency_c : natural := osh.osh_fix_lin_approx_pkg.linApproxLatency(2) + 3;
 
     -----------------------------------------------------------------------------------------------
     -- Interface Signals
@@ -165,7 +165,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_fix_sin
+    i_dut : entity osh.osh_fix_sin
         generic map (
             OutFmt_g    => OutFmt_g,
             InFmt_g     => InFmt_g,

@@ -137,9 +137,9 @@ library osvvm;
 library work;
     use work.olo_test_fix_checker_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 
 entity olo_test_fix_checker_vc is
     generic (

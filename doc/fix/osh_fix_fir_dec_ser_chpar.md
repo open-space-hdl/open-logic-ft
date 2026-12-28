@@ -144,7 +144,7 @@ _MaxRatio_g_ / _MaxTaps_g_ to the desired values and leaving _Cfg_Ratio_ / _Cfg_
 (they then default to those maxima). All coefficient configuration ports are omitted as well.
 
 ```vhdl
-i_fir : entity olo.osh_fix_fir_dec_ser_chpar
+i_fir : entity osh.osh_fix_fir_dec_ser_chpar
     generic map (
         -- Formats
         InFmt_g    => "(1,0,15)",

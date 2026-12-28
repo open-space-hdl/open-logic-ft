@@ -55,10 +55,10 @@ and the AXI masters support FIXED bursts and report the response code of a faile
 
 ## Using the fork
 
-The fork replaces Open Logic in a project; the library name (`olo`) and the tool scripts are the same, see
-[How to](doc/HowTo.md). A design that uses Open Logic has to change the prefix of the entities and packages from `olo`
-to `osh`, see [Differences to Open Logic](doc/Tmr.md#differences-to-open-logic). Projects include the fork as a git
-submodule and pin a commit of the branch `feature/osh-selectable-tmr`. There are no tags with these entities yet.
+The tool scripts compile the fork into the VHDL library `osh`, see [How to](doc/HowTo.md). A design that uses Open
+Logic has to change the library and the prefix of the entities and packages from `olo` to `osh`, see [Differences to
+Open Logic](doc/Tmr.md#differences-to-open-logic). Projects include the fork as a git submodule and pin a commit of the
+branch `feature/osh-selectable-tmr`. There are no tags with these entities yet.
 
 ```shell
 git submodule add -b feature/osh-selectable-tmr https://github.com/open-space-hdl/open-logic-ft.git open-logic

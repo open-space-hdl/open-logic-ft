@@ -147,7 +147,7 @@ _MaxRatio_g_ / _MaxTaps_g_ to the desired values and leaving _Cfg_Ratio_ / _Cfg_
 as well.
 
 ```vhdl
-i_fir : entity olo.osh_fix_fir_dec_ser_chtdm
+i_fir : entity osh.osh_fix_fir_dec_ser_chtdm
     generic map (
         -- Formats
         InFmt_g    => "(1,0,15)",

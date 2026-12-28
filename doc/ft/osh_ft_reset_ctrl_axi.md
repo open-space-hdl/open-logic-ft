@@ -129,7 +129,7 @@ A pipeline reset commanded by software, with blocks on the system clock and on a
 
 ```vhdl
 -- System reset, asserted from power-up
-i_sysrst : entity olo.osh_base_reset_gen
+i_sysrst : entity osh.osh_base_reset_gen
     generic map (
         Tmr_g => "LOCAL"
     )
@@ -140,7 +140,7 @@ i_sysrst : entity olo.osh_base_reset_gen
     );
 
 -- Pipeline reset, commanded through AXI4-Lite
-i_pipe_rst : entity olo.osh_ft_reset_ctrl_axi
+i_pipe_rst : entity osh.osh_ft_reset_ctrl_axi
     generic map (
         RstPulseCycles_g => 16,
         Tmr_g            => "LOCAL"
@@ -169,7 +169,7 @@ i_pipe_rst : entity olo.osh_ft_reset_ctrl_axi
     );
 
 -- Blocks on Clk use PipeRst directly. Blocks on OtherClk get it synchronized:
-i_pipe_rst_other : entity olo.osh_base_reset_gen
+i_pipe_rst_other : entity osh.osh_base_reset_gen
     generic map (
         Tmr_g => "LOCAL"
     )

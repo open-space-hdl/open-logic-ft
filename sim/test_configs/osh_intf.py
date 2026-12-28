@@ -24,14 +24,14 @@ def load_cosim(tb_name):
 # Functionality
 # ---------------------------------------------------------------------------------------------------
 
-def add_configs(olo_tb):
+def add_configs(osh_tb):
     """
     Add all intf testbench configurations to the VUnit Library
-    :param olo_tb: Testbench library
+    :param osh_tb: Testbench library
     """
 
     ### osh_intf_can ###
-    tb = olo_tb.test_bench('osh_intf_can_tb')
+    tb = osh_tb.test_bench('osh_intf_can_tb')
     cosim = load_cosim('osh_intf_can')
     # Bit timing: 10 time quanta (6 + 3, SJW 2) by default, SJW 1, 8 and 25 time quanta, one clock per time quantum
     # (also with the shortest PHASE_SEG2 of 2 quanta, 2 clock cycles after the sample point), and the timing for an
@@ -52,7 +52,7 @@ def add_configs(olo_tb):
 
     ### osh_intf_debounce ###
     debounce_tb = 'osh_intf_debounce_tb'
-    tb = olo_tb.test_bench(debounce_tb)
+    tb = osh_tb.test_bench(debounce_tb)
     for IdleLevel in [0, 1]:
         for Mode in ["LOW_LATENCY", "GLITCH_FILTER"]:
             named_config(tb, {'IdleLevel_g': IdleLevel, 'Mode_g' : Mode})
@@ -65,7 +65,7 @@ def add_configs(olo_tb):
 
     ### osh_intf_i2c_master ###
     i2c_master_tb = 'osh_intf_i2c_master_tb'
-    tb = olo_tb.test_bench(i2c_master_tb)
+    tb = osh_tb.test_bench(i2c_master_tb)
     for BusFreq in [int(100e3), int(400e3), int(1e6)]:
         named_config(tb, {'BusFrequency_g': BusFreq})
     for IntTri in [True, False]:
@@ -83,7 +83,7 @@ def add_configs(olo_tb):
 
     ### osh_intf_sync ###
     sync_tb = 'osh_intf_sync_tb'
-    tb = olo_tb.test_bench(sync_tb)
+    tb = osh_tb.test_bench(sync_tb)
     for SyncStages in [2, 4]:
         for ResetLvel in [0, 1]:
             named_config(tb, {'SyncStages_g': SyncStages, 'RstLevel_g': ResetLvel})
@@ -93,13 +93,13 @@ def add_configs(olo_tb):
 
     ### osh_intf_sync SEU ###
     # SEU testbenches are skipped for GHDL with the LLVM backend (see run.py)
-    for tb in olo_tb.get_test_benches('*osh_intf_sync_seu_tb', allow_empty=True):
+    for tb in osh_tb.get_test_benches('*osh_intf_sync_seu_tb', allow_empty=True):
         for AsyncReset in [False, True]:
             named_config(tb, {'AsyncReset_g': AsyncReset})
 
     ### osh_intf_clk_meas ###
     clk_meas_tb = 'osh_intf_clk_meas_tb'
-    tb = olo_tb.test_bench(clk_meas_tb)
+    tb = osh_tb.test_bench(clk_meas_tb)
     freqs = [(100, 100), (123, 7837), (7837, 123)]
     for FreqClk, FreqTest in freqs:
         named_config(tb, {'ClkFrequency_g': FreqClk, 'MaxClkTestFrequency_g': FreqTest})
@@ -108,7 +108,7 @@ def add_configs(olo_tb):
 
     ### osh_intf_spi_slave ###
     spi_slave_tb = 'osh_intf_spi_slave_tb'
-    tb = olo_tb.test_bench(spi_slave_tb)
+    tb = osh_tb.test_bench(spi_slave_tb)
     #Test different configs for transactions (all combinations)
     for CPHA in [0, 1]:
         for CPOL in [0, 1]:
@@ -139,7 +139,7 @@ def add_configs(olo_tb):
 
     ### osh_intf_uart ###
     uart_tb = 'osh_intf_uart_tb'
-    tb = olo_tb.test_bench(uart_tb)
+    tb = osh_tb.test_bench(uart_tb)
     for BaudRate in [115200, 10000000]:
         named_config(tb, {'BaudRate_g' : BaudRate})
     for DataBits in [8, 9]:
@@ -154,7 +154,7 @@ def add_configs(olo_tb):
 
     ### osh_intf_spi_master ###
     spi_master_tb = 'osh_intf_spi_master_tb'
-    tb = olo_tb.test_bench(spi_master_tb)
+    tb = osh_tb.test_bench(spi_master_tb)
     for FreqBus in [int(1e6), int(10e6)]:
         named_config(tb, {'BusFrequency_g': FreqBus})
     for LsbFirst in [False, True]:
@@ -164,6 +164,6 @@ def add_configs(olo_tb):
             named_config(tb, {'SpiCpha_g': CPHA, 'SpiCpol_g': CPOL})
     #fixed size TB
     spi_master_fixsize_tb = 'osh_intf_spi_master_fixsize_tb'
-    tb = olo_tb.test_bench(spi_master_fixsize_tb)
+    tb = osh_tb.test_bench(spi_master_fixsize_tb)
     for LsbFirst in [False, True]:
         named_config(tb, {'LsbFirst_g': LsbFirst})

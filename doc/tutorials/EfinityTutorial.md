@@ -40,12 +40,12 @@ few notes for this step:
 - Python3 must be installed on your PC
 - Use forward slashes (/) as path-separator, also if your PC is a windows PC.
 - For windows, you have to use the command _python_ or _py -3_ instead of _python3_ by default
-- For the VHDL tutorial, use `--library olo` as in the example below. For the verilog tutorial use `--library default`.
+- For the VHDL tutorial, use `--library osh` as in the example below. For the verilog tutorial use `--library default`.
 - Replace `<path-to-project-xml>`by the full path to the project XML file, including the file-name (e.g.
   `/some/path/my_project.xml`)
 
 ```shell
-python3 ./import_sources.py --project <path-to-project-xml> --library olo
+python3 ./import_sources.py --project <path-to-project-xml> --library osh
 ```
 
 Now open the project again in Efinity. You should find it under recent projects:
@@ -61,7 +61,7 @@ If you are interested to see into which library the files are compiled, open the
 ![Screenshot](./EfinityTutorial/Pictures/integrate_olo_04.png)
 
 You can then see which files are compiled into which library. Keep in mind that for the VHDL tutorial, the library
-should be _olo_ and for the verilog tutorial it shall be _default_.
+should be _osh_ and for the verilog tutorial it shall be _default_.
 
 ![Screenshot](./EfinityTutorial/Pictures/integrate_olo_05.png)
 
@@ -239,7 +239,7 @@ comments apply as well.
 The FIFO instance only sets two generics:
 
 ```vhdl
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         generic map ( 
             Width_g         => 4,               
             Depth_g         => 4096                 
@@ -272,7 +272,7 @@ The same concept applies to unused ports. In this case we do neither require ful
 Full/Empty/Level - hence all these signals can be omitted:
 
 ```vhdl
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         ...
         port map (    
               Clk           => Clk,

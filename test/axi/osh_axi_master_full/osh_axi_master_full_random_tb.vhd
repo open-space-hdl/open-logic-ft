@@ -22,10 +22,10 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_axi_pkg_protocol.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_axi_pkg_protocol.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -921,7 +921,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_axi_master_full
+    i_dut : entity osh.osh_axi_master_full
         generic map (
             AxiAddrWidth_g             => AxiAddrWidth_c,
             AxiDataWidth_g             => AxiDataWidth_g,

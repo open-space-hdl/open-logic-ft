@@ -101,13 +101,13 @@ def generate():
 
     for cfg in SAMPLES.values():
         approx = olo_fix_lin_approx(cfg)
-        approx.generate_entity(GENERATED_DIR, olo_library="olo")
-        approx.generate_tb(GENERATED_DIR, olo_library="olo", sim_points=SIM_POINTS)
+        approx.generate_entity(GENERATED_DIR, olo_library="osh")
+        approx.generate_tb(GENERATED_DIR, olo_library="osh", sim_points=SIM_POINTS)
 
     # Plain VHDL testbench (without VUnit)
     approx = olo_fix_lin_approx(PLAIN_SAMPLE)
-    approx.generate_entity(GENERATED_DIR, olo_library="olo")
-    approx.generate_tb(GENERATED_DIR, olo_library="olo", sim_points=SIM_POINTS, vunit=False)
+    approx.generate_entity(GENERATED_DIR, olo_library="osh")
+    approx.generate_tb(GENERATED_DIR, olo_library="osh", sim_points=SIM_POINTS, vunit=False)
 
 if __name__ == "__main__":
     generate()

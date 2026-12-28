@@ -13,10 +13,10 @@ library ieee;
 library work;
     use work.olo_test_pkg_axi.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_axi_pkg_protocol.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_axi_pkg_protocol.all;
 
 library vunit_lib;
     context vunit_lib.vunit_context;
@@ -539,10 +539,10 @@ library work;
     use work.olo_test_axi_slave_pkg.all;
     use work.olo_test_pkg_axi.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_axi_pkg_protocol.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_axi_pkg_protocol.all;
 
 entity olo_test_axi_slave_vc is
     generic (

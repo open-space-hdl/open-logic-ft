@@ -58,7 +58,7 @@ messages in simulations as well as undefined behavior in synthesis.
 
 ### Non-Byte Oriented Traffic
 
-_olo_Base_wconv_n2m_ can be used for non-byte-aligned data as well. In this case byte enables are not supported,
+_osh_base_wconv_n2m_ can be used for non-byte-aligned data as well. In this case byte enables are not supported,
 otherwise the block behaves the same as for byte-oriented data.
 
 Backpressure (_Out_Ready_ going low) is not depicted for simplicity reasons (but fully supported by the implementation).

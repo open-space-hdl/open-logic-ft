@@ -28,15 +28,15 @@ def reset_tmr_configs(tb, base : dict = None):
     for options in RESET_TMR_OPTIONS:
         named_config(tb, (base or {}) | options)
 
-def seu_configs(olo_tb, tb_name : str, base : dict = None):
+def seu_configs(osh_tb, tb_name : str, base : dict = None):
     """
     Add both reset styles to an upset test bench. The upset test benches instantiate the cores with distributed TMR and
     reset the registers of single copies through the reset input of these copies.
-    :param olo_tb: Testbench library
+    :param osh_tb: Testbench library
     :param tb_name: Name of the upset test bench
     :param base: Further generics of both configurations
     """
-    for tb in olo_tb.get_test_benches(f'*{tb_name}', allow_empty=True):
+    for tb in osh_tb.get_test_benches(f'*{tb_name}', allow_empty=True):
         for AsyncReset in [False, True]:
             named_config(tb, (base or {}) | {'AsyncReset_g': AsyncReset})
 

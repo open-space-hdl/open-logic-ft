@@ -9,11 +9,11 @@ namespace eval olo_import_sources {
     # Script
     ##################################################################
     
-    #Get olo location
+    #Get Open Logic location
     variable fileLoc [file normalize [file dirname [info script]]]
     variable oloRoot [file normalize $fileLoc/../..]
     
     #Compile
-    vcom -2008 -autoorder -work olo $oloRoot/3rdParty/en_cl_fix/hdl/*.vhd
-    vcom -2008 -autoorder -work olo $oloRoot/src/*/vhdl/*.vhd
+    vcom -2008 -autoorder -work osh $oloRoot/3rdParty/en_cl_fix/hdl/*.vhd
+    vcom -2008 -autoorder -work osh $oloRoot/src/*/vhdl/*.vhd
 }

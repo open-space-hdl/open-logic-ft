@@ -201,13 +201,13 @@ class olo_fix_lin_approx:
     # the bit-true model through the co-simulation (see test/fix/olo_fix_lin_approx), which covers this
     # code end-to-end - including the templates, which unit-tests cannot check.
     # ---------------------------------------------------------------------------------------------------
-    def generate_entity(self, directory : str, olo_library : str = "olo") -> str: # pragma: no cover
+    def generate_entity(self, directory : str, olo_library : str = "osh") -> str: # pragma: no cover
         """
         Generate the VHDL implementation of the approximation (entity including the table)
 
         :param directory: Target directory
         :param olo_library: Name of the VHDL library Open Logic is compiled into. This argument is
-                            optional and the default library is "olo".
+                            optional and the default library is "osh".
         :return: Name of the entity generated
         """
         entity_name = self.entity_name
@@ -239,7 +239,7 @@ class olo_fix_lin_approx:
                      join(directory, f"{entity_name}.vhd"))
         return entity_name
 
-    def generate_tb(self, directory : str, olo_library : str = "olo", # pragma: no cover
+    def generate_tb(self, directory : str, olo_library : str = "osh", # pragma: no cover
                     sim_points : int = 1000, sim_range : Tuple[float, float] = None,
                     vunit : bool = True) -> str:
         """
@@ -247,7 +247,7 @@ class olo_fix_lin_approx:
 
         :param directory: Target directory (the testbench reads the data files from this directory)
         :param olo_library: Name of the VHDL library Open Logic is compiled into. This argument is
-                            optional and the default library is "olo".
+                            optional and the default library is "osh".
         :param sim_points: Number of points to simulate
         :param sim_range: Range of the values to simulate. If None, the valid range is used.
         :param vunit: If True (default), a VUnit testbench is generated (using the Open Logic VUnit

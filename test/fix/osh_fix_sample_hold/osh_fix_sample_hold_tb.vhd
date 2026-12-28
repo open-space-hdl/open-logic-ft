@@ -16,10 +16,10 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
+    use osh.osh_base_pkg_math.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -152,7 +152,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_fix_sample_hold
+    i_dut : entity osh.osh_fix_sample_hold
         generic map (
             Fmt_g         => FmtStr_c,
             ResetValue_g  => ResetValue_c,

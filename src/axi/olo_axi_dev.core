@@ -23,7 +23,7 @@ filesets:
       - "vhdl/osh_axi_pl_stage_core.vhd"
       - "vhdl/osh_axi_pl_stage_dtmr.vhd"
     file_type : "vhdlSource-2008"
-    logical_name : "olo"
+    logical_name : "osh"
     depend :
       - "^open-logic:open-logic-dev:base:4.8.0"
 

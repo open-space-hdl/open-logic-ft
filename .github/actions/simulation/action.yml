@@ -28,7 +28,7 @@ runs:
       shell: bash
       run: |
         cd ./sim
-        python3 -u run.py --${{ inputs.simulator }} --minimal "olo_tb.osh_${{ inputs.area }}_*" --xunit-xml sim_report_${{ inputs.simulator }}_${{ inputs.area }}-${{ inputs.tmr }}.xml -p 16 --tmr ${{ inputs.tmr }} ${{ inputs.coverage == 'true' && '--coverage' || '' }}
+        python3 -u run.py --${{ inputs.simulator }} --minimal "osh_tb.osh_${{ inputs.area }}_*" --xunit-xml sim_report_${{ inputs.simulator }}_${{ inputs.area }}-${{ inputs.tmr }}.xml -p 16 --tmr ${{ inputs.tmr }} ${{ inputs.coverage == 'true' && '--coverage' || '' }}
     #Report Coverage (informative only, no minimum coverage is enforced)
     - name: Report Coverage
       if: inputs.coverage == 'true'

@@ -14,9 +14,9 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_ft_pkg_ecc.all;
+library osh;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_ft_pkg_ecc.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity

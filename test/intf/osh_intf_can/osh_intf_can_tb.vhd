@@ -25,9 +25,9 @@ library vunit_lib;
     use vunit_lib.integer_array_pkg.all;
     use vunit_lib.queue_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -1555,7 +1555,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUTs
     -----------------------------------------------------------------------------------------------
-    i_dut_a : entity olo.osh_intf_can
+    i_dut_a : entity osh.osh_intf_can
         generic map (
             Tmr_g         => Tmr_g,
             AutoRecover_g => AutoRecover_g
@@ -1601,7 +1601,7 @@ begin
             Can_Rx         => CanRxA
         );
 
-    i_dut_b : entity olo.osh_intf_can
+    i_dut_b : entity osh.osh_intf_can
         port map (
             Clk           => ClkB,
             Rst           => RstB,

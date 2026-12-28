@@ -2,14 +2,14 @@ library ieee;
     use ieee.std_logic_1164.all;
     use ieee.numeric_std.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_base_pkg_array.all;
-    use olo.osh_base_pkg_string.all;
-    use olo.osh_fix_pkg.all;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_ft_pkg_ecc.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_base_pkg_array.all;
+    use osh.osh_base_pkg_string.all;
+    use osh.osh_fix_pkg.all;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_ft_pkg_ecc.all;
 
 entity test is
     generic (
@@ -51,7 +51,7 @@ architecture rtl of test is
 begin
 
     -- Device unter Test
-    i_dut : entity olo.{{entity_name}}
+    i_dut : entity osh.{{entity_name}}
         generic map (
             {%- for generic in generics %}
             {{generic.name}} => {{generic.name}}{% if not loop.last %},{% endif %}

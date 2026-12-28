@@ -18,10 +18,10 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
+    use osh.osh_base_pkg_math.all;
 
 library work;
     use work.olo_test_fix_stimuli_pkg.all;
@@ -56,7 +56,7 @@ architecture sim of osh_fix_sqrt_tb is
     -- of the output resize (2).
     -- Each barrel shifter has an input register plus two stages (3).
     constant SftLatency_c      : positive := 3;
-    constant ExpectedLatency_c : natural  := olo.osh_fix_lin_approx_pkg.linApproxLatency(2) + 4 + 2*SftLatency_c;
+    constant ExpectedLatency_c : natural  := osh.osh_fix_lin_approx_pkg.linApproxLatency(2) + 4 + 2*SftLatency_c;
 
     -----------------------------------------------------------------------------------------------
     -- Interface Signals
@@ -153,7 +153,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_fix_sqrt
+    i_dut : entity osh.osh_fix_sqrt
         generic map (
             OutFmt_g        => OutFmt_g,
             InFmt_g         => InFmt_g,

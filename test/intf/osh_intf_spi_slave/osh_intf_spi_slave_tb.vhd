@@ -18,9 +18,9 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 library work;
     use work.olo_test_spi_master_pkg.all;
@@ -503,7 +503,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_intf_spi_slave
+    i_dut : entity osh.osh_intf_spi_slave
         generic map (
             TransWidth_g                => TransWidth_g,
             SpiCPol_g                   => SpiCpol_g,

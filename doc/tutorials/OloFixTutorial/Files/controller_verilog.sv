@@ -34,7 +34,7 @@ module olo_fix_tutorial_controller (
     //--------------------------------------------
     // Static Calculations
     //--------------------------------------------
-    \olo.osh_fix_neg #(                  
+    \osh.osh_fix_neg #(                  
         .AFmt_g(FmtIlim_c),
         .ResultFmt_g(FmtIlimNeg_c)
     ) i_ilim_neg (
@@ -49,7 +49,7 @@ module olo_fix_tutorial_controller (
     //--------------------------------------------
 
     // Error Calculation
-    \olo.osh_fix_sub #(                  
+    \osh.osh_fix_sub #(                  
         .AFmt_g(FmtIn_c),
         .BFmt_g(FmtIn_c),
         .ResultFmt_g(FmtErr_c)
@@ -64,7 +64,7 @@ module olo_fix_tutorial_controller (
     );
 
     // P Part 
-    \olo.osh_fix_mult #(                  
+    \osh.osh_fix_mult #(                  
         .AFmt_g(FmtErr_c),
         .BFmt_g(FmtKp_c),
         .OpRegs_g(8),
@@ -82,7 +82,7 @@ module olo_fix_tutorial_controller (
     );
 
     // I Part
-    \olo.osh_fix_mult #(                  
+    \osh.osh_fix_mult #(                  
         .AFmt_g(FmtErr_c),
         .BFmt_g(FmtKi_c),
         .ResultFmt_g(FmtImult_c)
@@ -96,7 +96,7 @@ module olo_fix_tutorial_controller (
         .Out_Result(I1)
     );
 
-    \olo.osh_fix_add #(                  
+    \osh.osh_fix_add #(                  
         .AFmt_g(FmtI_c),
         .BFmt_g(FmtImult_c),
         .ResultFmt_g(FmtIadd_c)
@@ -110,7 +110,7 @@ module olo_fix_tutorial_controller (
         .Out_Result(IPresat)
     );
 
-    \olo.osh_fix_limit #(                  
+    \osh.osh_fix_limit #(                  
         .InFmt_g(FmtIadd_c),
         .LimLoFmt_g(FmtIlimNeg_c),
         .LimHiFmt_g(FmtIlim_c),
@@ -126,7 +126,7 @@ module olo_fix_tutorial_controller (
         .Out_Result(ILimited)
     );
 
-    \olo.osh_fix_sample_hold #(                  
+    \osh.osh_fix_sample_hold #(                  
         .Fmt_g(FmtI_c),
         .ResetValue_g(0.0),
         .ResetValid_g(0)
@@ -139,7 +139,7 @@ module olo_fix_tutorial_controller (
     );
 
     // Output Adder
-    \olo.osh_fix_add #(                  
+    \osh.osh_fix_add #(                  
         .AFmt_g(FmtI_c),
         .BFmt_g(FmtPpart_c),
         .ResultFmt_g(FmtOut_c),

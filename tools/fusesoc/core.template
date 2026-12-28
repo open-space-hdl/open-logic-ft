@@ -10,7 +10,7 @@ filesets:
       - "{{fileDir}}{{file}}"
     {%- endfor %}
     file_type : "vhdlSource-2008"
-    logical_name : "olo"
+    logical_name : "osh"
     {%- if dependencies or ext_dependencies %}
     depend :
     {%- for dep in dependencies %}

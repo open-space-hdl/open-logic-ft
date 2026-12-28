@@ -150,7 +150,7 @@ filesets:
       - "vhdl/osh_base_wconv_xn2n_core.vhd"
       - "vhdl/osh_base_wconv_xn2n_dtmr.vhd"
     file_type : "vhdlSource-2008"
-    logical_name : "olo"
+    logical_name : "osh"
 
   scoped_constraints:
     files:

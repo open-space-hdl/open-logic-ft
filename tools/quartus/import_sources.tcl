@@ -51,7 +51,7 @@ namespace eval olo_import_sources {
         variable files [glob $oloRoot/src/$area/vhdl/*.vhd]
 	    foreach f $files {
 			variable pathRelative [relpath $f $projectLoc]
-	        set_global_assignment -name VHDL_FILE $pathRelative -library olo
+	        set_global_assignment -name VHDL_FILE $pathRelative -library osh
 	    }
     }
 
@@ -59,7 +59,7 @@ namespace eval olo_import_sources {
 	variable files [glob $oloRoot/3rdParty/en_cl_fix/hdl/*.vhd]
 	foreach f $files {
 		variable pathRelative [relpath $f $projectLoc]
-		set_global_assignment -name VHDL_FILE $pathRelative -library olo
+		set_global_assignment -name VHDL_FILE $pathRelative -library osh
 	}
 
 }

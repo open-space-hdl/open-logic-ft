@@ -19,9 +19,9 @@ library vunit_lib;
 library work;
     use work.olo_test_axis_slave_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -286,7 +286,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_wconv_n2m
+    i_dut : entity osh.osh_base_wconv_n2m
         generic map (
             InWidth_g    => InWidth_g,
             OutWidth_g   => OutWidth_g

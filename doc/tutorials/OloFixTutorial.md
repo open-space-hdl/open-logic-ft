@@ -428,9 +428,9 @@ file yourself but some interesting points are discussed below.
 Of course the fixed-point packages from _Open Logic_ and the underlying _en_cl_fix library_ must be imported.
 
 ```vhdl
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 ```
 
 In _en_cl_fix_ (and therefore in _Open Logic_) fixed-point numbers are represented as _std_logic_vector_ and the
@@ -475,7 +475,7 @@ For each operator an entity is instantiated. The generics and ports are easily m
 ...    
     -- Error Calculation
     -- Python: self._error_sub = osh_fix_sub(FMT_IN, FMT_IN, FMT_ERR)
-    i_error_sub : entity olo.osh_fix_sub
+    i_error_sub : entity osh.osh_fix_sub
         generic map (
             AFmt_g      => to_string(FmtIn_c),
             BFmt_g      => to_string(FmtIn_c),
@@ -508,7 +508,7 @@ difference to all other blocks that come with the default of one operation regis
 
 ```vhdl
     -- P Part
-    i_p_mult : entity olo.osh_fix_mult
+    i_p_mult : entity osh.osh_fix_mult
         generic map (
             AFmt_g      => to_string(FmtErr_c),
             BFmt_g      => to_string(FmtKp_c),
@@ -605,7 +605,7 @@ the DUT.
 ```vhdl
     constant InFileTarget_c  : string := "InputTarget.fix";
 ...    
-    vc_stimuli_target : entity olo.osh_fix_sim_stimuli
+    vc_stimuli_target : entity osh.osh_fix_sim_stimuli
         generic map (
             FilePath_g         => InFileTarget_c,
             Fmt_g              => to_string(FmtIn_c),
@@ -634,7 +634,7 @@ and _Ready_ inputs and produce _In_Actual_ with respective timing.
 ```vhdl
     constant InFileActual_c  : string := "InputActual.fix";
 ...    
-    vc_stimuli_actual : entity olo.osh_fix_sim_stimuli
+    vc_stimuli_actual : entity osh.osh_fix_sim_stimuli
         generic map (
             FilePath_g         => InFileActual_c,
             Fmt_g              => to_string(FmtIn_c),
@@ -656,7 +656,7 @@ was not the case.
 ```vhdl
     constant OutFile_c  : string := "Result.fix";
 ...
-    vc_checker : entity olo.osh_fix_sim_checker
+    vc_checker : entity osh.osh_fix_sim_checker
         generic map (
             FilePath_g         => OutFile_c,
             Fmt_g              => to_string(FmtOut_c)
@@ -904,7 +904,7 @@ import fix_formats_hdr::*;
 Instantiation looks rather similar to VHDL then.
 
 ```verilog
-    \olo.osh_fix_neg #(                  
+    \osh.osh_fix_neg #(                  
         .AFmt_g(FmtIlim_c),
         .ResultFmt_g(FmtIlimNeg_c)
     ) i_ilim_neg (

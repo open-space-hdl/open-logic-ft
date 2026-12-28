@@ -19,10 +19,10 @@ from fix import *
 # Functionality
 # ---------------------------------------------------------------------------------------------------
 
-def add_configs(olo_tb):
+def add_configs(osh_tb):
     """
     Add all fix testbench configurations to the VUnit Library
-    :param olo_tb: Testbench library
+    :param osh_tb: Testbench library
     """
 
     ### VC / osh_fix_sim_stimuli / osh_fix_sim_checker ###
@@ -30,14 +30,14 @@ def add_configs(olo_tb):
               'osh_fix_sim_stimuli_tb' : osh_fix_sim_stimuli.cosim.cosim,
               'osh_fix_sim_checker_tb' : osh_fix_sim_checker.cosim.cosim}
     for tb_name, cosim in vc_tbs.items():
-        tb = olo_tb.test_bench(tb_name)
+        tb = osh_tb.test_bench(tb_name)
         for S in ['0', '1']:
             for F in ['0', '61']: #Ensure numbeers > double precision (53 bits)
                 named_config(tb, {'Fmt_g': f'({S},15,{F})'}, 
                                 pre_config=cosim)
             
     ### osh_fix_abs ###
-    tb = olo_tb.test_bench('osh_fix_abs_tb')
+    tb = osh_tb.test_bench('osh_fix_abs_tb')
     #Test formats and round/sat modes
     default_generics = {
         'AFmt_g': '(1,8,8)',
@@ -63,7 +63,7 @@ def add_configs(olo_tb):
         named_config(tb, default_generics | {'SatReg_g': SatReg}, pre_config=cosim)
 
     ### osh_fix_neg ###
-    tb = olo_tb.test_bench('osh_fix_neg_tb')
+    tb = osh_tb.test_bench('osh_fix_neg_tb')
     #Test formats and round/sat modes
     default_generics = {
         'AFmt_g': '(1,8,8)',
@@ -89,7 +89,7 @@ def add_configs(olo_tb):
         named_config(tb, default_generics | {'SatReg_g': SatReg}, pre_config=cosim)
         
     ### osh_fix_resize ###
-    tb = olo_tb.test_bench('osh_fix_resize_tb')
+    tb = osh_tb.test_bench('osh_fix_resize_tb')
     #Test formats and round/sat modes
     default_generics = {
         'AFmt_g': '(1,8,8)',
@@ -112,7 +112,7 @@ def add_configs(olo_tb):
         named_config(tb, default_generics | {'SatReg_g': SatReg}, pre_config=cosim)
 
     ### osh_fix_round ###
-    tb = olo_tb.test_bench('osh_fix_round_tb')
+    tb = osh_tb.test_bench('osh_fix_round_tb')
     #Test formats and round/sat modes
     default_generics = {
         'AFmt_g': '(1,8,8)',
@@ -134,7 +134,7 @@ def add_configs(olo_tb):
         named_config(tb, default_generics | {'RoundReg_g': RoundReg}, pre_config=cosim)
 
     ### osh_fix_saturate ###
-    tb = olo_tb.test_bench('osh_fix_saturate_tb')
+    tb = osh_tb.test_bench('osh_fix_saturate_tb')
     #Test formats and round/sat modes
     default_generics = {
         'AFmt_g': '(1,8,8)',
@@ -163,7 +163,7 @@ def add_configs(olo_tb):
                        'osh_fix_mult_tb' : osh_fix_mult.cosim.cosim,
                        'osh_fix_addsub_tb' : osh_fix_addsub.cosim.cosim}
     for tb_name, cosim in fix_addsubb_tbs.items():
-        tb = olo_tb.test_bench(tb_name)
+        tb = osh_tb.test_bench(tb_name)
         #Test formats and round/sat modes
         default_generics = {
             'AFmt_g': '(1,8,4)',
@@ -194,7 +194,7 @@ def add_configs(olo_tb):
             named_config(tb, default_generics | {'SatReg_g': SatReg}, pre_config=cosim)
 
     ### osh_fix_compare ###
-    tb = olo_tb.test_bench('osh_fix_compare_tb')
+    tb = osh_tb.test_bench('osh_fix_compare_tb')
     #Test formats and round/sat modes
     default_generics = {
         'AFmt_g': '(1,8,8)',
@@ -212,26 +212,26 @@ def add_configs(olo_tb):
         named_config(tb, default_generics | {'OpRegs_g': OpRegs}, pre_config=cosim)
 
     ### osh_fix_from_real ###
-    tb = olo_tb.test_bench('osh_fix_from_real_tb')
+    tb = osh_tb.test_bench('osh_fix_from_real_tb')
     #Test formats and round/sat modes
     for Format in ['(1,4,4)', '(0,4,4)', '(0,4,0)', '(0,0,4)']:
         for Value in ['1.0', '1.33', '0.5', '-0.25', '0.125']:
             named_config(tb, {'ResultFmt_g': Format, 'Value_g': Value})
 
     ### osh_fix_to_real ###
-    tb = olo_tb.test_bench('osh_fix_to_real_tb')
+    tb = osh_tb.test_bench('osh_fix_to_real_tb')
     #Test formats and round/sat modes
     for Format in ['(1,4,4)', '(0,4,4)', '(0,4,0)', '(0,0,4)']:
         for Value in ['1.0', '1.33', '0.5', '-0.25', '0.125']:
             named_config(tb, {'AFmt_g': Format, 'Value_g': Value})
 
     ### osh_fix_pkg ###
-    tb = olo_tb.test_bench('osh_fix_pkg_tb')
+    tb = osh_tb.test_bench('osh_fix_pkg_tb')
     cosim = osh_fix_pkg.cosim.cosim
     tb.add_config(name="default", pre_config=partial(cosim, generics={}))
 
     ### osh_fix_limit ###
-    tb = olo_tb.test_bench('osh_fix_limit_tb')
+    tb = osh_tb.test_bench('osh_fix_limit_tb')
     #Test formats and round/sat modes
     default_generics = {
         'InFmt_g': '(1,8,8)',
@@ -265,7 +265,7 @@ def add_configs(olo_tb):
                          pre_config=cosim, short_name=f'diff-regs-RoundReg={RoundReg}-SatReg={SatReg}')
 
     ### osh_fix_cordic_rot ###
-    tb = olo_tb.test_bench('osh_fix_cordic_rot_tb')
+    tb = osh_tb.test_bench('osh_fix_cordic_rot_tb')
     #Test formats and round/sat modes
     default_generics = {
         'InMagFmt_g': '(0, 0, 16)',
@@ -318,7 +318,7 @@ def add_configs(olo_tb):
         named_config(tb, generics, pre_config=cosim, short_name=f'default-LowRes-Mode_g={Mode}')   
 
     ### osh_fix_cordic_vect ###
-    tb = olo_tb.test_bench('osh_fix_cordic_vect_tb')
+    tb = osh_tb.test_bench('osh_fix_cordic_vect_tb')
     #Test formats and round/sat modes
     default_generics = {
         'InFmt_g': '(1, 0, 16)',
@@ -372,7 +372,7 @@ def add_configs(olo_tb):
         named_config(tb, generics, pre_config=cosim, short_name=f'default-LowRes-Mode_g={Mode}')
 
     ### osh_fix_bin_div ###
-    tb = olo_tb.test_bench('osh_fix_bin_div_tb')    
+    tb = osh_tb.test_bench('osh_fix_bin_div_tb')    
     #Test formats and round/sat modes
     default_generics = {
         'NumFmt_g': '(0, 2, 10)',
@@ -415,7 +415,7 @@ def add_configs(olo_tb):
 
 
     ### osh_fix_cic_dec_tdm ###
-    tb = olo_tb.test_bench('osh_fix_cic_dec_tdm_tb')    
+    tb = osh_tb.test_bench('osh_fix_cic_dec_tdm_tb')    
     #Test formats and round/sat modes
     default_generics = {
         'Channels_g': '1',
@@ -463,7 +463,7 @@ def add_configs(olo_tb):
                     short_name=f'ShortFormats')    
 
     ### osh_fix_cic_dec_par_tdm ###
-    tb = olo_tb.test_bench('osh_fix_cic_dec_par_tdm_tb')    
+    tb = osh_tb.test_bench('osh_fix_cic_dec_par_tdm_tb')    
     #Test formats and round/sat modes
     default_generics = {
         'Channels_g': '1',
@@ -513,7 +513,7 @@ def add_configs(olo_tb):
                     short_name=f'ShortFormats')    
 
     ### osh_fix_cic_intp_tdm_par ###
-    tb = olo_tb.test_bench('osh_fix_cic_intp_tdm_par_tb')
+    tb = osh_tb.test_bench('osh_fix_cic_intp_tdm_par_tb')
     #Test formats and round/sat modes
     default_generics = {
         'Channels_g': '1',
@@ -578,7 +578,7 @@ def add_configs(olo_tb):
                     short_name=f'ShortFormats')
 
     ### osh_fix_cplx_addsub  ###
-    tb = olo_tb.test_bench('osh_fix_cplx_addsub_tb')  
+    tb = osh_tb.test_bench('osh_fix_cplx_addsub_tb')  
 
     #Test formats and round/sat modes
     default_generics = {
@@ -618,7 +618,7 @@ def add_configs(olo_tb):
                              pre_config=cosim)
                 
     ### osh_fix_madd  ###
-    tb = olo_tb.test_bench('osh_fix_madd_tb')  
+    tb = osh_tb.test_bench('osh_fix_madd_tb')  
 
     #Test formats and round/sat modes
     default_generics = {
@@ -642,7 +642,7 @@ def add_configs(olo_tb):
                         named_config(tb, {'PreAdd_g': PreAdd, 'Operation_g': Operation, 'MultRegs_g': MultRegs, 'InBIsCoef_g': InBIsCoef, 'ACascade_g': True})
 
     ### osh_fix_cplx_mult  ###
-    tb = olo_tb.test_bench('osh_fix_cplx_mult_tb')  
+    tb = osh_tb.test_bench('osh_fix_cplx_mult_tb')  
 
     #Test formats and round/sat modes
     default_generics = {
@@ -681,13 +681,13 @@ def add_configs(olo_tb):
                         named_config(tb, default_generics | overrides, pre_config=cosim)
 
     ### osh_fix_sample_hold ###
-    tb = olo_tb.test_bench('osh_fix_sample_hold_tb')
+    tb = osh_tb.test_bench('osh_fix_sample_hold_tb')
 
     for ResetValid in ['True', 'False']:
             named_config(tb, {'ResetValid_g': ResetValid}) 
 
     ### osh_fix_mov_avg ###
-    tb = olo_tb.test_bench('osh_fix_mov_avg_tb')
+    tb = osh_tb.test_bench('osh_fix_mov_avg_tb')
     #Test formats and round/sat modes
     default_generics = {
         'InFmt_g': '(1,4,8)',
@@ -733,7 +733,7 @@ def add_configs(olo_tb):
     named_config(tb, default_generics | {'Channels_g': 3, 'Taps_g': 1}, pre_config=cosim, short_name='CH3-Taps=1')
 
     ### osh_fix_mix_r2c ###
-    tb = olo_tb.test_bench('osh_fix_mix_r2c_tb')
+    tb = osh_tb.test_bench('osh_fix_mix_r2c_tb')
     default_generics = {
         'InFmt_g'   : '(1,8,8)',
         'MixFmt_g'  : '(1,0,15)',
@@ -751,7 +751,7 @@ def add_configs(olo_tb):
             named_config(tb, default_generics | {'Round_g': Round, 'Saturate_g': Sat}, pre_config=cosim)
 
     ### osh_fix_mix_c2r ###
-    tb = olo_tb.test_bench('osh_fix_mix_c2r_tb')
+    tb = osh_tb.test_bench('osh_fix_mix_c2r_tb')
     default_generics = {
         'InFmt_g'      : '(1,8,8)',
         'MixFmt_g'     : '(1,0,15)',
@@ -771,7 +771,7 @@ def add_configs(olo_tb):
                 named_config(tb, default_generics | {'Round_g': Round, 'Saturate_g': Sat, 'IqHandling_g': IqHandling}, pre_config=cosim)
 
     ### osh_fix_coef_storage ###
-    tb = olo_tb.test_bench('osh_fix_coef_storage_tb')
+    tb = osh_tb.test_bench('osh_fix_coef_storage_tb')
 
     for StorageType in ['ROM', 'RAM']:
         for Latency in [1, 2]:
@@ -783,7 +783,7 @@ def add_configs(olo_tb):
                 named_config(tb, {'StorageType_g': StorageType, 'RdLatency_g': Latency})
 
     ### osh_fix_fir_dec_ser_chtdm ###
-    tb = olo_tb.test_bench('osh_fix_fir_dec_ser_chtdm_tb')
+    tb = osh_tb.test_bench('osh_fix_fir_dec_ser_chtdm_tb')
     default_generics = {
         'InFmt_g'          : '(1,0,15)',
         'OutFmt_g'         : '(1,-1,17)',
@@ -822,7 +822,7 @@ def add_configs(olo_tb):
     named_config(tb, default_generics | {'OutFmt_g': '(1,-1,15)', 'Round_g': 'Trunc_s', 'Saturate_g': 'None_s', 'Taps_g': 13}, pre_config=cosim_overflow, short_name='Overflow')
 
     ### osh_fix_fir_dec_ser_chpar ###
-    tb = olo_tb.test_bench('osh_fix_fir_dec_ser_chpar_tb')
+    tb = osh_tb.test_bench('osh_fix_fir_dec_ser_chpar_tb')
     default_generics = {
         'InFmt_g'          : '(1,0,15)',
         'OutFmt_g'         : '(1,-1,17)',
@@ -864,7 +864,7 @@ def add_configs(olo_tb):
     named_config(tb, default_generics | {'OutFmt_g': '(1,-1,15)', 'Round_g': 'Trunc_s', 'Saturate_g': 'None_s', 'Taps_g': 13}, pre_config=cosim_overflow, short_name='Overflow')
 
     ### osh_fix_fir_dec_semi_chtdm ###
-    tb = olo_tb.test_bench('osh_fix_fir_dec_semi_chtdm_tb')
+    tb = osh_tb.test_bench('osh_fix_fir_dec_semi_chtdm_tb')
     default_generics = {
         'InFmt_g'              : '(1,0,15)',
         'OutFmt_g'             : '(1,-1,17)',
@@ -915,7 +915,7 @@ def add_configs(olo_tb):
     named_config(tb, default_generics | {'OutFmt_g': '(1,-1,15)', 'Round_g': 'Trunc_s', 'Saturate_g': 'None_s', 'Taps_g': 13}, pre_config=cosim_overflow, short_name='Overflow')
 
     ### osh_fix_fir_dec_par_chtdm ###
-    tb = olo_tb.test_bench('osh_fix_fir_dec_par_chtdm_tb')
+    tb = osh_tb.test_bench('osh_fix_fir_dec_par_chtdm_tb')
     default_generics = {
         'InFmt_g'        : '(1,0,15)',
         'OutFmt_g'       : '(1,-1,17)',
@@ -976,7 +976,7 @@ def add_configs(olo_tb):
     named_config(tb, sym_generics | {'OutFmt_g': '(1,-1,15)', 'Round_g': 'Trunc_s', 'Saturate_g': 'None_s', 'Taps_g': 13}, pre_config=cosim_overflow, short_name='sym-Overflow')
 
     ### osh_fix_private_lin_approx_inv ###
-    tb = olo_tb.test_bench('osh_fix_private_lin_approx_inv_tb')
+    tb = osh_tb.test_bench('osh_fix_private_lin_approx_inv_tb')
     cosim = osh_fix_private_lin_approx_inv.cosim.cosim
     default_generics = {
         'OutFmt_g': '(0, 1, 18)',
@@ -1010,7 +1010,7 @@ def add_configs(olo_tb):
                          pre_config=cosim, short_name=f'Round={Round}-Sat={Sat}')
 
     ### osh_fix_inv ###
-    tb = olo_tb.test_bench('osh_fix_inv_tb')
+    tb = osh_tb.test_bench('osh_fix_inv_tb')
     cosim = osh_fix_inv.cosim.cosim
     default_generics = {
         'OutFmt_g': '(0, 8, 12)',
@@ -1044,7 +1044,7 @@ def add_configs(olo_tb):
                          pre_config=cosim, short_name=f'Round={Round}-Sat={Sat}')
 
     ### osh_fix_private_lin_approx_sqrt ###
-    tb = olo_tb.test_bench('osh_fix_private_lin_approx_sqrt_tb')
+    tb = osh_tb.test_bench('osh_fix_private_lin_approx_sqrt_tb')
     cosim = osh_fix_private_lin_approx_sqrt.cosim.cosim
     default_generics = {
         'OutFmt_g': '(0, 0, 18)',
@@ -1073,7 +1073,7 @@ def add_configs(olo_tb):
                          pre_config=cosim, short_name=f'Round={Round}-Sat={Sat}')
 
     ### osh_fix_sqrt ###
-    tb = olo_tb.test_bench('osh_fix_sqrt_tb')
+    tb = osh_tb.test_bench('osh_fix_sqrt_tb')
     cosim = osh_fix_sqrt.cosim.cosim
     default_generics = {
         'OutFmt_g': '(0, 2, 14)',
@@ -1109,7 +1109,7 @@ def add_configs(olo_tb):
                          pre_config=cosim, short_name=f'Round={Round}-Sat={Sat}')
 
     ### osh_fix_private_lin_approx_log2 ###
-    tb = olo_tb.test_bench('osh_fix_private_lin_approx_log2_tb')
+    tb = osh_tb.test_bench('osh_fix_private_lin_approx_log2_tb')
     cosim = osh_fix_private_lin_approx_log2.cosim.cosim
     default_generics = {
         'OutFmt_g': '(0, 0, 18)',
@@ -1138,7 +1138,7 @@ def add_configs(olo_tb):
                          pre_config=cosim, short_name=f'Round={Round}-Sat={Sat}')
 
     ### osh_fix_log2 ###
-    tb = olo_tb.test_bench('osh_fix_log2_tb')
+    tb = osh_tb.test_bench('osh_fix_log2_tb')
     cosim = osh_fix_log2.cosim.cosim
     default_generics = {
         'OutFmt_g': '(1, 4, 12)',
@@ -1183,15 +1183,15 @@ def add_configs(olo_tb):
     # Entities and testbenches are generated through <root>/sim/codegen.py, which is executed before
     # VUnit detects files. The generated testbenches check the HDL against the Python model.
     for name in osh_fix_lin_approx.lin_approx_codegen.SAMPLES.keys():
-        tb = olo_tb.test_bench(f'osh_fix_lin_approx_{name}_tb')
+        tb = osh_tb.test_bench(f'osh_fix_lin_approx_{name}_tb')
         named_config(tb, {}, short_name='default')
 
     # Plain VHDL (non-VUnit) testbench generated by olo_fix_lin_approx, executed through a VUnit wrapper
-    tb = olo_tb.test_bench('osh_fix_lin_approx_plain_tb')
+    tb = osh_tb.test_bench('osh_fix_lin_approx_plain_tb')
     named_config(tb, {}, short_name='default')
 
     ### osh_fix_private_lin_approx_qsin ###
-    tb = olo_tb.test_bench('osh_fix_private_lin_approx_qsin_tb')
+    tb = osh_tb.test_bench('osh_fix_private_lin_approx_qsin_tb')
     cosim = osh_fix_private_lin_approx_qsin.cosim.cosim
     default_generics = {
         'OutFmt_g': '(1, 0, 16)',
@@ -1221,7 +1221,7 @@ def add_configs(olo_tb):
                          pre_config=cosim, short_name=f'Round={Round}-Sat={Sat}')
 
     ### osh_fix_sin ###
-    tb = olo_tb.test_bench('osh_fix_sin_tb')
+    tb = osh_tb.test_bench('osh_fix_sin_tb')
     cosim = osh_fix_sin.cosim.cosim
     default_generics = {
         'OutFmt_g': '(1, 0, 16)',
@@ -1257,7 +1257,7 @@ def add_configs(olo_tb):
                          pre_config=cosim, short_name=f'Round={Round}-Sat={Sat}')
 
     ### osh_fix_dds ###
-    tb = olo_tb.test_bench('osh_fix_dds_tb')
+    tb = osh_tb.test_bench('osh_fix_dds_tb')
     cosim = osh_fix_dds.cosim.cosim
     default_generics = {
         'Channels_g': 1,
@@ -1288,5 +1288,5 @@ def add_configs(olo_tb):
     # Entities and testbenches are generated through <root>/sim/codegen.py, which is executed before
     # VUnit detects files. The generated testbenches check the HDL against the Python model.
     for name in osh_fix_lin_approx.lin_approx_codegen.SAMPLES.keys():
-        tb = olo_tb.test_bench(f'osh_fix_lin_approx_{name}_tb')
+        tb = osh_tb.test_bench(f'osh_fix_lin_approx_{name}_tb')
         named_config(tb, {}, short_name=name)

@@ -16,9 +16,9 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -271,7 +271,7 @@ begin
     -----------------------------------------------------------------------------------------------
     Out_Ready <= TbOutReady and VcOutReady;
 
-    i_dut : entity olo.osh_base_latency_comp
+    i_dut : entity osh.osh_base_latency_comp
         generic map (
             Width_g          => Width_c,
             Mode_g           => Mode_g,
@@ -304,7 +304,7 @@ begin
         ProcIn_Valid <= '1';
         ProcIn_Data  <= In_Valid and In_Ready & In_Data;
 
-        i_proc : entity olo.osh_base_delay
+        i_proc : entity osh.osh_base_delay
             generic map (
                 Width_g         => Width_c+1,
                 Delay_g         => ProcLatency_c,

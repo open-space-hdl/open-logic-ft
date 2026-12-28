@@ -18,10 +18,10 @@ library vunit_lib;
     use vunit_lib.queue_pkg.all;
     use vunit_lib.sync_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
+    use osh.osh_base_pkg_math.all;
 
 library work;
     use work.olo_test_fix_stimuli_pkg.all;
@@ -51,7 +51,7 @@ architecture sim of osh_fix_dds_tb is
     constant Clk_Period_c    : time := (1 sec) / Clk_Frequency_c;
 
     -- Latency: Phase accumulation and phase rounding stage plus osh_fix_sin
-    constant ExpectedLatency_c : natural := olo.osh_fix_lin_approx_pkg.linApproxLatency(2) + 5;
+    constant ExpectedLatency_c : natural := osh.osh_fix_lin_approx_pkg.linApproxLatency(2) + 5;
 
     -----------------------------------------------------------------------------------------------
     -- Interface Signals
@@ -177,7 +177,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_fix_dds
+    i_dut : entity osh.osh_fix_dds
         generic map (
             Channels_g      => Channels_g,
             PhaseFmt_g      => PhaseFmt_g,

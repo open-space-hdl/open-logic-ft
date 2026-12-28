@@ -57,7 +57,7 @@ jobs:
         run: |
           cd ./sim
           if [ "${{ matrix.area }}" = "ft" ]; then MINIMAL=""; else MINIMAL="--minimal"; fi
-          python3 run.py --ghdl $MINIMAL "olo_tb.osh_${{ matrix.area }}_*" --xunit-xml sim_report_ghdl_${{ matrix.area }}.xml -p 16
+          python3 run.py --ghdl $MINIMAL "osh_tb.osh_${{ matrix.area }}_*" --xunit-xml sim_report_ghdl_${{ matrix.area }}.xml -p 16
       - name: Upload sim results
         if: always()
         uses: actions/upload-artifact@v7

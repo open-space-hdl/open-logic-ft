@@ -14,10 +14,10 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
+    use osh.osh_base_pkg_math.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -258,7 +258,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_fix_coef_storage
+    i_dut : entity osh.osh_fix_coef_storage
         generic map (
             Depth_g       => Depth_c,
             Fmt_g         => to_string(Fmt_c),

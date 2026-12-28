@@ -17,11 +17,11 @@ library std;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
-    use olo.osh_base_pkg_array.all;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
+    use osh.osh_base_pkg_array.all;
+    use osh.osh_base_pkg_math.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity

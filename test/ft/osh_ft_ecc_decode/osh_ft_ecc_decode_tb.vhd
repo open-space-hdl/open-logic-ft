@@ -18,10 +18,10 @@ library vunit_lib;
 library work;
     use work.olo_test_axis_slave_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_ft_pkg_ecc.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_ft_pkg_ecc.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -294,7 +294,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_ft_ecc_decode
+    i_dut : entity osh.osh_ft_ecc_decode
         generic map (
             Width_g      => Width_g,
             Pipeline_g   => Pipeline_g,

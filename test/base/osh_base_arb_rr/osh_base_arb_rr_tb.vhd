@@ -14,9 +14,9 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity Declaration
@@ -60,7 +60,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT Instantiation
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_arb_rr
+    i_dut : entity osh.osh_base_arb_rr
         generic map (
             Width_g => Width_c
         )

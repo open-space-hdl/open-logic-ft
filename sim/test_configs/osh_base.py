@@ -58,16 +58,16 @@ RsConfigs_c = [('ccsds16', 1, False), ('ccsds16', 2, True), ('ccsds16', 5, False
 # Functionality
 # ---------------------------------------------------------------------------------------------------
 
-def add_configs(olo_tb):
+def add_configs(osh_tb):
     """
     Add all base testbench configurations to the VUnit Library
-    :param olo_tb: Testbench library
+    :param osh_tb: Testbench library
     """
 
     ### osh_base_cc_... ###
     cc_tbs = ['osh_base_cc_simple_tb', 'osh_base_cc_status_tb', 'osh_base_cc_bits_tb', 'osh_base_cc_pulse_tb', 'osh_base_cc_reset_tb', 'osh_base_cc_handshake_tb']
     for tb_name in cc_tbs:
-        tb = olo_tb.test_bench(tb_name)
+        tb = osh_tb.test_bench(tb_name)
         # Iterate through various clock combinations
         ratios = [(1, 1), (1, 3), (3, 1), (1, 20), (20, 1), (19, 20), (20, 19)]
         for N, D in ratios:
@@ -85,13 +85,13 @@ def add_configs(olo_tb):
     ### osh_base_cc_bits / osh_base_cc_reset SEU ###
     # SEU testbenches are skipped for GHDL with the LLVM backend (see run.py)
     for tb_name in ['osh_base_cc_bits_seu_tb', 'osh_base_cc_reset_seu_tb']:
-        for tb in olo_tb.get_test_benches(f'*{tb_name}', allow_empty=True):
+        for tb in osh_tb.get_test_benches(f'*{tb_name}', allow_empty=True):
             for N, D in [(1, 1), (3, 2), (2, 3), (1, 3), (3, 1)]:
                 named_config(tb, {'ClockRatio_N_g': N, 'ClockRatio_D_g': D})
 
     ### osh_base_cc_handshake ###
     cc_handshake_tb = 'osh_base_cc_handshake_tb'
-    tb = olo_tb.test_bench(cc_handshake_tb)
+    tb = osh_tb.test_bench(cc_handshake_tb)
     for ReadyRst in [0, 1]:
         named_config(tb, {'ReadyRstState_g': ReadyRst})
     for RandomStall in [True, False]:
@@ -101,7 +101,7 @@ def add_configs(olo_tb):
     ### osh_base_cc_... sync ###
     scc_tbs = ['osh_base_cc_xn2n_tb', 'osh_base_cc_n2xn_tb']
     for tb_name in scc_tbs:
-        tb = olo_tb.test_bench(tb_name)
+        tb = osh_tb.test_bench(tb_name)
         for R in [2, 3, 19]:
             named_config(tb, {'ClockRatio_g': R})
         named_config(tb, {'SyncStages_g': 4})
@@ -111,7 +111,7 @@ def add_configs(olo_tb):
     ### osh_base_ram_... ###
     ram_tbs = ['osh_base_ram_sp_tb', 'osh_base_ram_tdp_tb', 'osh_base_ram_sdp_tb']
     for tb_name in ram_tbs:
-        tb = olo_tb.test_bench(tb_name)
+        tb = osh_tb.test_bench(tb_name)
         for RamBehav in ['RBW', 'WBR']:
             named_config(tb, {'RamBehavior_g': RamBehav})
             if tb_name == "osh_base_ram_sdp_tb":
@@ -140,14 +140,14 @@ def add_configs(olo_tb):
 
     ### osh_base_ram_sp / osh_base_ram_sdp SEU ###
     for RdLatency in [1, 2]:
-        seu_configs(olo_tb, 'osh_base_ram_sp_seu_tb', {'RdLatency_g': RdLatency})
+        seu_configs(osh_tb, 'osh_base_ram_sp_seu_tb', {'RdLatency_g': RdLatency})
     for Async in [False, True]:
-        seu_configs(olo_tb, 'osh_base_ram_sdp_seu_tb', {'IsAsync_g': Async})
+        seu_configs(osh_tb, 'osh_base_ram_sdp_seu_tb', {'IsAsync_g': Async})
 
     ### osh_base_fifo_... non-packet ###
     fifo_tbs = ['osh_base_fifo_sync_tb', 'osh_base_fifo_async_tb']
     for tb_name in fifo_tbs:
-        tb = olo_tb.test_bench(tb_name)
+        tb = osh_tb.test_bench(tb_name)
         for RamBehav in ['RBW', 'WBR']:
             named_config(tb, {'RamBehavior_g': RamBehav})
         for RstState in [0, 1]:
@@ -170,37 +170,37 @@ def add_configs(olo_tb):
                 named_config(tb, {"Optimization_g": Opt})
 
     ### osh_base_fifo_sync SEU ###
-    seu_configs(olo_tb, 'osh_base_fifo_sync_seu_tb')
+    seu_configs(osh_tb, 'osh_base_fifo_sync_seu_tb')
 
     ### osh_base_wconv_xn2n ###
     wconv_xn2n_tb = 'osh_base_wconv_xn2n_tb'
-    tb = olo_tb.test_bench(wconv_xn2n_tb)
+    tb = osh_tb.test_bench(wconv_xn2n_tb)
     for Ratio in [1, 2, 3]:
         named_config(tb, {'WidthRatio_g': Ratio})
 
     ### osh_base_wconv_n2xn ###
     wconv_n2xn_tb = 'osh_base_wconv_n2xn_tb'
-    tb = olo_tb.test_bench(wconv_n2xn_tb)
+    tb = osh_tb.test_bench(wconv_n2xn_tb)
     for Ratio in [1, 2, 3]:
         named_config(tb, {'WidthRatio_g': Ratio})
 
     ### osh_base_wconv_n2m ###
     wconv_n2m_tb = 'osh_base_wconv_n2m_tb'
-    tb = olo_tb.test_bench(wconv_n2m_tb)
+    tb = osh_tb.test_bench(wconv_n2m_tb)
     for Ratio in [(8, 8), (16, 24), (24, 16), (18, 27), (27, 18)]:
         named_config(tb, {'InWidth_g': Ratio[0], 'OutWidth_g': Ratio[1]})
     wconv_n2m_78_tb = 'osh_base_wconv_n2m_78_tb'
-    tb = olo_tb.test_bench(wconv_n2m_78_tb)
+    tb = osh_tb.test_bench(wconv_n2m_78_tb)
     for Direction in ["up", "down"]:
         named_config(tb, {'Direction_g': Direction})
     wconv_n2m_be_tb = 'osh_base_wconv_n2m_be_tb'
-    tb = olo_tb.test_bench(wconv_n2m_be_tb)
+    tb = osh_tb.test_bench(wconv_n2m_be_tb)
     for Ratio in [(16, 24), (24, 16), (32, 8), (8, 32), (32, 32), (128, 8)]:
         named_config(tb, {'InWidth_g': Ratio[0], 'OutWidth_g': Ratio[1]})
 
     ### osh_base_chunker ###
     chunker_tb = 'osh_base_chunker_tb'
-    tb = olo_tb.test_bench(chunker_tb)
+    tb = osh_tb.test_bench(chunker_tb)
     for Width in [8, 32]:
         for ChunkBeats in [1, 3, 16]:
             for RandomStall in [False, True]:
@@ -210,14 +210,14 @@ def add_configs(olo_tb):
 
     ### osh_base_stream_join ###
     stream_join_tb = 'osh_base_stream_join_tb'
-    tb = olo_tb.test_bench(stream_join_tb)
+    tb = osh_tb.test_bench(stream_join_tb)
     # One byte lane, a lane count that is not a power of two, and up to the largest width
     for Width in [8, 24, 32, 64, 512, 1024]:
         named_config(tb, {'Width_g': Width})
 
     ### osh_base_stream_split ###
     stream_split_tb = 'osh_base_stream_split_tb'
-    tb = olo_tb.test_bench(stream_split_tb)
+    tb = osh_tb.test_bench(stream_split_tb)
     for Width in [8, 24, 32, 64, 512, 1024]:
         named_config(tb, {'Width_g': Width})
     # Smallest segment size, segments shorter than a beat, the largest segment size of a 26-bit length field
@@ -226,7 +226,7 @@ def add_configs(olo_tb):
 
     ### osh_base_pl_stage ###
     pl_tb = 'osh_base_pl_stage_tb'
-    tb = olo_tb.test_bench(pl_tb)
+    tb = osh_tb.test_bench(pl_tb)
     for Stages in [0, 1, 5]:
         for UseReady in [True, False]:
             RandomStall = True
@@ -236,11 +236,11 @@ def add_configs(olo_tb):
 
     ### osh_base_pl_stage SEU ###
     for UseReady in [True, False]:
-        seu_configs(olo_tb, 'osh_base_pl_stage_seu_tb', {'UseReady_g': UseReady})
+        seu_configs(osh_tb, 'osh_base_pl_stage_seu_tb', {'UseReady_g': UseReady})
 
     ### osh_base_delay ###
     delay_tb = 'osh_base_delay_tb'
-    tb = olo_tb.test_bench(delay_tb)
+    tb = osh_tb.test_bench(delay_tb)
     BramThreshold = 16
     # Test AUTO
     Resource = "AUTO"
@@ -267,7 +267,7 @@ def add_configs(olo_tb):
 
     ### osh_base_delay_cfg ###
     delay_cfg_tb = 'osh_base_delay_cfg_tb'
-    tb = olo_tb.test_bench(delay_cfg_tb)
+    tb = osh_tb.test_bench(delay_cfg_tb)
     for SupportZero in [True, False]:
         for RamBehav in ["RBW", "WBR"]:
             # Random-Stall is sufficient (non-random is only used for debugging purposes)
@@ -281,7 +281,7 @@ def add_configs(olo_tb):
 
     ### osh_base_dyn_sft ###
     dyn_sft_tb = 'osh_base_dyn_sft_tb'
-    tb = olo_tb.test_bench(dyn_sft_tb)
+    tb = osh_tb.test_bench(dyn_sft_tb)
     for Direction in ["LEFT", "RIGHT"]:
         for BitsPerStage in [1,4,7]:
             for MaxShift in [1, 10, 16]:
@@ -295,14 +295,14 @@ def add_configs(olo_tb):
 
     ### osh_base_arb_prio ###
     arb_prio_tb = 'osh_base_arb_prio_tb'
-    tb = olo_tb.test_bench(arb_prio_tb)
+    tb = osh_tb.test_bench(arb_prio_tb)
     for Latency in [0, 1, 3]:
         named_config(tb, {'Latency_g': Latency})
     reset_tmr_configs(tb, {'Latency_g': 2})
 
     ### osh_base_arb_prio SEU ###
     for Latency in [1, 3]:
-        seu_configs(olo_tb, 'osh_base_arb_prio_seu_tb', {'Latency_g': Latency})
+        seu_configs(osh_tb, 'osh_base_arb_prio_seu_tb', {'Latency_g': Latency})
 
     ### osh_base_arb_rr ###
     arb_rr_tb = 'osh_base_arb_rr_tb'
@@ -310,14 +310,14 @@ def add_configs(olo_tb):
 
     ### osh_base_arb_wrr###
     arb_wrr_tb = 'osh_base_arb_wrr_tb'
-    tb = olo_tb.test_bench(arb_wrr_tb)
+    tb = osh_tb.test_bench(arb_wrr_tb)
     for RandomStall in [False, True]:
         for Latency in [0, 1]:
             named_config(tb, {'Latency_g' : Latency, 'RandomStall_g' : RandomStall})
 
     ### osh_base_strobe_gen ###
     strobe_gen_tb = 'osh_base_strobe_gen_tb'
-    tb = olo_tb.test_bench(strobe_gen_tb)
+    tb = osh_tb.test_bench(strobe_gen_tb)
     for Freq in ["10.0e6", "13.2e6"]:
         for FMode in [False, True]:
             named_config(tb, {'FreqStrobeHz_g': Freq, 'FractionalMode_g' : FMode})
@@ -325,23 +325,23 @@ def add_configs(olo_tb):
         reset_tmr_configs(tb, {'FreqStrobeHz_g': "13.2e6", 'FractionalMode_g' : FMode})
 
     ### osh_base_strobe_gen SEU ###
-    seu_configs(olo_tb, 'osh_base_strobe_gen_seu_tb')
+    seu_configs(osh_tb, 'osh_base_strobe_gen_seu_tb')
 
     ### osh_base_strobe_div ###
     strobe_div_tbs = ['osh_base_strobe_div_tb', 'osh_base_strobe_div_backpressonly_tb']
     for tb_name in strobe_div_tbs:
-        tb = olo_tb.test_bench(tb_name)
+        tb = osh_tb.test_bench(tb_name)
         for Latency in [0, 1]:
             named_config(tb, {'Latency_g': Latency})
-    tb = olo_tb.test_bench('osh_base_strobe_div_tb')
+    tb = osh_tb.test_bench('osh_base_strobe_div_tb')
     for Latency in [0, 1]:
         reset_tmr_configs(tb, {'Latency_g': Latency})
 
     ### osh_base_strobe_div SEU ###
     for Latency in [0, 1]:
-        seu_configs(olo_tb, 'osh_base_strobe_div_seu_tb', {'Latency_g': Latency})
+        seu_configs(osh_tb, 'osh_base_strobe_div_seu_tb', {'Latency_g': Latency})
     strobe_div_fixratio_tb ='osh_base_strobe_div_fixratio_tb'
-    tb = olo_tb.test_bench(strobe_div_fixratio_tb)
+    tb = osh_tb.test_bench(strobe_div_fixratio_tb)
     for Latency in [0, 1]:
         for Ratio in [3, 4, 5, 6]:
             named_config(tb, {'Latency_g': Latency, 'Ratio_g' : Ratio})
@@ -349,13 +349,13 @@ def add_configs(olo_tb):
     ### osh_base_prbs ###
     prbs_tbs = ['osh_base_prbs4_tb']
     for tb_name in prbs_tbs:
-        tb = olo_tb.test_bench(tb_name)
+        tb = osh_tb.test_bench(tb_name)
         for BitsPerSymbol in [1, 2, 3, 4, 6]:
             named_config(tb, {'BitsPerSymbol_g': BitsPerSymbol})
 
     ### osh_base_reset_gen ###
     reset_gen_tb = 'osh_base_reset_gen_tb'
-    tb = olo_tb.test_bench(reset_gen_tb)
+    tb = osh_tb.test_bench(reset_gen_tb)
     for Cycles in [3, 5, 50, 64]:
         named_config(tb, {'RstPulseCycles_g': Cycles})
     for Cycles in [3, 5]:
@@ -369,15 +369,15 @@ def add_configs(olo_tb):
 
     ### osh_base_reset_gen SEU ###
     # SEU testbenches are skipped for GHDL with the LLVM backend (see run.py)
-    for tb in olo_tb.get_test_benches('*osh_base_reset_gen_seu_tb', allow_empty=True):
+    for tb in osh_tb.get_test_benches('*osh_base_reset_gen_seu_tb', allow_empty=True):
         for AsyncOutput in [True, False]:
             named_config(tb, {'AsyncResetOutput_g': AsyncOutput})
 
     ### osh_base_fifo_packet ###
     fifo_packet_tb = 'osh_base_fifo_packet_tb'
     fifo_packet_tb_hs = 'osh_base_fifo_packet_hs_tb'
-    tb = olo_tb.test_bench(fifo_packet_tb)
-    tb_hs = olo_tb.test_bench(fifo_packet_tb_hs)
+    tb = osh_tb.test_bench(fifo_packet_tb)
+    tb_hs = osh_tb.test_bench(fifo_packet_tb_hs)
     #Choose settings for short runtime
     for FeatureSet in ["FULL", "DROP_ONLY", "DROP_SKIP_ONLY"]:
         for Optimization in ["THROUGHPUT", "SPEED"]:
@@ -390,7 +390,7 @@ def add_configs(olo_tb):
             named_config(tb_hs, {'FeatureSet_g' : FeatureSet, 'Optimization_g' : Optimization})
 
     fifo_packet_tb_perf = 'osh_base_fifo_packet_perf_tb'
-    tb_perf = olo_tb.test_bench(fifo_packet_tb_perf)
+    tb_perf = osh_tb.test_bench(fifo_packet_tb_perf)
     for FeatureSet in ["DROP_ONLY", "DROP_SKIP_ONLY"]: #FULL is not supporting back to back packets
         for MaxPackets in [2, 8]:
             named_config(tb_perf, {'MaxPackets_g': MaxPackets, 'Depth_g': 32, 'MaxPacketSize_g': 16, 'FeatureSet_g': FeatureSet}) # maximum throughput only when MaxPacketSize_g = Depth_g / 2
@@ -398,7 +398,7 @@ def add_configs(olo_tb):
 
     ### osh_base_cam ###
     cam_tb = 'osh_base_cam_tb'
-    tb = olo_tb.test_bench(cam_tb)
+    tb = osh_tb.test_bench(cam_tb)
     #Content smaller or bitter than RAM AddrBits
     named_config(tb, {'ContentWidth_g': 10, 'RamBlockDepth_g': 512})
     named_config(tb, {'ContentWidth_g': 10, 'RamBlockDepth_g': 4096})
@@ -424,7 +424,7 @@ def add_configs(olo_tb):
 
     ### osh_base_decode_firstbit ###
     decode_firstbit_tb = 'osh_base_decode_firstbit_tb'
-    tb = olo_tb.test_bench(decode_firstbit_tb)
+    tb = osh_tb.test_bench(decode_firstbit_tb)
     for InReg in [True, False]:
         for OutReg in [True, False]:
             for PlRegs in [0, 2]:
@@ -435,7 +435,7 @@ def add_configs(olo_tb):
 
     ### osh_base_crc ###
     crc_tb = 'osh_base_crc_tb'
-    tb = olo_tb.test_bench(crc_tb)
+    tb = osh_tb.test_bench(crc_tb)
     for CrcWidth in [5, 8, 16]:
         for DataWidth in [5, 8, 16]:
             named_config(tb, {'CrcWidth_g': CrcWidth, 'DataWidth_g': DataWidth})
@@ -451,11 +451,11 @@ def add_configs(olo_tb):
     reset_tmr_configs(tb, {'CrcWidth_g': 16, 'DataWidth_g': 8})
 
     ### osh_base_crc SEU ###
-    seu_configs(olo_tb, 'osh_base_crc_seu_tb')
+    seu_configs(osh_tb, 'osh_base_crc_seu_tb')
 
     # Test Be feature
     crc_tb = 'osh_base_crc_be_tb'
-    tb = olo_tb.test_bench(crc_tb)
+    tb = osh_tb.test_bench(crc_tb)
     for ByteOrder in ["MSB_FIRST", "LSB_FIRST"]:
         for RandomStall in [True, False]:
             CrcNames = ["CRC-8/DVB-S2", "CRC-16/DECT-X", "CRC-32/ISO-HDLC"]
@@ -471,7 +471,7 @@ def add_configs(olo_tb):
 
     ### osh_base_pkg_crc ###
     pkg_crc_tb = 'osh_base_pkg_crc_tb'
-    tb = olo_tb.test_bench(pkg_crc_tb)
+    tb = osh_tb.test_bench(pkg_crc_tb)
     CrcNames = [
         "Crc8_Autosar_c",
         "Crc8_Bluetooth_c",
@@ -541,13 +541,13 @@ def add_configs(olo_tb):
 
     ### osh_base_crc_append ###
     crc_append_tb = 'osh_base_crc_append_tb'
-    tb = olo_tb.test_bench(crc_append_tb)  
+    tb = osh_tb.test_bench(crc_append_tb)  
     for DataWidth, CrcWidth in [(8, 8), (16, 8), (16, 16)]:
         named_config(tb, {'CrcWidth_g': CrcWidth, 'DataWidth_g': DataWidth})
 
     ### osh_base_crc_check ###
     crc_check_tb = 'osh_base_crc_check_tb'
-    tb = olo_tb.test_bench(crc_check_tb)  
+    tb = osh_tb.test_bench(crc_check_tb)  
     for DataWidth, CrcWidth in [(8, 8), (16, 8), (16, 16)]:
         named_config(tb, {'CrcWidth_g': CrcWidth, 'DataWidth_g': DataWidth})
     for Mode in ["DROP", "FLAG"]:
@@ -555,13 +555,13 @@ def add_configs(olo_tb):
 
     ### osh_base_crc_append + osh_base_crc_check ###
     crc_append_check_tb = 'osh_base_crc_append_check_tb'
-    tb = olo_tb.test_bench(crc_append_check_tb)  
+    tb = osh_tb.test_bench(crc_append_check_tb)  
     for Mode in ["DROP", "FLAG"]:
         named_config(tb, {'CheckMode_g': Mode})
 
     ### osh_base_rate_limit ###
     rate_limit_tb = 'osh_base_rate_limit_tb'
-    tb = olo_tb.test_bench(rate_limit_tb)
+    tb = osh_tb.test_bench(rate_limit_tb)
     tb_configs = {'RegisterReady_g': True,
                   'RandomStall_g': False,
                   'Width_g': 16}
@@ -576,7 +576,7 @@ def add_configs(olo_tb):
 
 
     ### osh_base_rs_encode ###
-    tb = olo_tb.test_bench('osh_base_rs_encode_tb')
+    tb = osh_tb.test_bench('osh_base_rs_encode_tb')
     cosim = load_cosim('osh_base_rs_encode')
     # NVC collects garbage only when the heap is full: a small heap bounds the memory of the many GF temporaries
     tb.set_sim_option('nvc.heap_size', '256M')
@@ -585,7 +585,7 @@ def add_configs(olo_tb):
                      short_name=f'{code}-I={depth}-Stall={stall}')
 
     ### osh_base_rs_decode ###
-    tb = olo_tb.test_bench('osh_base_rs_decode_tb')
+    tb = osh_tb.test_bench('osh_base_rs_decode_tb')
     cosim = load_cosim('osh_base_rs_decode')
     # NVC collects garbage only when the heap is full: a small heap bounds the memory of the many GF temporaries
     tb.set_sim_option('nvc.heap_size', '256M')
@@ -600,13 +600,13 @@ def add_configs(olo_tb):
 
     ### osh_base_latency_comp ###
     latency_comp_tb = 'osh_base_latency_comp_tb'
-    tb = olo_tb.test_bench(latency_comp_tb)  
+    tb = osh_tb.test_bench(latency_comp_tb)  
     for Mode in ["DYNAMIC", "FIXED_CYCLES"]:
         for Latency in [2, 5]:
             named_config(tb, {'Latency_g': Latency, 'Mode_g': Mode})
 
     latency_comp_tb = 'osh_base_latency_comp_lolevel_tb'
-    tb = olo_tb.test_bench(latency_comp_tb)  
+    tb = osh_tb.test_bench(latency_comp_tb)  
     for Mode in ["DYNAMIC", "FIXED_CYCLES"]:
         for Latency in [2, 5]:
             named_config(tb, {'Latency_g': Latency, 'Mode_g': Mode})

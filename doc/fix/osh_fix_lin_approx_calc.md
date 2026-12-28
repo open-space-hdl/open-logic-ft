@@ -135,7 +135,7 @@ begin
     end if;
 end process;
 
-i_approx : entity olo.osh_fix_lin_approx_calc
+i_approx : entity osh.osh_fix_lin_approx_calc
     generic map (
         InFmt_g     => "(0, 0, 16)",
         OutFmt_g    => "(1, 0, 16)",

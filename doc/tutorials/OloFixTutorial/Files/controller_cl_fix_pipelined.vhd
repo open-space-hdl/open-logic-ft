@@ -13,9 +13,9 @@ library ieee;
 library work;
     use work.fix_formats_pkg.all;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity Declaration

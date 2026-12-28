@@ -40,7 +40,7 @@ def generate():
     pkg_writer.add_vector("VectorFloatAsString_c", float, [1.0, 2.0, 3.0], as_string=True)
     pkg_writer.add_vector("VectorFixFormatAsString_c", FixFormat, [FixFormat(1, 8, 8), FixFormat(1, 16, 16)], as_string=True)
 
-    pkg_writer.write_vhdl_pkg("pkg_writer_test_pkg", "../test/fix/osh_fix_pkg_writer", olo_library="olo")
+    pkg_writer.write_vhdl_pkg("pkg_writer_test_pkg", "../test/fix/osh_fix_pkg_writer", olo_library="osh")
 
     # Linear approximation (entities, testbenches and co-simulation files)
     lin_approx_generate()

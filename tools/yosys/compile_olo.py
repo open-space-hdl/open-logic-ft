@@ -11,7 +11,7 @@ import shutil
 
 # argument parsing
 parser = argparse.ArgumentParser(description="Compile Open Logic VHDL files using GHDL.")
-parser.add_argument("--library", type=str, default="olo", help="Library to compile Open Logic into (default: olo). For Verilog use 'work'.")
+parser.add_argument("--library", type=str, default="osh", help="Library to compile Open Logic into (default: osh). For Verilog use 'work'.")
 args = parser.parse_args()
 library = args.library
 

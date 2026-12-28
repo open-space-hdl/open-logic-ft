@@ -137,8 +137,8 @@ vu.add_com()
 vu.add_verification_components()
 
 # Create a library
-olo = vu.add_library('olo')
-olo_tb = vu.add_library('olo_tb')
+osh = vu.add_library('osh')
+osh_tb = vu.add_library('osh_tb')
 
 # Add all source VHDL files
 files = glob('../src/**/*.vhd', recursive=True)
@@ -146,11 +146,11 @@ files = glob('../src/**/*.vhd', recursive=True)
 if not args.compile_list:
     files = tmr_adapters.replace_sources(files, args.tmr, f'vunit_out/tmr_{args.tmr.lower()}')
 files += glob('../3rdParty/en_cl_fix/hdl/*.vhd', recursive=True)
-olo.add_source_files(files)
+osh.add_source_files(files)
 
 # Add test helpers
 files = glob('../test/tb/legacy/*.vhd', recursive=True)
-olo_tb.add_source_files(files)
+osh_tb.add_source_files(files)
 
 # Add all tb VHDL files
 files = glob('../test/**/*.vhd', recursive=True)
@@ -163,7 +163,7 @@ if os.environ.get('VUNIT_SIMULATOR') == 'ghdl':
 # The SEU testbenches instantiate the cores with TMR, so they do not depend on the mode of the run.
 if args.tmr != 'NONE':
     files = [f for f in files if not f.endswith('_seu_tb.vhd')]
-olo_tb.add_source_files(files)
+osh_tb.add_source_files(files)
 
 # Obviously flags must be set after files are imported
 vu.add_compile_option('ghdl.a_flags', ['-frelaxed-rules', '-Wno-hide', '-Wno-shared'])
@@ -174,18 +174,18 @@ vu.add_compile_option('nvc.a_flags', ['--relaxed'])
 ########################################################################################################################
 
 # NVC heap size of all test benches; set before the configurations so that a test bench can override it
-olo_tb.set_sim_option('nvc.heap_size', '5000M')
+osh_tb.set_sim_option('nvc.heap_size', '5000M')
 
 # Load all TB configs. For the exact configurations, see the test_configs folder.
 for area in [osh_base, osh_axi, osh_intf, osh_fix, osh_ft]:
-    area.add_configs(olo_tb)
+    area.add_configs(osh_tb)
 
 # With --tmr, the whole run has one TMR mode. The testbenches with the generic Tmr_g need to know it, because some modules
 # reset every register with TMR.
 if args.tmr != 'NONE':
     for f in files:
         if f.endswith('_tb.vhd') and re.search(r'(?m)^\s*Tmr_g\s*:', open(f, encoding='utf-8').read()):
-            olo_tb.test_bench(os.path.basename(f)[:-len('.vhd')]).set_generic('Tmr_g', args.tmr)
+            osh_tb.test_bench(os.path.basename(f)[:-len('.vhd')]).set_generic('Tmr_g', args.tmr)
 
 ########################################################################################################################
 # Execution
@@ -195,7 +195,7 @@ if args.tmr != 'NONE':
 if args.compile_list:
     # Generate list of files in the compile order
     compile_order = []
-    vunit_compile_order = [item for item in vu.get_compile_order() if item.library.name == "olo"]
+    vunit_compile_order = [item for item in vu.get_compile_order() if item.library.name == "osh"]
     for item in vunit_compile_order:
         path = os.path.relpath(item.name, os.path.join(os.path.dirname(__file__), ".."))
         # Normalize to forward slashes so the file is identical on Windows / Linux.
@@ -206,12 +206,12 @@ if args.compile_list:
             f.write(item + "\n")
     exit(0)
 
-olo_tb.set_sim_option('ghdl.elab_flags', ['-frelaxed'])
+osh_tb.set_sim_option('ghdl.elab_flags', ['-frelaxed'])
 
 # Disable IEEE numeric_std warnings to avoid slow simulation speed due to X-propagation
-olo_tb.set_sim_option('ghdl.sim_flags', ['--ieee-asserts=disable'])
+osh_tb.set_sim_option('ghdl.sim_flags', ['--ieee-asserts=disable'])
 try:
-    olo_tb.set_sim_option('nvc.global_flags', ['--ieee-warnings=off'])
+    osh_tb.set_sim_option('nvc.global_flags', ['--ieee-warnings=off'])
 except ValueError as e:
     # nvc.global_flags is only known to VUnit >= 5.0. Older releases raise ValueError when the
     # option is set, so we surface (but do not propagate) it. Upgrade VUnit to enable nvc
@@ -222,24 +222,24 @@ except ValueError as e:
 vu.set_sim_option("disable_ieee_warnings", True)
 # Configurations with the IEEE warnings enabled (GHDL only): added after the suppression above, which sets its options
 # in the configurations that exist at this point
-osh_axi.add_ieee_configs(olo_tb)
+osh_axi.add_ieee_configs(osh_tb)
 # Disable optimization - it's faster for Open Logic to run without
 vu.set_sim_option("modelsim.vopt_flags", ["-O0"])
 # Would be better than above option but does not work on AWS. Enable later if it works on AWS.
 #vu.set_sim_option("modelsim.vopt_flags", ["+acc"])
-#olo_tb.set_sim_option("modelsim.three_step_flow", True)
+#osh_tb.set_sim_option("modelsim.three_step_flow", True)
 
 if args.coverage:
-    olo.set_compile_option('modelsim.vcom_flags', ['+cover=bs'])
-    olo.set_compile_option('modelsim.vlog_flags', ['+cover=bs'])
-    olo_tb.set_sim_option("enable_coverage", True)
+    osh.set_compile_option('modelsim.vcom_flags', ['+cover=bs'])
+    osh.set_compile_option('modelsim.vlog_flags', ['+cover=bs'])
+    osh_tb.set_sim_option("enable_coverage", True)
     # Add coverage for package TBs (otherwise coverage does not work for Modelsim/Questa)
-    for f in olo_tb.get_source_files("*_pkg_*_tb.vhd"):
+    for f in osh_tb.get_source_files("*_pkg_*_tb.vhd"):
         f.set_compile_option('modelsim.vcom_flags', ['+cover=bs'])
-    for f in olo_tb.get_source_files("*_pkg_tb.vhd"):
+    for f in osh_tb.get_source_files("*_pkg_tb.vhd"):
         f.set_compile_option('modelsim.vcom_flags', ['+cover=bs'])
     # VUnit only passes --cover-file to nvc, coverage collection must be enabled explicitly
-    olo_tb.set_sim_option("nvc.elab_flags", ["--cover"])
+    osh_tb.set_sim_option("nvc.elab_flags", ["--cover"])
 
     def post_run(results):
         if simulator == 'modelsim':

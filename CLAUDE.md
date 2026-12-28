@@ -51,8 +51,9 @@ changing or adding an entity.
 - Change only the cores (`osh_*_core.vhd`), then regenerate the wrappers with `python3 tools/gen_wrappers.py`.
   Arithmetic pipelines in `fix` are the exception: change `osh_*_pipe.vhd`, the script generates the core as well.
 - Test all modes: `python3 run.py --tmr NONE|LOCAL|DISTRIBUTED|SINGLE_RAM` (from `sim`, default `NONE`).
-- These names keep `olo` on purpose: the VHDL library, the Python packages (`olo_fix`, `olo_base_rs`) with their
-  models, the FuseSoC cores and the verification components (`test/tb`). Everything else has the prefix `osh`.
+- The VHDL libraries are `osh` and `osh_tb`. These names keep `olo` on purpose: the Python packages (`olo_fix`,
+  `olo_base_rs`) with their models, the FuseSoC cores and the verification components (`test/tb`). Everything else has
+  the prefix `osh`.
 
 ## Fixed-Point Code (Area `fix`)
 

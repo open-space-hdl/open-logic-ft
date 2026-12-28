@@ -14,12 +14,12 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.en_cl_fix_pkg.all;
-    use olo.osh_fix_pkg.all;
+library osh;
+    use osh.en_cl_fix_pkg.all;
+    use osh.osh_fix_pkg.all;
 
-library olo_tb;
-    use olo_tb.pkg_writer_test_pkg.all;
+library osh_tb;
+    use osh_tb.pkg_writer_test_pkg.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity

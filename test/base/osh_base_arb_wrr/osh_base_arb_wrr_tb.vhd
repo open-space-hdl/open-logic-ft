@@ -18,10 +18,10 @@ library vunit_lib;
 library work;
     use work.olo_test_axis_slave_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_base_pkg_array.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_base_pkg_array.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity Declaration
@@ -102,7 +102,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT Instantiation
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_arb_wrr
+    i_dut : entity osh.osh_base_arb_wrr
         generic map (
             GrantWidth_g  => GrantWidth_c,
             WeightWidth_g => WeightWidth_c,

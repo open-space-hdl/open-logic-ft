@@ -3,7 +3,7 @@ library ieee;
     use ieee.numeric_std.all;
     use ieee.math_real.all;
 
-library olo;    -- Open Logic Library
+library osh;    -- Open Logic Library
 
 entity libero_tutorial is
     port (
@@ -28,7 +28,7 @@ architecture rtl of libero_tutorial is
 begin
 
     -- Assert reset
-    i_reset : entity olo.osh_base_reset_gen
+    i_reset : entity osh.osh_base_reset_gen
         generic map (
             RstInPolarity_g => '0'
         )
@@ -41,7 +41,7 @@ begin
     -- Debounce Switches
     Switches_Inv <= not Switches; -- Buttons are low-active
 
-    i_switches : entity olo.osh_intf_debounce
+    i_switches : entity osh.osh_intf_debounce
         generic map (
             ClkFrequency_g  => 50.0e6,
             DebounceTime_g  => 25.0e-3,
@@ -91,7 +91,7 @@ begin
     end process;
 
     -- FIFO
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         generic map (
             Width_g         => 4,
             Depth_g         => 4096

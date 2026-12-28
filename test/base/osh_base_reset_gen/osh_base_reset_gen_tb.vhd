@@ -17,8 +17,8 @@ library vunit_lib;
 library work;
     use work.olo_test_activity_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -55,7 +55,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_reset_gen
+    i_dut : entity osh.osh_base_reset_gen
         generic map (
             RstPulseCycles_g    => RstPulseCycles_g,
             RstInPolarity_g     => RstPolarityStdl_c,

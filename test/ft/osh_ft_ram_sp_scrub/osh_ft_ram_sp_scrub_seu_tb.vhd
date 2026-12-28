@@ -20,11 +20,11 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_ft_pkg_ecc.all;
-    use olo.osh_base_pkg_tmr.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_ft_pkg_ecc.all;
+    use osh.osh_base_pkg_tmr.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -137,7 +137,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_ft_ram_sp_scrub_core
+    i_dut : entity osh.osh_ft_ram_sp_scrub_core
         generic map (
             Depth_g        => Depth_c,
             Width_g        => Width_c,

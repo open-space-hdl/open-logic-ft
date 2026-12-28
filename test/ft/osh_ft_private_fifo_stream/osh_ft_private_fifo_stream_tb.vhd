@@ -19,10 +19,10 @@ library work;
     use work.olo_test_ft_pkg.all;
     use work.olo_test_axis_slave_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_ft_pkg_ecc.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_ft_pkg_ecc.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -351,7 +351,7 @@ begin
     Out_Ready <= '1' when Tp_Mode else Slave_Ready;
     Out_TUser <= Out_EccSec & Out_EccDed;
 
-    i_dut : entity olo.osh_ft_private_fifo_stream
+    i_dut : entity osh.osh_ft_private_fifo_stream
         generic map (
             Width_g       => Width_g,
             Depth_g       => Depth_g,
@@ -374,7 +374,7 @@ begin
         );
 
     -- Latency reference
-    i_ref : entity olo.osh_base_fifo_sync
+    i_ref : entity osh.osh_base_fifo_sync
         generic map (
             Width_g       => Width_g,
             Depth_g       => Depth_g,

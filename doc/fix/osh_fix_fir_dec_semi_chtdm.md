@@ -159,7 +159,7 @@ two multipliers and a decimation ratio of two. All coefficient configuration por
 interface and _In_Last_ are omitted.
 
 ```vhdl
-i_fir : entity olo.osh_fix_fir_dec_semi_chtdm
+i_fir : entity osh.osh_fix_fir_dec_semi_chtdm
     generic map (
         -- Formats
         InFmt_g       => "(1,0,15)",

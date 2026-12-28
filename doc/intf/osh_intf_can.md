@@ -161,13 +161,13 @@ Synchronization (section 10):
 The package _osh_intf_pkg_can_ computes a configuration for a clock, a bit rate and a sample point:
 
 ```vhdl
-library olo;
-    use olo.osh_intf_pkg_can.all;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.osh_intf_pkg_can.all;
+    use osh.osh_base_pkg_math.all;
 
 constant Bt_c : CanBitTiming_t := canBitTiming(ClkFreq => 50.0e6, BitRate => 500.0e3, SamplePoint => 0.75);
 
-i_can : entity olo.osh_intf_can
+i_can : entity osh.osh_intf_can
     port map (
         Clk           => Clk,
         Rst           => Rst,

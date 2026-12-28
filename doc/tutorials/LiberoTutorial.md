@@ -50,7 +50,7 @@ for VHDL entities only in the library _work_ when they are instantiated from Ver
 
 ![Screenshot](./LiberoTutorial/Pictures/integrate_olo_02.png)
 
-You should now see a number of source files being added to the project - all of them compiled into the library _olo_.
+You should now see a number of source files being added to the project - all of them compiled into the library _osh_.
 The exact number of source files may vary as _Open Logic_ still grows.
 
 ![Screenshot](./LiberoTutorial/Pictures/integrate_olo_03.png)
@@ -251,7 +251,7 @@ comments apply as well.
 The FIFO instance only sets two generics:
 
 ```vhdl
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         generic map ( 
             Width_g         => 4,               
             Depth_g         => 4096                 
@@ -284,7 +284,7 @@ The same concept applies to unused ports. In this case we do neither require ful
 Full/Empty/Level - hence all these signals can be omitted:
 
 ```vhdl
-    i_fifo : entity olo.osh_base_fifo_sync
+    i_fifo : entity osh.osh_base_fifo_sync
         ...
         port map (    
               Clk           => Clk,

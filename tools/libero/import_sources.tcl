@@ -3,7 +3,7 @@
 namespace eval olo_import_sources {
 
 	# Parse arguments
-	set target_lib "olo"
+	set target_lib "osh"
 	foreach arg $argv {
 		if {[regexp {lib=(.*)} $arg -> lib]} {
 			set target_lib $lib

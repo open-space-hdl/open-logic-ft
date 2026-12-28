@@ -14,8 +14,8 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
 
 library work;
     use work.olo_test_ft_pkg.all;
@@ -138,7 +138,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_ft_private_scrubber
+    i_dut : entity osh.osh_ft_private_scrubber
         generic map (
             Depth_g            => Depth_g,
             Width_g            => Width_g,

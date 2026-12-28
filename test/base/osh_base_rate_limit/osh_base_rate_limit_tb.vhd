@@ -16,9 +16,9 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -370,7 +370,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT Instantiation
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_rate_limit
+    i_dut : entity osh.osh_base_rate_limit
         generic map (
             Width_g         => Width_g,
             RegisterReady_g => RegisterReady_g,

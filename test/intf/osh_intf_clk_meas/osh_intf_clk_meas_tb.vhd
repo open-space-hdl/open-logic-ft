@@ -14,9 +14,9 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -86,7 +86,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_intf_clk_meas
+    i_dut : entity osh.osh_intf_clk_meas
         generic map (
             ClkFrequency_g          => ClkFrequencyReal_c,
             MaxClkTestFrequency_g   => MaxClkTestFrequencyReal_c,

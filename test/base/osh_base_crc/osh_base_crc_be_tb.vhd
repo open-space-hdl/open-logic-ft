@@ -16,11 +16,11 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_base_pkg_array.all;
-    use olo.osh_base_pkg_string.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_base_pkg_array.all;
+    use osh.osh_base_pkg_string.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -382,7 +382,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_crc
+    i_dut : entity osh.osh_base_crc
         generic map (
             DataWidth_g     => DataWidth_g,
             Polynomial_g    => CrcSettings_c.polynomial,

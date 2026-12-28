@@ -19,10 +19,10 @@ library vunit_lib;
 library osvvm;
     use osvvm.RandomPkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
-    use olo.osh_axi_pkg_protocol.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
+    use osh.osh_axi_pkg_protocol.all;
 
 library work;
     use work.olo_test_pkg_axi.all;
@@ -423,7 +423,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_axi_lite_decoder
+    i_dut : entity osh.osh_axi_lite_decoder
         generic map (
             AxiAddrWidth_g  => AxiAddrWidth_g,
             AxiDataWidth_g  => AxiDataWidth_g,

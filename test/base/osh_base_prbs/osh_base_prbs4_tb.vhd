@@ -19,10 +19,10 @@ library vunit_lib;
 library work;
     use work.olo_test_axis_slave_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_array.all;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_array.all;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_logic.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -174,7 +174,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_base_prbs
+    i_dut : entity osh.osh_base_prbs
         generic map (
             Polynomial_g    => Polynomial_Prbs4_c,
             Seed_g          => "1111",

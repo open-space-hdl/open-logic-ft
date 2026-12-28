@@ -25,9 +25,9 @@ library vunit_lib;
 library work;
     use work.olo_test_axis_slave_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_ft_pkg_ecc.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_ft_pkg_ecc.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Package Header

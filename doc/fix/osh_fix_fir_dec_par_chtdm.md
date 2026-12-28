@@ -103,7 +103,7 @@ The example below shows a simple instantiation of a two channel filter with fixe
 coefficient configuration ports and _In_Last_ are omitted.
 
 ```vhdl
-i_fir : entity olo.osh_fix_fir_dec_par_chtdm
+i_fir : entity osh.osh_fix_fir_dec_par_chtdm
     generic map (
         InFmt_g    => "(1,0,15)",
         OutFmt_g   => "(1,0,15)",

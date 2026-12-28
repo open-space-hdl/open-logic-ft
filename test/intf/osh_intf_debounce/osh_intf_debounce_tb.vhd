@@ -17,8 +17,8 @@ library vunit_lib;
 library work;
     use work.olo_test_activity_pkg.all;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -68,7 +68,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut : entity olo.osh_intf_debounce
+    i_dut : entity osh.osh_intf_debounce
         generic map (
             ClkFrequency_g  => Clk_Frequency_c,
             DebounceTime_g  => (1.0/Clk_Frequency_c)*real(DebounceCycles_g),

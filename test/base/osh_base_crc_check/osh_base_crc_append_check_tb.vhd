@@ -16,10 +16,10 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_array.all;
-    use olo.osh_base_pkg_logic.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_array.all;
+    use osh.osh_base_pkg_logic.all;
 
 library osvvm;
     use osvvm.RandomPkg.all;
@@ -200,7 +200,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- DUT
     -----------------------------------------------------------------------------------------------
-    i_dut_append : entity olo.osh_base_crc_append
+    i_dut_append : entity osh.osh_base_crc_append
         generic map (
             DataWidth_g        => DataWidth_c,
             CrcPolynomial_g    => CrcPolynomial_c
@@ -218,7 +218,7 @@ begin
             Out_Last   => Chnl_Last
         );
 
-    i_dut : entity olo.osh_base_crc_check
+    i_dut : entity osh.osh_base_crc_check
         generic map (
             DataWidth_g        => DataWidth_c,
             FifoDepth_g        => FifoDepth_c,

@@ -15,9 +15,9 @@ library vunit_lib;
     context vunit_lib.com_context;
     context vunit_lib.vc_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_axi_pkg_protocol.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_axi_pkg_protocol.all;
 
 library work;
     use work.olo_test_pkg_axi.all;
@@ -144,7 +144,7 @@ begin
     WStrb   <= "1111" when DirMode = '1' else AxiMs.w_strb;
     WValid  <= DirWValid when DirMode = '1' else AxiMs.w_valid;
 
-    i_dut : entity olo.osh_ft_reset_ctrl_axi
+    i_dut : entity osh.osh_ft_reset_ctrl_axi
         generic map (
             RstPulseCycles_g => RstPulseCycles_g,
             Key_g            => Key_c,

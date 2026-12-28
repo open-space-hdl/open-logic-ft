@@ -90,7 +90,7 @@ disabled by generics) the corresponding registers can be omitted as well.
 Below code shows an example of dynamic limiting, i.e. limits that change at runtime.
 
 ```vhdl
-i_limit : entity olo.osh_fix_limit
+i_limit : entity osh.osh_fix_limit
     generic map (
         InFmt_g          => "(1,8,8)",
         LimLoFmt_g       => "(1,8,8)",
@@ -114,7 +114,7 @@ i_limit : entity olo.osh_fix_limit
 Below code shows an example of static limiting, i.e. limits that change at compile-time.
 
 ```vhdl
-i_limit : entity olo.osh_fix_limit
+i_limit : entity osh.osh_fix_limit
     generic map (
         InFmt_g          => "(1,8,8)",
         ResultFmt_g      => "(1,8,8)",

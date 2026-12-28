@@ -14,9 +14,9 @@ library ieee;
 library vunit_lib;
     context vunit_lib.vunit_context;
 
-library olo;
-    use olo.osh_base_pkg_math.all;
-    use olo.osh_base_pkg_array.all;
+library osh;
+    use osh.osh_base_pkg_math.all;
+    use osh.osh_base_pkg_array.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -121,17 +121,17 @@ begin
                 check_equal(max(1.2,1.3), 1.3,    "max(1.2,1.3) wrong");
 
             elsif run("min-integer") then
-                check_equal(olo.osh_base_pkg_math.min(3,4), 3,    "min(3,4) wrong");
-                check_equal(olo.osh_base_pkg_math.min(4,3), 3,    "min(3,4) wrong");
-                check_equal(olo.osh_base_pkg_math.min(-4,3), -4,  "min(3,4) wrong");
-                check_equal(olo.osh_base_pkg_math.min(3,-4), -4,  "min(3,4) wrong");
+                check_equal(osh.osh_base_pkg_math.min(3,4), 3,    "min(3,4) wrong");
+                check_equal(osh.osh_base_pkg_math.min(4,3), 3,    "min(3,4) wrong");
+                check_equal(osh.osh_base_pkg_math.min(-4,3), -4,  "min(3,4) wrong");
+                check_equal(osh.osh_base_pkg_math.min(3,-4), -4,  "min(3,4) wrong");
 
             elsif run("min-real") then
-                check_equal(olo.osh_base_pkg_math.min(3.0,4.0), 3.0,    "min(3.0,4.0) wrong");
-                check_equal(olo.osh_base_pkg_math.min(4.0,3.0), 3.0,    "min(4.0,3.0) wrong");
-                check_equal(olo.osh_base_pkg_math.min(-4.0,3.0), -4.0,  "min(-4.0,3.0)wrong");
-                check_equal(olo.osh_base_pkg_math.min(3.0,-4.0), -4.0,  "min(3.0,-4.0) wrong");
-                check_equal(olo.osh_base_pkg_math.min(1.2,1.3), 1.2,    "min(1.2,1.3) wrong");
+                check_equal(osh.osh_base_pkg_math.min(3.0,4.0), 3.0,    "min(3.0,4.0) wrong");
+                check_equal(osh.osh_base_pkg_math.min(4.0,3.0), 3.0,    "min(4.0,3.0) wrong");
+                check_equal(osh.osh_base_pkg_math.min(-4.0,3.0), -4.0,  "min(-4.0,3.0)wrong");
+                check_equal(osh.osh_base_pkg_math.min(3.0,-4.0), -4.0,  "min(3.0,-4.0) wrong");
+                check_equal(osh.osh_base_pkg_math.min(1.2,1.3), 1.2,    "min(1.2,1.3) wrong");
 
             elsif run("choose-bool") then
                 check_equal(choose(true, true, false), true,    "choose(true, true, false)");
