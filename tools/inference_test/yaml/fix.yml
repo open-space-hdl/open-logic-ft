@@ -3,6 +3,7 @@ files:
     - "../../../src/fix/**/*.vhd"  # Glob expressions for files to parse
 
 exclude_entities:
+  - "osh_*" # See osh_config.py
   - "olo_fix_sim_*" # Simulation only
   - "olo_fix_to_real" # Simulation only
   - "olo_fix_private_*" # Private entities

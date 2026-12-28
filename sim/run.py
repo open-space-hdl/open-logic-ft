@@ -186,6 +186,14 @@ if args.osh:
         if f.endswith('_tb.vhd') and re.search(r'(?m)^\s*Tmr_g\s*:', open(f, encoding='utf-8').read()):
             olo_tb.test_bench(os.path.basename(f)[:-len('.vhd')]).set_generic('Tmr_g', args.osh != 'NONE')
 
+# Some testbenches refer to this package without a use clause. The olo entities they test bring it in, but the osh modules
+# use a package of their own.
+if args.osh:
+    package = olo.get_source_file('*olo_fix_lin_approx_calc.vhd')
+    for f in files:
+        if 'olo.olo_fix_lin_approx_pkg.' in open(f, encoding='utf-8').read():
+            olo_tb.get_source_file(f).add_dependency_on(package)
+
 ########################################################################################################################
 # Execution
 ########################################################################################################################

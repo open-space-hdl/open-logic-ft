@@ -57,7 +57,7 @@ jobs:
       fail-fast: false
       matrix:
         osh: [NONE, LOCAL, DISTRIBUTED, SINGLE_RAM]
-        area: [base, axi, intf, ft]
+        area: [base, axi, intf, fix, ft]
     steps:
       #General Setup
       - name: Setup node
