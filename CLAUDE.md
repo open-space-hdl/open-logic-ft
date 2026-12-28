@@ -44,10 +44,11 @@ from [doc/EntityList.md](./doc/EntityList.md). It must also be integrated into t
 
 ## osh Modules (Selectable TMR)
 
-The `osh_*` modules are replacements of the `olo_*` entities in `base`, `axi`, `intf` and `ft` with selectable TMR. Read
+The `osh_*` modules are replacements of the `olo_*` entities with selectable TMR. Read
 [doc/osh_modules.md](./doc/osh_modules.md) before changing them.
 
 - Change only the cores (`osh_*_core.vhd`), then regenerate the wrappers with `python3 tools/gen_wrappers.py`.
+  Arithmetic pipelines in `fix` are the exception: change `osh_*_pipe.vhd`, the script generates the core as well.
 - Test with `python3 run.py --osh NONE|LOCAL|DISTRIBUTED|SINGLE_RAM` (from `sim`). The testbenches are the ones of the
   `olo_*` entities.
 - A change of an `olo_*` entity that has an _osh_ module is needed in the core as well.

@@ -48,8 +48,8 @@ Note that components are split into categories.
 
 ## osh Modules (Selectable TMR)
 
-For every entity of the areas _base_, _axi_, _intf_ and _ft_ there is a module with the prefix _osh_ and selectable TMR
-(none, local or distributed), see [osh Modules](./osh_modules.md).
+For every synthesizable entity there is a module with the prefix _osh_ and selectable TMR (none, local or distributed),
+see [osh Modules](./osh_modules.md).
 
 ## base
 
