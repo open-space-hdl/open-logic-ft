@@ -9,10 +9,9 @@
 -- This entity implements the cl_fix_neg function as entity. Includes pipeline stages
 -- and allows usage from Verilog.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_neg.md
+-- Documentation: doc/fix/osh_fix_neg.md
 --
--- Pipeline without protection, derived from olo_fix_neg.
+-- Pipeline without protection, derived from olo_fix_neg of Open Logic.
 -- osh_fix_neg_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

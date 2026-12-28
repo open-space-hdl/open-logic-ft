@@ -111,7 +111,7 @@ class olo_fix_private_lin_approx_sqrt:
     it returns zero (see sqrt_function).
     """
 
-    _PACKAGE_NAME = "olo_fix_private_lin_approx_sqrt_pkg"
+    _PACKAGE_NAME = "osh_fix_private_lin_approx_sqrt_pkg"
 
     # ---------------------------------------------------------------------------------------------------
     # Constructor

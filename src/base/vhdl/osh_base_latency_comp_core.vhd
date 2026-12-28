@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This module implements a latency compensation for signals that bypass some processing logic.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_latency_comp.md
+-- Documentation: doc/base/osh_base_latency_comp.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_latency_comp.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_latency_comp of Open Logic.
 -- Wrappers:
 --   osh_base_latency_comp            plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_latency_comp_dtmr       ports with suffix _0/_1/_2, distributed TMR

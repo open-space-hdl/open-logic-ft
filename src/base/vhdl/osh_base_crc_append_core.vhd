@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- Append a CRC to AXI4-Stream packets.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_crc_append.md
+-- Documentation: doc/base/osh_base_crc_append.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_crc_append.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_crc_append of Open Logic.
 -- Wrappers:
 --   osh_base_crc_append              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_crc_append_dtmr         ports with suffix _0/_1/_2, distributed TMR

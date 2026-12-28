@@ -15,10 +15,9 @@
 -- the next accepted data beat (or directly when ErrInj_Valid coincides with
 -- a completed In_Valid/In_Ready handshake).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_ecc_encode.md
+-- Documentation: doc/ft/osh_ft_ecc_encode.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ecc_encode.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ecc_encode of Open Logic.
 -- Wrappers:
 --   osh_ft_ecc_encode                plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_ecc_encode_dtmr           ports with suffix _0/_1/_2, distributed TMR

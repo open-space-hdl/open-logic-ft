@@ -9,7 +9,7 @@
 ---------------------------------------------------------------------------------------------------
 -- Gain correction of the CIC decimators: format conversion and multiplication.
 --
--- Pipeline without protection, derived from olo_fix_cic_dec_tdm.
+-- Pipeline without protection, derived from olo_fix_cic_dec_tdm of Open Logic.
 -- osh_fix_private_cic_gain_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

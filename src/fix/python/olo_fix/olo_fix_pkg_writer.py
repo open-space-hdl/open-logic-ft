@@ -95,7 +95,7 @@ class olo_fix_pkg_writer:
         Generate the VHDL package
         :param pkg_name: VHDL package name (used as file name too, with .vhd suffix)
         :param directory: Target directory
-        :param olo_library: Name of the VHDL library olo_fix_pkg is compiled into. This argument is optional and the default library is "olo".
+        :param olo_library: Name of the VHDL library osh_fix_pkg is compiled into. This argument is optional and the default library is "olo".
         """
         
         # Assemble Data

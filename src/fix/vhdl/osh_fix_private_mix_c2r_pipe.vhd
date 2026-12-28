@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a complex-to-real mixer.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_mix_c2r.md
+-- Documentation: doc/fix/osh_fix_mix_c2r.md
 --
--- Pipeline without protection, derived from olo_fix_mix_c2r.
+-- Pipeline without protection, derived from olo_fix_mix_c2r of Open Logic.
 -- osh_fix_private_mix_c2r_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

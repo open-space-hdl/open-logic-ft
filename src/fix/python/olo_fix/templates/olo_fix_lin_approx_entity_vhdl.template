@@ -3,8 +3,7 @@
 --
 -- DO NOT EDIT MANUALLY - regenerate the file from the Python configuration instead.
 --
--- Documentation:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_lin_approx.md
+-- Documentation: doc/fix/olo_fix_lin_approx.md of Open Logic FT
 ---------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------------------
@@ -15,10 +14,10 @@ library ieee;
     use ieee.numeric_std.all;
 
 library {{olo_library}};
-    use {{olo_library}}.olo_base_pkg_math.all;
-    use {{olo_library}}.olo_base_pkg_attribute.all;
+    use {{olo_library}}.osh_base_pkg_math.all;
+    use {{olo_library}}.osh_base_pkg_attribute.all;
     use {{olo_library}}.en_cl_fix_pkg.all;
-    use {{olo_library}}.olo_fix_pkg.all;
+    use {{olo_library}}.osh_fix_pkg.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity Declaration
@@ -92,7 +91,7 @@ begin
     end process;
 
     -- *** Approximation ***
-    i_calc : entity {{olo_library}}.olo_fix_lin_approx_calc
+    i_calc : entity {{olo_library}}.osh_fix_lin_approx_calc
         generic map (
             InFmt_g     => InFmt_c,
             OutFmt_g    => OutFmt_c,

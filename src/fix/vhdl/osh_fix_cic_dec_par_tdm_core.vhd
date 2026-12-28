@@ -12,10 +12,9 @@
 -- the channels are serialized in a time-division multiplexed way (TDM).
 -- The decimation ratio can either be configurable or fixed.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_cic_dec_par_tdm.md
+-- Documentation: doc/fix/osh_fix_cic_dec_par_tdm.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_cic_dec_par_tdm.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_cic_dec_par_tdm of Open Logic.
 -- Wrappers:
 --   osh_fix_cic_dec_par_tdm          plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_cic_dec_par_tdm_dtmr     ports with suffix _0/_1/_2, distributed TMR

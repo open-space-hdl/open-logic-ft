@@ -11,10 +11,9 @@
 --   Out_I = +In_SigReal x In_MixI
 --   Out_Q = -In_SigReal x In_MixQ
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_mix_r2c.md
+-- Documentation: doc/fix/osh_fix_mix_r2c.md
 --
--- Pipeline without protection, derived from olo_fix_mix_r2c.
+-- Pipeline without protection, derived from olo_fix_mix_r2c of Open Logic.
 -- osh_fix_mix_r2c_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

@@ -14,10 +14,9 @@
 -- and that the entity is intentionally free of output pipelining
 -- (see documentation).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_fifo_packet.md
+-- Documentation: doc/ft/osh_ft_fifo_packet.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_fifo_packet.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_fifo_packet of Open Logic.
 -- Wrappers:
 --   osh_ft_fifo_packet               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_fifo_packet_dtmr          ports with suffix _0/_1/_2, distributed TMR

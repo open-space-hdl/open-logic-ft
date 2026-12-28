@@ -10,10 +10,9 @@
 -- This is a pure VHDL and vendor indpendent true dual port RAM with optional
 -- byte enables.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_ram_tdp.md
+-- Documentation: doc/base/osh_base_ram_tdp.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_ram_tdp.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_ram_tdp of Open Logic.
 -- Wrappers:
 --   osh_base_ram_tdp                 plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_ram_tdp_dtmr            ports with suffix _0/_1/_2, distributed TMR

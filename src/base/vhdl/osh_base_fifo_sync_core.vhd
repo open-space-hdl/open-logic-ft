@@ -10,10 +10,9 @@
 -- This is a very basic synchronous FIFO. It  has optional level- and
 -- almost-full/empty ports.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_fifo_sync.md
+-- Documentation: doc/base/osh_base_fifo_sync.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_fifo_sync.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_fifo_sync of Open Logic.
 -- Wrappers:
 --   osh_base_fifo_sync               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_fifo_sync_dtmr          ports with suffix _0/_1/_2, distributed TMR

@@ -11,10 +11,9 @@
 -- BRAM and the output register) holds an ECC codeword. The ECC is transparent to the user:
 -- data is encoded at the input and decoded/corrected at the output.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_delay.md
+-- Documentation: doc/ft/osh_ft_delay.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_delay.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_delay of Open Logic.
 -- Wrappers:
 --   osh_ft_delay                     plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_delay_dtmr                ports with suffix _0/_1/_2, distributed TMR

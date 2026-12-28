@@ -28,7 +28,7 @@ library work;
     use work.osh_base_pkg_attribute.all;
     use work.en_cl_fix_pkg.all;
     use work.osh_fix_pkg.all;
-    use work.olo_fix_private_lin_approx_log2_pkg.all;
+    use work.osh_fix_private_lin_approx_log2_pkg.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity Declaration

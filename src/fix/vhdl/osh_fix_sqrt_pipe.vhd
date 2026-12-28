@@ -10,10 +10,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity calculates the square root of the input.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_sqrt.md
+-- Documentation: doc/fix/osh_fix_sqrt.md
 --
--- Pipeline without protection, derived from olo_fix_sqrt.
+-- Pipeline without protection, derived from olo_fix_sqrt of Open Logic.
 -- osh_fix_sqrt_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

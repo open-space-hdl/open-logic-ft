@@ -10,7 +10,7 @@
 -- Multiply-accumulate chain of the semi-parallel FIR filter, from the input registers of the multipliers to the output.
 -- The accumulator restarts with every result, so an upset does not stay in the pipeline.
 --
--- Pipeline without protection, derived from olo_fix_fir_dec_semi_chtdm.
+-- Pipeline without protection, derived from olo_fix_fir_dec_semi_chtdm of Open Logic.
 -- osh_fix_private_fir_semi_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

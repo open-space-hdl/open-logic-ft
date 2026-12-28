@@ -9,10 +9,9 @@
 -- ECC-protected synchronous FIFO with stream interfaces only (no levels, no status flags) and an
 -- optional pipeline in the ECC decoder. Private building block of the ft AXI masters.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_private_fifo_stream.md
+-- Documentation: doc/ft/osh_ft_private_fifo_stream.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_private_fifo_stream.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_private_fifo_stream of Open Logic.
 --
 -- Memories: one RAM per copy of the logic, or a single RAM with voted inputs for RamTmr_g = false.
 -- Local TMR does not triplicate memories, the data is protected by the ECC.

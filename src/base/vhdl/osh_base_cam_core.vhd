@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This components implements a content addressable memory.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_cam.md
+-- Documentation: doc/base/osh_base_cam.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cam.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cam of Open Logic.
 -- Wrappers:
 --   osh_base_cam                     plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_cam_dtmr                ports with suffix _0/_1/_2, distributed TMR

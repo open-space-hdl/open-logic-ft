@@ -13,10 +13,9 @@
 -- currently being scrubbed aborts the operation in flight. Not intended for end-user
 -- instantiation.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_private_scrubber.md
+-- Documentation: doc/ft/osh_ft_private_scrubber.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_private_scrubber.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_private_scrubber of Open Logic.
 
 ---------------------------------------------------------------------------------------------------
 -- Libraries

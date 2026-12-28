@@ -9,11 +9,7 @@
 -- Package with Galois field GF(2^m) arithmetic for codes such as Reed-Solomon. Elements are vectors in the
 -- polynomial basis, tables and code polynomials are built at elaboration.
 --
--- Documentation:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_pkg_gf.md
---
--- Note: The link points to the documentation of the latest release. If you
---       use an older version, the documentation might not match the code.
+-- Documentation: doc/base/osh_base_pkg_gf.md
 
 ---------------------------------------------------------------------------------------------------
 -- Libraries

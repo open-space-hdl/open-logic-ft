@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a complex multiplication in different architectures.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_cplx_mult.md
+-- Documentation: doc/fix/osh_fix_cplx_mult.md
 --
--- Pipeline without protection, derived from olo_fix_cplx_mult.
+-- Pipeline without protection, derived from olo_fix_cplx_mult of Open Logic.
 -- osh_fix_private_cplx_mult_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

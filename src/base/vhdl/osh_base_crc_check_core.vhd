@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- Check the CRC appended to AXI4-Stream packets and drop packets with errors.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_crc_check.md
+-- Documentation: doc/base/osh_base_crc_check.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_crc_check.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_crc_check of Open Logic.
 -- Wrappers:
 --   osh_base_crc_check               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_crc_check_dtmr          ports with suffix _0/_1/_2, distributed TMR

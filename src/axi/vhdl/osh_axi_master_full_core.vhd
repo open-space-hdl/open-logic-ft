@@ -14,10 +14,9 @@
 -- The flexibility of doing unaligned transfers is paid by lower performance for
 -- very small transfers. There is an overhead of some clock cycles per command.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/axi/olo_axi_master_full.md
+-- Documentation: doc/axi/osh_axi_master_full.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_master_full.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_master_full of Open Logic.
 -- Wrappers:
 --   osh_axi_master_full              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_axi_master_full_dtmr         ports with suffix _0/_1/_2, distributed TMR

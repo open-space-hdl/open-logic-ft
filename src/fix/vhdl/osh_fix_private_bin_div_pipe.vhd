@@ -9,7 +9,7 @@
 ---------------------------------------------------------------------------------------------------
 -- Pipelined binary divider.
 --
--- Pipeline without protection, derived from olo_fix_bin_div.
+-- Pipeline without protection, derived from olo_fix_bin_div of Open Logic.
 -- osh_fix_private_bin_div_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

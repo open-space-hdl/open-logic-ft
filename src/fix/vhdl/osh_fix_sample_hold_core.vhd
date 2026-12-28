@@ -9,10 +9,9 @@
 -- This entity implements a sample and hold for fixed-point numbers. The output holds the last
 -- sampled value until a new sample is taken.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_sample_hold.md
+-- Documentation: doc/fix/osh_fix_sample_hold.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_sample_hold.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_sample_hold of Open Logic.
 -- Wrappers:
 --   osh_fix_sample_hold              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_sample_hold_dtmr         ports with suffix _0/_1/_2, distributed TMR

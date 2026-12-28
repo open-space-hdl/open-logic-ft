@@ -12,10 +12,9 @@
 -- vector). All channels share the same coefficient set. The filter taps are computed serially
 -- (one tap per clock cycle) using one multiplier per channel.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_fir_dec_ser_chpar.md
+-- Documentation: doc/fix/osh_fix_fir_dec_ser_chpar.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_fir_dec_ser_chpar.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_fir_dec_ser_chpar of Open Logic.
 -- Wrappers:
 --   osh_fix_fir_dec_ser_chpar        plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_fir_dec_ser_chpar_dtmr   ports with suffix _0/_1/_2, distributed TMR

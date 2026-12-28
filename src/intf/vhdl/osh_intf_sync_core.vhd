@@ -10,10 +10,9 @@
 -- This is a simple double-stage synchronizer for synchronizing external
 -- signals to the internal system clock.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/intf/olo_intf_sync.md
+-- Documentation: doc/intf/osh_intf_sync.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_sync.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_sync of Open Logic.
 -- Wrappers:
 --   osh_intf_sync                    plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_intf_sync_dtmr               ports with suffix _0/_1/_2, distributed TMR

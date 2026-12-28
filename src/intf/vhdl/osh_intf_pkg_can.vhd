@@ -9,11 +9,7 @@
 -- Package with the bit timing helper of osh_intf_can: computes the configuration values for a clock
 -- frequency, a bit rate and a sample point and checks them against the CAN 2.0 bit timing rules.
 --
--- Documentation:
--- https://github.com/open-logic/open-logic/blob/main/doc/intf/olo_intf_can.md
---
--- Note: The link points to the documentation of the latest release. If you
---       use an older version, the documentation might not match the code.
+-- Documentation: doc/intf/osh_intf_can.md
 
 ---------------------------------------------------------------------------------------------------
 -- Libraries

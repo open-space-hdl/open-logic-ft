@@ -11,7 +11,7 @@
 -- Using osh_base_pl_stage was considered but avoided because this entity contains synthesis
 -- attributes that prevent retiming.
 --
--- Documentation of the original module:
+-- Documentation:
 -- None
 --
 -- Private entity without protection, only used inside pipelines (osh_fix_*_pipe).

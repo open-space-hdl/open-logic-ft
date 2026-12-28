@@ -12,7 +12,7 @@
 -- key equation with the reformulated inversionless Berlekamp-Massey algorithm (RiBM, one iteration per
 -- clock cycle, 2t iterations per codeword).
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_private_rs_dec_kes.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_private_rs_dec_kes of Open Logic.
 
 ---------------------------------------------------------------------------------------------------
 -- Libraries

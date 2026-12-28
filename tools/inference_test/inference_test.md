@@ -46,9 +46,9 @@ Example:
 
 ```yaml
 exclude_entities:
-  - "olo_fix_sim_*" # Simulation only
-  - "olo_fix_to_real" # Simulation only
-  - "olo_fix_private_*" # Private entities
+  - "osh_fix_sim_*" # Simulation only
+  - "osh_fix_to_real" # Simulation only
+  - "osh_fix_private_*" # Private entities
 ```
 
 The framework does check if all entities in the files defined are tested. If this is not the case, and the

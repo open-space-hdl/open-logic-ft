@@ -14,10 +14,9 @@
 -- For an opportunistic background memory scrubber, use osh_ft_ram_sdp_scrub
 -- (separate entity, sync-only).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_ram_sdp.md
+-- Documentation: doc/ft/osh_ft_ram_sdp.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ram_sdp.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ram_sdp of Open Logic.
 -- Wrappers:
 --   osh_ft_ram_sdp                   plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_ram_sdp_dtmr              ports with suffix _0/_1/_2, distributed TMR

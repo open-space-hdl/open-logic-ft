@@ -8,11 +8,7 @@
 ---------------------------------------------------------------------------------------------------
 -- Package containing functions related to Open Logic fixed point mathematics.
 --
--- Documentation:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_fix_pkg.md
---
--- Note: The link points to the documentation of the latest release. If you
---       use an older version, the documentation might not match the code.
+-- Documentation: doc/base/osh_fix_pkg.md
 
 ---------------------------------------------------------------------------------------------------
 -- Libraries

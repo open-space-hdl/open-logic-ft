@@ -11,10 +11,9 @@
 -- the input clock period is an integer multiple of the output clock period
 -- (output clock frequency is an integer multiple of the input clock frequency).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_cc_n2xn.md
+-- Documentation: doc/base/osh_base_cc_n2xn.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_n2xn.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_n2xn of Open Logic.
 -- Wrappers:
 --   osh_base_cc_n2xn                 plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_cc_n2xn_dtmr            ports with suffix _0/_1/_2, distributed TMR

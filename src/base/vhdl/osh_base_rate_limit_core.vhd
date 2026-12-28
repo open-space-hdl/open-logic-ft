@@ -15,10 +15,9 @@
 -- - BLOCK: Forward short bursts at full speed but limit average rate over fixed periods
 -- - SMOOTH: Space samples evenly over time to achieve constant output data rate
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_rate_limit.md
+-- Documentation: doc/base/osh_base_rate_limit.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_rate_limit.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_rate_limit of Open Logic.
 -- Wrappers:
 --   osh_base_rate_limit              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_rate_limit_dtmr         ports with suffix _0/_1/_2, distributed TMR

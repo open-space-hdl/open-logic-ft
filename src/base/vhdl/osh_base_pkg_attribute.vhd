@@ -9,11 +9,7 @@
 -- Package containing attribute definitions that work for all target vendors. The package is meant
 -- for Open Logic internal use and hence not deocumented in detail.
 --
--- Documentation:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_pkg_attribute.md
---
--- Note: The link points to the documentation of the latest release. If you
---       use an older version, the documentation might not match the code.
+-- Documentation: doc/base/osh_base_pkg_attribute.md
 
 ---------------------------------------------------------------------------------------------------
 -- Libraries

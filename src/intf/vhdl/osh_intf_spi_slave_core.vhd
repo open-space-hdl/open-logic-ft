@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a simple SPI-slave
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/intf/olo_intf_spi_slave.md
+-- Documentation: doc/intf/osh_intf_spi_slave.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_spi_slave.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_spi_slave of Open Logic.
 -- Wrappers:
 --   osh_intf_spi_slave               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_intf_spi_slave_dtmr          ports with suffix _0/_1/_2, distributed TMR

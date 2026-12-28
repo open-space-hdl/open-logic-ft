@@ -12,10 +12,9 @@
 -- to the user: data is encoded on write and decoded/corrected on read.
 -- The entity is intentionally free of output pipelining (see documentation).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_fifo_sync.md
+-- Documentation: doc/ft/osh_ft_fifo_sync.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_fifo_sync.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_fifo_sync of Open Logic.
 -- Wrappers:
 --   osh_ft_fifo_sync                 plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_fifo_sync_dtmr            ports with suffix _0/_1/_2, distributed TMR

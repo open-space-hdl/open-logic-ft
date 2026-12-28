@@ -10,10 +10,9 @@
 -- This is a very basic strobe generator. It produces pulses with a duration
 -- of one clock cycle at a given frequency.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_strobe_gen.md
+-- Documentation: doc/base/osh_base_strobe_gen.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_strobe_gen.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_strobe_gen of Open Logic.
 -- Wrappers:
 --   osh_base_strobe_gen              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_strobe_gen_dtmr         ports with suffix _0/_1/_2, distributed TMR

@@ -10,10 +10,9 @@
 -- This is a pure VHDL and vendor indpendent true single-port RAM with
 -- optional byte-enables.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_ram_sp.md
+-- Documentation: doc/base/osh_base_ram_sp.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_ram_sp.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_ram_sp of Open Logic.
 -- Wrappers:
 --   osh_base_ram_sp                  plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_ram_sp_dtmr             ports with suffix _0/_1/_2, distributed TMR

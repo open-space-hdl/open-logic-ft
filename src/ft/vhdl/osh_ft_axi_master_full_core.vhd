@@ -11,10 +11,9 @@
 -- buffering happens in two ECC FIFOs (the last flag is part of the codeword), while
 -- the wrapped master runs with small, register-based internal FIFOs.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_axi_master_full.md
+-- Documentation: doc/ft/osh_ft_axi_master_full.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_axi_master_full.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_axi_master_full of Open Logic.
 -- Wrappers:
 --   osh_ft_axi_master_full           plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_axi_master_full_dtmr      ports with suffix _0/_1/_2, distributed TMR

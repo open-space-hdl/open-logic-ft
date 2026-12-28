@@ -9,7 +9,7 @@
 ---------------------------------------------------------------------------------------------------
 -- Pipelined CORDIC vectoring.
 --
--- Pipeline without protection, derived from olo_fix_cordic_vect.
+-- Pipeline without protection, derived from olo_fix_cordic_vect of Open Logic.
 -- osh_fix_private_cordic_vect_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

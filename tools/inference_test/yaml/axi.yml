@@ -3,11 +3,12 @@ files:
     - "../../../src/axi/**/*.vhd"  # Glob expressions for files to parse
 
 exclude_entities:
-  - "osh_*" # See osh_config.py
+  - "osh_*_core" # Used inside of other modules
+  - "osh_*_dtmr" # See tmr_config.py
 
 entities:
-  # olo_axi_lite_slave
-  - entity_name: "olo_axi_lite_slave"
+  # osh_axi_lite_slave
+  - entity_name: "osh_axi_lite_slave"
     configurations:
     - name: "addr12-data32"
       generics:
@@ -22,8 +23,8 @@ entities:
         Rb_Addr: 12
         S_AxiLite_RData: 32
         Rb_WrData: 32
-  # olo_axi_master_full
-  - entity_name: "olo_axi_master_full"
+  # osh_axi_master_full
+  - entity_name: "osh_axi_master_full"
     configurations:
     - name: "addr32-data32"
       generics:
@@ -43,8 +44,8 @@ entities:
         M_Axi_AwAddr: 32
         M_Axi_ArAddr: 32
         M_Axi_WData: 32
-  # olo_axi_master_simple
-  - entity_name: "olo_axi_master_simple"
+  # osh_axi_master_simple
+  - entity_name: "osh_axi_master_simple"
     configurations:
     - name: "addr32-data32"
       generics:
@@ -62,8 +63,8 @@ entities:
         M_Axi_AwAddr: 32
         M_Axi_ArAddr: 32
         M_Axi_WData: 32
-  # olo_axi_pl_stage
-  - entity_name: "olo_axi_pl_stage"
+  # osh_axi_pl_stage
+  - entity_name: "osh_axi_pl_stage"
     configurations:
     - name: "addr32-data32"
       generics:
@@ -91,8 +92,8 @@ entities:
         M_ArLen: 8
         M_ArCache: 4
         M_ArQos: 4
-  # olo_axi_lite_decoder
-  - entity_name: "olo_axi_lite_decoder"
+  # osh_axi_lite_decoder
+  - entity_name: "osh_axi_lite_decoder"
     configurations:
     - name: "addr16-data32-4ports"
       generics:

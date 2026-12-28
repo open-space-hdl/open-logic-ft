@@ -11,10 +11,9 @@
 -- (byte enables and the last flag are part of the codeword), while the wrapped master
 -- runs with small, register-based internal FIFOs.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_axi_master_simple.md
+-- Documentation: doc/ft/osh_ft_axi_master_simple.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_axi_master_simple.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_axi_master_simple of Open Logic.
 -- Wrappers:
 --   osh_ft_axi_master_simple         plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_axi_master_simple_dtmr    ports with suffix _0/_1/_2, distributed TMR

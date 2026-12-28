@@ -9,10 +9,9 @@
 -- This is a debouncer for button and switch inputs. It contains a
 -- double stage synchronizer to synchronize those inputs to the clock.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/intf/olo_intf_debounce.md
+-- Documentation: doc/intf/osh_intf_debounce.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_debounce.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_debounce of Open Logic.
 -- Wrappers:
 --   osh_intf_debounce                plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_intf_debounce_dtmr           ports with suffix _0/_1/_2, distributed TMR

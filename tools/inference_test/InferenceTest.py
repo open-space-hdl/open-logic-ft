@@ -22,7 +22,7 @@ parser = argparse.ArgumentParser(description="Run inference tests with specified
 parser.add_argument("--tool", type=str,
                     help="Specify the tool to use for synthesis (e.g., vivado, quartus, gowin, efinity, libero, cologne etc.).", required=False)
 parser.add_argument("--entity", type=str,
-                    help="Specify the name of the entity to test (e.g., test_olo_base_ram_sdp).", required=False)
+                    help="Specify the name of the entity to test (e.g., osh_base_ram_sdp).", required=False)
 parser.add_argument("--config", type=str,
                     help="Specify the configuration to test (e.g., NoBe-NoInit).", required=False)
 parser.add_argument("--yml", type=str, required=True,

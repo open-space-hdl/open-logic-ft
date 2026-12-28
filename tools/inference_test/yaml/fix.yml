@@ -3,52 +3,54 @@ files:
     - "../../../src/fix/**/*.vhd"  # Glob expressions for files to parse
 
 exclude_entities:
-  - "osh_*" # See osh_config.py
-  - "olo_fix_sim_*" # Simulation only
-  - "olo_fix_to_real" # Simulation only
-  - "olo_fix_private_*" # Private entities
+  - "osh_*_core" # Used inside of other modules
+  - "osh_*_dtmr" # See tmr_config.py
+  - "osh_*_pipe" # Pipelines without TMR, used by the cores
+  - "osh_fix_sim_*" # Simulation only
+  - "osh_fix_to_real" # Simulation only
+  - "osh_*_private_*" # Private entities
 
 entities:
-  # olo_fix_abs
-  - entity_name: "olo_fix_abs"
+  # osh_fix_abs
+  - entity_name: "osh_fix_abs"
     configurations:
       - name: "1-8-8-->0-4-4"
         generics:
           AFmt_g: '"(1,8,8)"'
           ResultFmt_g: '"(0,4,4)"'
-  # olo_fix_add
-  - entity_name: "olo_fix_add"
-    configurations:
-      - name: "1-8-8-->0-4-4"
-        generics:
-          AFmt_g: '"(1,8,8)"'
-          BFmt_g: '"(1,8,8)"'
-          ResultFmt_g: '"(0,4,4)"'
-  # olo_fix_addsub
-  - entity_name: "olo_fix_addsub"
+  # osh_fix_add
+  - entity_name: "osh_fix_add"
     configurations:
       - name: "1-8-8-->0-4-4"
         generics:
           AFmt_g: '"(1,8,8)"'
           BFmt_g: '"(1,8,8)"'
           ResultFmt_g: '"(0,4,4)"'
-  # olo_fix_compare
-  - entity_name: "olo_fix_compare"
+  # osh_fix_addsub
+  - entity_name: "osh_fix_addsub"
+    configurations:
+      - name: "1-8-8-->0-4-4"
+        generics:
+          AFmt_g: '"(1,8,8)"'
+          BFmt_g: '"(1,8,8)"'
+          ResultFmt_g: '"(0,4,4)"'
+  # osh_fix_compare
+  - entity_name: "osh_fix_compare"
     configurations:
       - name: "1-8-8-vs-0-4-4"
         generics:
           AFmt_g: '"(1,8,8)"'
           BFmt_g: '"(0,4,4)"'
           Comparison_g: '">="'
-  # olo_fix_from_real
-  - entity_name: "olo_fix_from_real"
+  # osh_fix_from_real
+  - entity_name: "osh_fix_from_real"
     configurations:
       - name: "1-8-8"
         generics:
           ResultFmt_g: '"(1,8,8)"'
           Value_g: 1.2345
-  # olo_fix_limit
-  - entity_name: "olo_fix_limit"
+  # osh_fix_limit
+  - entity_name: "osh_fix_limit"
     configurations:
       - name: "1-8-8-->0-4-4"
         generics:
@@ -56,8 +58,8 @@ entities:
           LimLoFmt_g: '"(0,4,4)"'
           LimHiFmt_g: '"(0,4,4)"'
           ResultFmt_g: '"(0,4,4)"'
-  # olo_fix_mult
-  - entity_name: "olo_fix_mult"
+  # osh_fix_mult
+  - entity_name: "osh_fix_mult"
     configurations:
       - name: "18x18"
         generics:
@@ -75,46 +77,46 @@ entities:
           In_B: 32
         out_reduce:
           Out_Result: 64
-  # olo_fix_neg
-  - entity_name: "olo_fix_neg"
+  # osh_fix_neg
+  - entity_name: "osh_fix_neg"
     configurations:
       - name: "1-8-8-->1-4-4"
         generics:
           AFmt_g: '"(1,8,8)"'
           ResultFmt_g: '"(1,4,4)"'
-  # olo_fix_resize
-  - entity_name: "olo_fix_resize"
+  # osh_fix_resize
+  - entity_name: "osh_fix_resize"
     configurations:
       - name: "1-8-8-->0-4-4"
         generics:
           AFmt_g: '"(1,8,8)"'
           ResultFmt_g: '"(0,4,4)"'
-  # olo_fix_round
-  - entity_name: "olo_fix_round"
+  # osh_fix_round
+  - entity_name: "osh_fix_round"
     configurations:
       - name: "1-8-8-->1,9,4"
         generics:
           AFmt_g: '"(1,8,8)"'
           ResultFmt_g: '"(1,9,4)"'
           Round_g: '"NonSymPos_s"'
-  # olo_fix_saturate
-  - entity_name: "olo_fix_saturate"
+  # osh_fix_saturate
+  - entity_name: "osh_fix_saturate"
     configurations:
       - name: "1-8-8-->1,4,8"
         generics:
           AFmt_g: '"(1,8,8)"'
           ResultFmt_g: '"(1,4,8)"'
           Saturate_g: '"Sat_s"'
-  # olo_fix_sub
-  - entity_name: "olo_fix_sub"
+  # osh_fix_sub
+  - entity_name: "osh_fix_sub"
     configurations:
       - name: "1-8-8-->0-4-4"
         generics:
           AFmt_g: '"(1,8,8)"'
           BFmt_g: '"(1,8,8)"'
           ResultFmt_g: '"(0,4,4)"'
-  # olo_fix_cordic_rot
-  - entity_name: "olo_fix_cordic_rot"
+  # osh_fix_cordic_rot
+  - entity_name: "osh_fix_cordic_rot"
     fixed_generics:
       InMagFmt_g: '"(0, 0, 16)"'
       InAngFmt_g: '"(0, 0, 15)"'
@@ -127,8 +129,8 @@ entities:
         generics:   
           Mode_g: '"Serial"'
           GainCorrCoefFmt_g: '"NONE"'
-  # olo_fix_cordic_vect
-  - entity_name: "olo_fix_cordic_vect"
+  # osh_fix_cordic_vect
+  - entity_name: "osh_fix_cordic_vect"
     fixed_generics:
       InFmt_g: '"(1, 0, 16)"'
       OutAngFmt_g: '"(0, 0, 15)"'
@@ -141,8 +143,8 @@ entities:
         generics:   
           Mode_g: '"Serial"'
           GainCorrCoefFmt_g: '"NONE"'
-  # olo_fix_bin_div
-  - entity_name: "olo_fix_bin_div"
+  # osh_fix_bin_div
+  - entity_name: "osh_fix_bin_div"
     fixed_generics:
       NumFmt_g: '"(0, 2, 10)"'
       DenomFmt_g: '"(1, 3, 4)"'
@@ -154,8 +156,8 @@ entities:
       - name: "serial"
         generics:   
           Mode_g: '"Serial"'
-  # olo_fix_cic_dec_tdm
-  - entity_name: "olo_fix_cic_dec_tdm"
+  # osh_fix_cic_dec_tdm
+  - entity_name: "osh_fix_cic_dec_tdm"
     configurations:
       - name: "default"
         generics:   
@@ -163,8 +165,8 @@ entities:
           Order_g: '3'
           InFmt_g: '"(1, 0, 15)"'
           OutFmt_g: '"(1, 0, 15)"'
-  # olo_fix_cic_dec_par_tdm
-  - entity_name: "olo_fix_cic_dec_par_tdm"
+  # osh_fix_cic_dec_par_tdm
+  - entity_name: "osh_fix_cic_dec_par_tdm"
     configurations:
       - name: "default"
         generics:   
@@ -172,8 +174,8 @@ entities:
           Order_g: '3'
           InFmt_g: '"(1, 0, 15)"'
           OutFmt_g: '"(1, 0, 15)"'
-  # olo_fix_cic_intp_tdm_par
-  - entity_name: "olo_fix_cic_intp_tdm_par"
+  # osh_fix_cic_intp_tdm_par
+  - entity_name: "osh_fix_cic_intp_tdm_par"
     configurations:
       - name: "default"
         generics:   
@@ -181,8 +183,8 @@ entities:
           Order_g: '3'
           InFmt_g: '"(1, 0, 15)"'
           OutFmt_g: '"(1, 0, 15)"'
-  # olo_fix_fir_dec_ser_chtdm
-  - entity_name: "olo_fix_fir_dec_ser_chtdm"
+  # osh_fix_fir_dec_ser_chtdm
+  - entity_name: "osh_fix_fir_dec_ser_chtdm"
     configurations:
       - name: "default"
         generics:
@@ -199,8 +201,8 @@ entities:
         out_reduce:
           Coef_Cfg_RdData: 18
           Out_Data: 16
-  # olo_fix_fir_dec_ser_chpar
-  - entity_name: "olo_fix_fir_dec_ser_chpar"
+  # osh_fix_fir_dec_ser_chpar
+  - entity_name: "osh_fix_fir_dec_ser_chpar"
     configurations:
       - name: "default"
         generics:
@@ -217,8 +219,8 @@ entities:
         out_reduce:
           Coef_RdData: 18
           Out_Data: 32
-  # olo_fix_fir_dec_semi_chtdm
-  - entity_name: "olo_fix_fir_dec_semi_chtdm"
+  # osh_fix_fir_dec_semi_chtdm
+  - entity_name: "osh_fix_fir_dec_semi_chtdm"
     tool_generics:
       gowin:
         DataRamBehavior_g: '"WBR"'
@@ -240,8 +242,8 @@ entities:
         out_reduce:
           Coef_RdData: 18
           Out_Data: 16
-  # olo_fix_fir_dec_par_chtdm
-  - entity_name: "olo_fix_fir_dec_par_chtdm"
+  # osh_fix_fir_dec_par_chtdm
+  - entity_name: "osh_fix_fir_dec_par_chtdm"
     tool_generics:
       gowin:
         DataRamBehavior_g: '"WBR"'
@@ -304,16 +306,16 @@ entities:
           Coef_WrData: 18
         out_reduce:
           Out_Data: 16
-  # olo_fix_cplx_addsub
-  - entity_name: "olo_fix_cplx_addsub"
+  # osh_fix_cplx_addsub
+  - entity_name: "osh_fix_cplx_addsub"
     configurations:
       - name: "1-8-8-->0-4-4"
         generics:
           AFmt_g: '"(1,8,8)"'
           BFmt_g: '"(1,8,8)"'
           ResultFmt_g: '"(0,4,4)"'
-  # olo_fix_madd
-  - entity_name: "olo_fix_madd"
+  # osh_fix_madd
+  - entity_name: "osh_fix_madd"
     configurations:
       - name: "16+16x16"
         generics:
@@ -329,8 +331,8 @@ entities:
           MaccIn: 43
         out_reduce:
           Out_Data: 43
-  # olo_fix_cplx_mult
-  - entity_name: "olo_fix_cplx_mult"
+  # osh_fix_cplx_mult
+  - entity_name: "osh_fix_cplx_mult"
     configurations:
       - name: MULT3
         generics:
@@ -389,8 +391,8 @@ entities:
           Out_I: 16
           Out_Q: 16
           Out_IQ: 16
-  # olo_fix_mix_r2c
-  - entity_name: "olo_fix_mix_r2c"
+  # osh_fix_mix_r2c
+  - entity_name: "osh_fix_mix_r2c"
     configurations:
       - name: "standard"
         generics:
@@ -405,8 +407,8 @@ entities:
         out_reduce:
           Out_I: 16
           Out_Q: 16
-  # olo_fix_mix_c2r
-  - entity_name: "olo_fix_mix_c2r"
+  # osh_fix_mix_c2r
+  - entity_name: "osh_fix_mix_c2r"
     configurations:
       - name: "Parallel"
         generics:
@@ -434,8 +436,8 @@ entities:
           In_MixIQ: 16
         out_reduce:
           Out_SigReal: 16
-  # olo_fix_coef_storage
-  - entity_name: "olo_fix_coef_storage"
+  # osh_fix_coef_storage
+  - entity_name: "osh_fix_coef_storage"
     tool_generics:
       quartus:
         RamBehavior_g: '"WBR"'
@@ -462,22 +464,22 @@ entities:
           Init_g: '"123.256, 0.2358, 23.2589, 14.879, -123.58, 50.2e-1"'
           StorageType_g: '"RAM"'
           RamReadback_g: true
-  # olo_fix_sample_hold
-  - entity_name: "olo_fix_sample_hold"
+  # osh_fix_sample_hold
+  - entity_name: "osh_fix_sample_hold"
     configurations:
       - name: "default"
         generics:   
           Fmt_g: '"(1, 8, 4)"'
-  # olo_fix_mov_avg
-  - entity_name: "olo_fix_mov_avg"
+  # osh_fix_mov_avg
+  - entity_name: "osh_fix_mov_avg"
     configurations:
       - name: "default"
         generics:   
           InFmt_g: '"(1, 0, 15)"'
           OutFmt_g: '"(1, 0, 15)"'
           Taps_g: 23
-  # olo_fix_lin_approx_calc
-  - entity_name: "olo_fix_lin_approx_calc"
+  # osh_fix_lin_approx_calc
+  - entity_name: "osh_fix_lin_approx_calc"
     configurations:
       - name: "default"
         generics:
@@ -492,8 +494,8 @@ entities:
         out_reduce:
           Out_Result: 17
           Tbl_Addr: 8
-  # olo_fix_sin
-  - entity_name: "olo_fix_sin"
+  # osh_fix_sin
+  - entity_name: "osh_fix_sin"
     configurations:
       - name: "sin-and-cos"
         generics:
@@ -505,8 +507,8 @@ entities:
         out_reduce:
           Out_Sin: 17
           Out_Cos: 17
-  # olo_fix_dds
-  - entity_name: "olo_fix_dds"
+  # osh_fix_dds
+  - entity_name: "osh_fix_dds"
     configurations:
       - name: "4-channels"
         generics:
@@ -519,7 +521,7 @@ entities:
         out_reduce:
           Out_Sin: 17
           Out_Cos: 17
-  - entity_name: "olo_fix_inv"
+  - entity_name: "osh_fix_inv"
     configurations:
       - name: "default"
         generics:
@@ -530,8 +532,8 @@ entities:
           In_Data: 24
         out_reduce:
           Out_Result: 24
-  # olo_fix_sqrt
-  - entity_name: "olo_fix_sqrt"
+  # osh_fix_sqrt
+  - entity_name: "osh_fix_sqrt"
     configurations:
       - name: "default"
         generics:
@@ -542,8 +544,8 @@ entities:
           In_Data: 16
         out_reduce:
           Out_Result: 17
-  # olo_fix_log2
-  - entity_name: "olo_fix_log2"
+  # osh_fix_log2
+  - entity_name: "osh_fix_log2"
     configurations:
       - name: "default"
         generics:

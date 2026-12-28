@@ -88,7 +88,7 @@ class olo_fix_private_lin_approx_inv:
     1/(1+m), which covers the range (0.5, 1.0].
     """
 
-    _PACKAGE_NAME = "olo_fix_private_lin_approx_inv_pkg"
+    _PACKAGE_NAME = "osh_fix_private_lin_approx_inv_pkg"
 
     # ---------------------------------------------------------------------------------------------------
     # Constructor

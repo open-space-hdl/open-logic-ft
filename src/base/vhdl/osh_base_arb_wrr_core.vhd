@@ -9,10 +9,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements an efficient weighted round-robin arbiter.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_arb_wrr.md
+-- Documentation: doc/base/osh_base_arb_wrr.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_arb_wrr.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_arb_wrr of Open Logic.
 -- Wrappers:
 --   osh_base_arb_wrr                 plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_arb_wrr_dtmr            ports with suffix _0/_1/_2, distributed TMR

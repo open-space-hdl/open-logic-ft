@@ -9,7 +9,7 @@
 ---------------------------------------------------------------------------------------------------
 -- Quadrant correction and output format conversion of the CORDIC rotation.
 --
--- Pipeline without protection, derived from olo_fix_cordic_rot.
+-- Pipeline without protection, derived from olo_fix_cordic_rot of Open Logic.
 -- osh_fix_private_cordic_rot_output_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

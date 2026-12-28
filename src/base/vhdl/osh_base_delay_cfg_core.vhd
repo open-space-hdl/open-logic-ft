@@ -12,10 +12,9 @@
 -- The delay is settable by a input and not fixed as the osh_base_delay.
 -- Changes in delay value are present at the output within less than 5 samlpes.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_delay_cfg.md
+-- Documentation: doc/base/osh_base_delay_cfg.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_delay_cfg.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_delay_cfg of Open Logic.
 -- Wrappers:
 --   osh_base_delay_cfg               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_delay_cfg_dtmr          ports with suffix _0/_1/_2, distributed TMR

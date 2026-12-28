@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a simple UART.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/intf/olo_intf_uart.md
+-- Documentation: doc/intf/osh_intf_uart.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_uart.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_uart of Open Logic.
 -- Wrappers:
 --   osh_intf_uart                    plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_intf_uart_dtmr               ports with suffix _0/_1/_2, distributed TMR

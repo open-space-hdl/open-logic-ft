@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a multiply-add operation as used to build FIR filters for example.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_madd.md
+-- Documentation: doc/fix/osh_fix_madd.md
 --
--- Pipeline without protection, derived from olo_fix_madd.
+-- Pipeline without protection, derived from olo_fix_madd of Open Logic.
 -- osh_fix_madd_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

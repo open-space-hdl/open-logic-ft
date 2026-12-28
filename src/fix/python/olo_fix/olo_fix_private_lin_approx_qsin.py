@@ -103,7 +103,7 @@ class olo_fix_private_lin_approx_qsin:
     The class also generates the VHDL package containing the tables for all supported output formats.
     """
 
-    _PACKAGE_NAME = "olo_fix_private_lin_approx_qsin_pkg"
+    _PACKAGE_NAME = "osh_fix_private_lin_approx_qsin_pkg"
 
     # ---------------------------------------------------------------------------------------------------
     # Constructor

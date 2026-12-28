@@ -9,10 +9,9 @@
 -- This entity implements a fixed-point coefficient storage. The storage can be ROM or RAM and if
 -- it is a RAM, it can be written and read from outside (to update coefficients at runtime).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_coef_storage.md
+-- Documentation: doc/fix/osh_fix_coef_storage.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_coef_storage.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_coef_storage of Open Logic.
 -- Wrappers:
 --   osh_fix_coef_storage         plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_coef_storage_dtmr    ports with suffix _0/_1/_2, distributed TMR

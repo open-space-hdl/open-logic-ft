@@ -11,10 +11,9 @@
 -- Open-Logic definitions. The reset generator also allows synchronizing
 -- asynchronous resets to the output clock domain.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_reset_gen.md
+-- Documentation: doc/base/osh_base_reset_gen.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_reset_gen.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_reset_gen of Open Logic.
 -- Wrappers:
 --   osh_base_reset_gen               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_reset_gen_dtmr          ports with suffix _0/_1/_2, distributed TMR

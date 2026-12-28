@@ -10,7 +10,7 @@
 -- Tap chain of the parallel FIR filter, from the input registers of the multipliers to the output.
 -- Runtime coefficients are only stored in the multiplier inputs. An upset there stays until the coefficient is written.
 --
--- Pipeline without protection, derived from olo_fix_fir_dec_par_chtdm.
+-- Pipeline without protection, derived from olo_fix_fir_dec_par_chtdm of Open Logic.
 -- osh_fix_private_fir_par_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

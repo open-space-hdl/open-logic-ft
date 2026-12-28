@@ -10,10 +10,9 @@
 -- an address window of 2**PortAddrWidth_g bytes, selected by the address bits above the window.
 -- Accesses to an address without slave port are answered with DECERR.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/axi/olo_axi_lite_decoder.md
+-- Documentation: doc/axi/osh_axi_lite_decoder.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_lite_decoder.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_lite_decoder of Open Logic.
 -- Wrappers:
 --   osh_axi_lite_decoder             plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_axi_lite_decoder_dtmr        ports with suffix _0/_1/_2, distributed TMR

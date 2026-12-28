@@ -6,15 +6,6 @@ description : "local files (release plus WIP); Interfaces (e.g. I2C, synchronize
 filesets:
   rtl:
     files:
-      - "vhdl/olo_intf_can.vhd"
-      - "vhdl/olo_intf_clk_meas.vhd"
-      - "vhdl/olo_intf_debounce.vhd"
-      - "vhdl/olo_intf_i2c_master.vhd"
-      - "vhdl/olo_intf_pkg_can.vhd"
-      - "vhdl/olo_intf_spi_master.vhd"
-      - "vhdl/olo_intf_spi_slave.vhd"
-      - "vhdl/olo_intf_sync.vhd"
-      - "vhdl/olo_intf_uart.vhd"
       - "vhdl/osh_intf_can.vhd"
       - "vhdl/osh_intf_can_core.vhd"
       - "vhdl/osh_intf_can_dtmr.vhd"
@@ -47,11 +38,9 @@ filesets:
 
   scoped_constraints:
     files:
-      - "tcl/olo_intf_spi_master.tcl" : {copyto: "intf/olo_intf_spi_master.tcl"}
-      - "tcl/olo_intf_sync.tcl" : {copyto: "intf/olo_intf_sync.tcl"}
-      - "tcl/osh_intf_spi_master_core.tcl" : {copyto: "intf/osh_intf_spi_master_core.tcl"}
       - "tcl/osh_intf_sync_core.tcl" : {copyto: "intf/osh_intf_sync_core.tcl"}
-      - "tcl/olo_intf_constraints_amd.tcl"  : {copyto: "intf/olo_intf_constraints_amd.tcl", file_type: "tclSource"}
+      - "tcl/osh_intf_spi_master_core.tcl" : {copyto: "intf/osh_intf_spi_master_core.tcl"}
+      - "tcl/osh_intf_constraints_amd.tcl"  : {copyto: "intf/osh_intf_constraints_amd.tcl", file_type: "tclSource"}
     file_type: "user"
 
 

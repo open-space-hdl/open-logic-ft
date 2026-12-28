@@ -11,10 +11,9 @@
 -- internal word to store parity bits alongside data. The ECC is transparent
 -- to the user: data is encoded on write and decoded/corrected on read.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_ram_sp.md
+-- Documentation: doc/ft/osh_ft_ram_sp.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ram_sp.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ram_sp of Open Logic.
 -- Wrappers:
 --   osh_ft_ram_sp                    plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_ram_sp_dtmr               ports with suffix _0/_1/_2, distributed TMR

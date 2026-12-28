@@ -12,10 +12,9 @@
 -- reset synchronously to the corresponding clock.
 -- The reset is clock-crossed in both directions
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_cc_reset.md
+-- Documentation: doc/base/osh_base_cc_reset.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_reset.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_reset of Open Logic.
 -- Wrappers:
 --   osh_base_cc_reset                plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_cc_reset_dtmr           ports with suffix _0/_1/_2, distributed TMR

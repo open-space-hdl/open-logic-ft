@@ -10,10 +10,9 @@
 -- This is a delay element. It is either emplemented in BRAM or SRL. The output
 -- is always a fabric register for improved timing.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_delay.md
+-- Documentation: doc/base/osh_base_delay.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_delay.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_delay of Open Logic.
 -- Wrappers:
 --   osh_base_delay                   plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_delay_dtmr              ports with suffix _0/_1/_2, distributed TMR

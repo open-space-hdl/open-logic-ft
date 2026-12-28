@@ -21,7 +21,7 @@ library vunit_lib;
 
 library {{olo_library}};
     use {{olo_library}}.en_cl_fix_pkg.all;
-    use {{olo_library}}.olo_fix_pkg.all;
+    use {{olo_library}}.osh_fix_pkg.all;
 
 library work;
     use work.olo_test_fix_stimuli_pkg.all;

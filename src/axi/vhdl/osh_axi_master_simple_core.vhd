@@ -13,10 +13,9 @@
 -- transactions in order to not burst over 4k boundaries and respect the maximum
 -- transaction size.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/axi/olo_axi_master_simple.md
+-- Documentation: doc/axi/osh_axi_master_simple.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_master_simple.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_master_simple of Open Logic.
 -- Wrappers:
 --   osh_axi_master_simple            plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_axi_master_simple_dtmr       ports with suffix _0/_1/_2, distributed TMR

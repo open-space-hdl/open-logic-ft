@@ -17,7 +17,7 @@ library ieee;
 
 library {{olo_library}};
     use {{olo_library}}.en_cl_fix_pkg.all;
-    use {{olo_library}}.olo_fix_pkg.all;
+    use {{olo_library}}.osh_fix_pkg.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity
@@ -123,7 +123,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- Stimuli and Checker
     -----------------------------------------------------------------------------------------------
-    i_stimuli : entity {{olo_library}}.olo_fix_sim_stimuli
+    i_stimuli : entity {{olo_library}}.osh_fix_sim_stimuli
         generic map (
             FilePath_g => InFile_c,
             Fmt_g      => InFmt_c
@@ -135,7 +135,7 @@ begin
             Data  => In_Data
         );
 
-    i_checker : entity {{olo_library}}.olo_fix_sim_checker
+    i_checker : entity {{olo_library}}.osh_fix_sim_checker
         generic map (
             FilePath_g => OutFile_c,
             Fmt_g      => OutFmt_c

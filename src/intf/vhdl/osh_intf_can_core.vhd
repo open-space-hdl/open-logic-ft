@@ -10,10 +10,9 @@
 -- bit timing). Frames are sent and received as one beat each; the CAN bus is connected through a
 -- transceiver (Can_Tx/Can_Rx, '1' = recessive).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/intf/olo_intf_can.md
+-- Documentation: doc/intf/osh_intf_can.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_can.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_can of Open Logic.
 -- Wrappers:
 --   osh_intf_can                     plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_intf_can_dtmr                ports with suffix _0/_1/_2, distributed TMR

@@ -9,10 +9,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a vectoring CORDIC algorithm in either pipelined or serial mode.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_cordic_vect.md
+-- Documentation: doc/fix/osh_fix_cordic_vect.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_cordic_vect.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_cordic_vect of Open Logic.
 -- Wrappers:
 --   osh_fix_cordic_vect              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_cordic_vect_dtmr         ports with suffix _0/_1/_2, distributed TMR

@@ -9,10 +9,9 @@
 -- This is a very basic strobe divider. It forwards only every Nth single
 -- cycle pulse to the output.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_strobe_div.md
+-- Documentation: doc/base/osh_base_strobe_div.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_strobe_div.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_strobe_div of Open Logic.
 -- Wrappers:
 --   osh_base_strobe_div              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_strobe_div_dtmr         ports with suffix _0/_1/_2, distributed TMR

@@ -10,10 +10,9 @@
 -- This entity implements a decimating FIR filter with one multiplier per tap. It supports one or
 -- more channels (time-division-multiplexed) and can process one input sample on every clock cycle.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_fir_dec_par_chtdm.md
+-- Documentation: doc/fix/osh_fix_fir_dec_par_chtdm.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_fir_dec_par_chtdm.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_fir_dec_par_chtdm of Open Logic.
 -- Wrappers:
 --   osh_fix_fir_dec_par_chtdm        plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_fir_dec_par_chtdm_dtmr   ports with suffix _0/_1/_2, distributed TMR

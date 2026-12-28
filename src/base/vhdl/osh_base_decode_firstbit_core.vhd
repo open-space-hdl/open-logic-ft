@@ -9,10 +9,9 @@
 -- This entity implements a pipelined first bit decoder. It finds out which
 -- is the lowest index of a bit set in the input vecotr.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_decode_firstbit.md
+-- Documentation: doc/base/osh_base_decode_firstbit.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_decode_firstbit.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_decode_firstbit of Open Logic.
 -- Wrappers:
 --   osh_base_decode_firstbit         plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_decode_firstbit_dtmr    ports with suffix _0/_1/_2, distributed TMR

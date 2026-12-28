@@ -105,7 +105,7 @@ class olo_fix_private_lin_approx_log2:
     [0, 1).
     """
 
-    _PACKAGE_NAME = "olo_fix_private_lin_approx_log2_pkg"
+    _PACKAGE_NAME = "osh_fix_private_lin_approx_log2_pkg"
 
     # ---------------------------------------------------------------------------------------------------
     # Constructor

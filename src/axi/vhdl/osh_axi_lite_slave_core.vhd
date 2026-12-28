@@ -10,10 +10,9 @@
 -- access registers and memory. On the user-side it provides a simple
 -- read/write/address/data interface.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/axi/olo_axi_lite_slave.md
+-- Documentation: doc/axi/osh_axi_lite_slave.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_lite_slave.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_lite_slave of Open Logic.
 -- Wrappers:
 --   osh_axi_lite_slave               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_axi_lite_slave_dtmr          ports with suffix _0/_1/_2, distributed TMR

@@ -11,10 +11,9 @@
 -- from one clock domain to another. It only works if sample rates are significantly
 -- lower than the clock speed of both domains.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_cc_simple.md
+-- Documentation: doc/base/osh_base_cc_simple.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_simple.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_simple of Open Logic.
 -- Wrappers:
 --   osh_base_cc_simple               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_cc_simple_dtmr          ports with suffix _0/_1/_2, distributed TMR

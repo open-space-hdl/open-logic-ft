@@ -10,10 +10,9 @@
 -- This entity measures the frequency of a clock under the assumption that
 -- the frequency of the main-clock (Clk) is exactly correct.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/intf/olo_intf_clk_meas.md
+-- Documentation: doc/intf/osh_intf_clk_meas.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_clk_meas.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_clk_meas of Open Logic.
 -- Wrappers:
 --   osh_intf_clk_meas                plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_intf_clk_meas_dtmr           ports with suffix _0/_1/_2, distributed TMR

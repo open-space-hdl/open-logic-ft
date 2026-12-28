@@ -379,7 +379,7 @@ class olo_fix_lin_approx:
         """
         Name of the VHDL entity generated for this approximation
         """
-        return f"olo_fix_lin_approx_{self.cfg.name}"
+        return f"osh_fix_lin_approx_{self.cfg.name}"
 
     @staticmethod
     def _fmt_string(fmt : FixFormat) -> str: # pragma: no cover

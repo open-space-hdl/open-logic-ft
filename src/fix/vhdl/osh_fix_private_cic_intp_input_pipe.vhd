@@ -10,7 +10,7 @@
 -- Input register and gain correction of the CIC interpolator.
 -- Operation_g: "MULT" (multiplication), "RESIZE" (correction by 1.0) or "NONE" (no correction, InFmt_g = OutFmt_g)
 --
--- Pipeline without protection, derived from olo_fix_cic_intp_tdm_par.
+-- Pipeline without protection, derived from olo_fix_cic_intp_tdm_par of Open Logic.
 -- osh_fix_private_cic_intp_input_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

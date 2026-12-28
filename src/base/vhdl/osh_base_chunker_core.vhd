@@ -10,10 +10,9 @@
 -- ending with Out_Last. The last chunk of a packet is shorter if the packet ends early (no
 -- padding) and is marked by Out_InLast. Data passes through without added latency.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_chunker.md
+-- Documentation: doc/base/osh_base_chunker.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_chunker.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_chunker of Open Logic.
 -- Wrappers:
 --   osh_base_chunker                 plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_chunker_dtmr            ports with suffix _0/_1/_2, distributed TMR

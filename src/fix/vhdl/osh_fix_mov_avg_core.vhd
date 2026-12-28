@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a moving average.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_mov_avg.md
+-- Documentation: doc/fix/osh_fix_mov_avg.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_mov_avg.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_mov_avg of Open Logic.
 -- Wrappers:
 --   osh_fix_mov_avg                  plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_mov_avg_dtmr             ports with suffix _0/_1/_2, distributed TMR

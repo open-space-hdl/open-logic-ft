@@ -9,10 +9,9 @@
 -- This entity implements a direct digital synthesizer (DDS) with complex output (sine and cosine)
 -- for one or more TDM channels. Phase step and phase offset are taken from TDM inputs.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_dds.md
+-- Documentation: doc/fix/osh_fix_dds.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_dds.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_dds of Open Logic.
 -- Wrappers:
 --   osh_fix_dds                      plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_dds_dtmr                 ports with suffix _0/_1/_2, distributed TMR

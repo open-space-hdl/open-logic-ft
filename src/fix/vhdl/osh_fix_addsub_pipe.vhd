@@ -9,10 +9,9 @@
 -- This entity implements the cl_fix_addsub function as entity. Includes pipeline stages
 -- and allows usage from Verilog.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_addsub.md
+-- Documentation: doc/fix/osh_fix_addsub.md
 --
--- Pipeline without protection, derived from olo_fix_addsub.
+-- Pipeline without protection, derived from olo_fix_addsub of Open Logic.
 -- osh_fix_addsub_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

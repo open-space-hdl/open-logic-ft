@@ -10,10 +10,9 @@
 -- This entity implements a simple data-width conversion. The input width
 -- must be an integer multiple of the output width (Wi = n*Wo)
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_wconv_xn2n.md
+-- Documentation: doc/base/osh_base_wconv_xn2n.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_wconv_xn2n.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_wconv_xn2n of Open Logic.
 -- Wrappers:
 --   osh_base_wconv_xn2n              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_wconv_xn2n_dtmr         ports with suffix _0/_1/_2, distributed TMR

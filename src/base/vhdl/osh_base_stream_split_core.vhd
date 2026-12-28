@@ -10,10 +10,9 @@
 -- every segment starts in lane 0 and ends with Out_Last, the segment in which the input packet
 -- ends is marked by Out_InLast.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_stream_split.md
+-- Documentation: doc/base/osh_base_stream_split.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_stream_split.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_stream_split of Open Logic.
 -- Wrappers:
 --   osh_base_stream_split            plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_stream_split_dtmr       ports with suffix _0/_1/_2, distributed TMR

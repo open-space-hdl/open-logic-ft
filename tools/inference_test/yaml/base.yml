@@ -3,31 +3,32 @@ files:
     - "../../../src/base/**/*.vhd"  # Glob expressions for files to parse
 
 exclude_entities:
-  - "osh_*" # See osh_config.py
-  - "olo_private_*" # Private entities
+  - "osh_*_core" # Used inside of other modules
+  - "osh_*_dtmr" # See tmr_config.py
+  - "osh_*_private_*" # Private entities
 
 entities:
-  # olo_base_arb_prio
-  - entity_name: "olo_base_arb_prio"
+  # osh_base_arb_prio
+  - entity_name: "osh_base_arb_prio"
     configurations:
       - name: "16bit"
         generics:
           Width_g: 16
-  # olo_base_arb_rr
-  - entity_name: "olo_base_arb_rr"
+  # osh_base_arb_rr
+  - entity_name: "osh_base_arb_rr"
     configurations:
       - name: "16bit"
         generics:
           Width_g: 16
-  # olo_base_arb_wrr
-  - entity_name: "olo_base_arb_wrr"
+  # osh_base_arb_wrr
+  - entity_name: "osh_base_arb_wrr"
     configurations:
       - name: "g4-w8"
         generics:
           GrantWidth_g: 4
           WeightWidth_g: 8
-  # olo_base_cam
-  - entity_name: "olo_base_cam"
+  # osh_base_cam
+  - entity_name: "osh_base_cam"
     configurations:
       - name: "d128-w16"
         generics:
@@ -36,50 +37,50 @@ entities:
         omitted_ports:
           - Match_Match
           - Match_Valid
-  # olo_base_cc_bits
-  - entity_name: "olo_base_cc_bits"
+  # osh_base_cc_bits
+  - entity_name: "osh_base_cc_bits"
     configurations:
       - name: "Default"
-      - name: "SyncTmr"
+      - name: "LocalTmr"
         generics:
-          SyncTmr_g: true
-  # olo_base_cc_handshake
-  - entity_name: "olo_base_cc_handshake"
+          Tmr_g: '"LOCAL"'
+  # osh_base_cc_handshake
+  - entity_name: "osh_base_cc_handshake"
     configurations:
       - name: "16bit"
         generics:
           Width_g: 16  
-  # olo_base_cc_n2xn
-  - entity_name: "olo_base_cc_n2xn"
+  # osh_base_cc_n2xn
+  - entity_name: "osh_base_cc_n2xn"
     configurations:
       - name: "16bit"
         generics:
           Width_g: 16  
-  # olo_base_cc_pulse
-  - entity_name: "olo_base_cc_pulse"
-  # olo_base_cc_reset
-  - entity_name: "olo_base_cc_reset"
+  # osh_base_cc_pulse
+  - entity_name: "osh_base_cc_pulse"
+  # osh_base_cc_reset
+  - entity_name: "osh_base_cc_reset"
     configurations:
       - name: "Default"
-      - name: "SyncTmr"
+      - name: "LocalTmr"
         generics:
-          SyncTmr_g: true
-  # olo_base_cc_simple
-  - entity_name: "olo_base_cc_simple"
-  # olo_base_cc_status
-  - entity_name: "olo_base_cc_status"
+          Tmr_g: '"LOCAL"'
+  # osh_base_cc_simple
+  - entity_name: "osh_base_cc_simple"
+  # osh_base_cc_status
+  - entity_name: "osh_base_cc_status"
     configurations:
       - name: "16bit"
         generics:
           Width_g: 16   
-  # olo_base_cc_xn2n
-  - entity_name: "olo_base_cc_xn2n"
+  # osh_base_cc_xn2n
+  - entity_name: "osh_base_cc_xn2n"
     configurations:
       - name: "16bit"
         generics:
           Width_g: 16        
-  # olo_base_chunker
-  - entity_name: "olo_base_chunker"
+  # osh_base_chunker
+  - entity_name: "osh_base_chunker"
     configurations:
       - name: "32bit-16beats"
         generics:
@@ -89,22 +90,22 @@ entities:
           In_Data: 32
         out_reduce:
           Out_Data: 32
-  # olo_base_crc
-  - entity_name: "olo_base_crc"
+  # osh_base_crc
+  - entity_name: "osh_base_crc"
     configurations:
       - name: "16poly-16data"
         generics:
           DataWidth_g: 16
           Polynomial_g: '"1000000000000101"'   
-    # olo_base_crc_append
-  - entity_name: "olo_base_crc_append"
+    # osh_base_crc_append
+  - entity_name: "osh_base_crc_append"
     configurations:
       - name: "16poly-16data"
         generics:
           DataWidth_g: 16
           CrcPolynomial_g: '"1000000000000101"'   
-    # olo_base_crc_check
-  - entity_name: "olo_base_crc_check"
+    # osh_base_crc_check
+  - entity_name: "osh_base_crc_check"
     configurations:
       - name: "16poly-16data-drop"
         generics:
@@ -116,47 +117,47 @@ entities:
           DataWidth_g: 16
           CrcPolynomial_g: '"1000000000000101"'
           Mode_g: '"FLAG"' 
-  # olo_base_decode_firstbit
-  - entity_name: "olo_base_decode_firstbit"
+  # osh_base_decode_firstbit
+  - entity_name: "osh_base_decode_firstbit"
     configurations:
       - name: "16bit"
         generics:
           InWidth_g: 16     
-  # olo_base_delay_cfg
-  - entity_name: "olo_base_delay_cfg"
+  # osh_base_delay_cfg
+  - entity_name: "osh_base_delay_cfg"
     configurations:
       - name: "16bit-256del"
         generics:
           Width_g: 16    
-  # olo_base_delay
-  - entity_name: "olo_base_delay"
+  # osh_base_delay
+  - entity_name: "osh_base_delay"
     configurations:
       - name: "16bit-256del"
         generics:
           Width_g: 16
           Delay_g: 256
-  # olo_base_dyn_sft
-  - entity_name: "olo_base_dyn_sft"
+  # osh_base_dyn_sft
+  - entity_name: "osh_base_dyn_sft"
     configurations:
       - name: "left-32bit-shift32"
         generics:
           Direction_g: '"LEFT"'
           MaxShift_g: 32
           Width_g: 32
-  # olo_base_fifo_async
-  - entity_name: "olo_base_fifo_async"
+  # osh_base_fifo_async
+  - entity_name: "osh_base_fifo_async"
     configurations:
       - name: "d512-w16"
         generics:
           Width_g: 16
           Depth_g: 512
-      - name: "d512-w16-synctmr"
+      - name: "d512-w16-localtmr"
         generics:
           Width_g: 16
           Depth_g: 512
-          SyncTmr_g: true
-  # olo_base_fifo_packet
-  - entity_name: "olo_base_fifo_packet"
+          Tmr_g: '"LOCAL"'
+  # osh_base_fifo_packet
+  - entity_name: "osh_base_fifo_packet"
     configurations:
       - name: "d512-w16-full"
         generics:
@@ -168,36 +169,36 @@ entities:
           Width_g: 16
           Depth_g: 512
           FeatureSet_g: '"DROP_ONLY"'
-  # olo_base_fifo_sync
-  - entity_name: "olo_base_fifo_sync"
+  # osh_base_fifo_sync
+  - entity_name: "osh_base_fifo_sync"
     configurations:
       - name: "d512-w16"
         generics:
           Width_g: 16
           Depth_g: 512 
-  # olo_base_flowctrl_handler
-  - entity_name: "olo_base_flowctrl_handler"
+  # osh_base_flowctrl_handler
+  - entity_name: "osh_base_flowctrl_handler"
     configurations:
       - name: "in16-out16-32spl"
         generics:
           InWidth_g: 16
           OutWidth_g: 16
           SamplesToAbsorb_g: 32 
-  # olo_base_pl_stage
-  - entity_name: "olo_base_pl_stage"
+  # osh_base_pl_stage
+  - entity_name: "osh_base_pl_stage"
     configurations:
       - name: "16bit"
         generics:
           Width_g: 16
-  # olo_base_prbs
-  - entity_name: "olo_base_prbs"
+  # osh_base_prbs
+  - entity_name: "osh_base_prbs"
     configurations:
       - name: "prbs4"
         generics:
           Polynomial_g: '"1100"'
           Seed_g: '"1111"'
-  # olo_base_ram_sdp
-  - entity_name: "olo_base_ram_sdp"
+  # osh_base_ram_sdp
+  - entity_name: "osh_base_ram_sdp"
     fixed_generics:
       Depth_g: 512
       Width_g: 16
@@ -224,8 +225,8 @@ entities:
           InitFormat_g: '"NONE"'
           UseByteEnable_g: true 
           IsAsync_g: true        
-  # olo_base_ram_sp
-  - entity_name: "olo_base_ram_sp"
+  # osh_base_ram_sp
+  - entity_name: "osh_base_ram_sp"
     fixed_generics:
       Depth_g: 512
       Width_g: 16
@@ -247,8 +248,8 @@ entities:
         generics:
           InitFormat_g: '"HEX"'
           UseByteEnable_g: true
-  # olo_base_ram_tdp
-  - entity_name: "olo_base_ram_tdp"
+  # osh_base_ram_tdp
+  - entity_name: "osh_base_ram_tdp"
     fixed_generics:
       Depth_g: 512
       Width_g: 16
@@ -276,15 +277,15 @@ entities:
         RamBehavior_g: '"WBR"'
     tool_omit:
       cologne: "TDP not supported on Cologne Chip FPGAs"
-  # olo_base_reset_gen
-  - entity_name: "olo_base_reset_gen"
+  # osh_base_reset_gen
+  - entity_name: "osh_base_reset_gen"
     configurations:
       - name: "Default"
-      - name: "SyncTmr"
+      - name: "LocalTmr"
         generics:
-          SyncTmr_g: true
-  # olo_base_rs_decode
-  - entity_name: "olo_base_rs_decode"
+          Tmr_g: '"LOCAL"'
+  # osh_base_rs_decode
+  - entity_name: "osh_base_rs_decode"
     configurations:
       - name: "ccsds-e16-i5"
         generics:
@@ -295,8 +296,8 @@ entities:
           RootStep_g: 11
           InterleaveDepth_g: 5
           DualBasis_g: 117
-  # olo_base_rs_encode
-  - entity_name: "olo_base_rs_encode"
+  # osh_base_rs_encode
+  - entity_name: "osh_base_rs_encode"
     configurations:
       - name: "ccsds-e16-i5"
         generics:
@@ -307,8 +308,8 @@ entities:
           RootStep_g: 11
           InterleaveDepth_g: 5
           DualBasis_g: 117
-  # olo_base_stream_join
-  - entity_name: "olo_base_stream_join"
+  # osh_base_stream_join
+  - entity_name: "osh_base_stream_join"
     configurations:
       - name: "32bit"
         generics:
@@ -317,8 +318,8 @@ entities:
           In_Data: 32
         out_reduce:
           Out_Data: 32
-  # olo_base_stream_split
-  - entity_name: "olo_base_stream_split"
+  # osh_base_stream_split
+  - entity_name: "osh_base_stream_split"
     configurations:
       - name: "32bit-4095bytes"
         generics:
@@ -328,49 +329,49 @@ entities:
           In_Data: 32
         out_reduce:
           Out_Data: 32
-  # olo_base_strobe_div
-  - entity_name: "olo_base_strobe_div"
+  # osh_base_strobe_div
+  - entity_name: "osh_base_strobe_div"
     configurations:
       - name: "1000x"
         generics:
           MaxRatio_g: 1000
-  # olo_base_strobe_gen
-  - entity_name: "olo_base_strobe_gen"
+  # osh_base_strobe_gen
+  - entity_name: "osh_base_strobe_gen"
     configurations:
       - name: "100M-1Hz"
         generics:
           FreqClkHz_g: 100.0e6
           FreqStrobeHz_g: 1.0
-  # olo_base_tdm_mux
-  - entity_name: "olo_base_tdm_mux"
+  # osh_base_tdm_mux
+  - entity_name: "osh_base_tdm_mux"
     configurations:
       - name: "16ch-16bit"
         generics:
           Channels_g: 16
           Width_g: 16
-  # olo_base_wconv_n2m
-  - entity_name: "olo_base_wconv_n2m"
+  # osh_base_wconv_n2m
+  - entity_name: "osh_base_wconv_n2m"
     configurations:
       - name: "32to24"
         generics:
           InWidth_g: 32
           OutWidth_g: 24
-  # olo_base_wconv_n2xn
-  - entity_name: "olo_base_wconv_n2xn"
+  # osh_base_wconv_n2xn
+  - entity_name: "osh_base_wconv_n2xn"
     configurations:
       - name: "8to32"
         generics:
           InWidth_g: 8
           OutWidth_g: 32
-  # olo_base_wconv_xn2n
-  - entity_name: "olo_base_wconv_xn2n"
+  # osh_base_wconv_xn2n
+  - entity_name: "osh_base_wconv_xn2n"
     configurations:
       - name: "32to8"
         generics:
           InWidth_g: 32
           OutWidth_g: 8
-  # olo_base_rate_limit
-  - entity_name: "olo_base_rate_limit"
+  # osh_base_rate_limit
+  - entity_name: "osh_base_rate_limit"
     fixed_generics:
       Width_g: 16
       Period_g: 7
@@ -386,8 +387,8 @@ entities:
           Mode_g: '"SMOOTH"'
           RegisterReady_g: False
           RuntimeCfg_g: false
-  # olo_base_latency_comp
-  - entity_name: "olo_base_latency_comp"
+  # osh_base_latency_comp
+  - entity_name: "osh_base_latency_comp"
     fixed_generics:
       Width_g: 32
       Latency_g: 30
@@ -398,8 +399,8 @@ entities:
       - name: "fixed_cycles"
         generics: 
           Mode_g: '"FIXED_CYCLES"'
-  # olo_base_sample_hold
-  - entity_name: "olo_base_sample_hold"
+  # osh_base_sample_hold
+  - entity_name: "osh_base_sample_hold"
     configurations:
       - name: "default"
         generics:   

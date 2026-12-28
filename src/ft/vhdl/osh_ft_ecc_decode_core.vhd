@@ -15,10 +15,9 @@
 -- group (ErrInj_BitFlip + ErrInj_Valid) that is independent of the data
 -- handshake. The injection pattern is XORed into the codeword before decode.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_ecc_decode.md
+-- Documentation: doc/ft/osh_ft_ecc_decode.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ecc_decode.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ecc_decode of Open Logic.
 -- Wrappers:
 --   osh_ft_ecc_decode                plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_ecc_decode_dtmr           ports with suffix _0/_1/_2, distributed TMR

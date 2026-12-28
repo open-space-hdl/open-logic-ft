@@ -9,10 +9,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a rotating CORDIC algorithm in either pipelined or serial mode.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_cordic_rot.md
+-- Documentation: doc/fix/osh_fix_cordic_rot.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_cordic_rot.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_cordic_rot of Open Logic.
 -- Wrappers:
 --   osh_fix_cordic_rot               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_cordic_rot_dtmr          ports with suffix _0/_1/_2, distributed TMR

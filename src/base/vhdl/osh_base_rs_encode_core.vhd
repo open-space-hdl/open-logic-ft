@@ -9,10 +9,9 @@
 -- Systematic Reed-Solomon encoder over GF(2^m) for a stream of symbols, with symbol interleaving,
 -- shortened blocks and an optional dual basis representation (e.g. CCSDS 131.0-B-5 section 4).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_rs_encode.md
+-- Documentation: doc/base/osh_base_rs_encode.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_rs_encode.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_rs_encode of Open Logic.
 -- Wrappers:
 --   osh_base_rs_encode               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_rs_encode_dtmr          ports with suffix _0/_1/_2, distributed TMR

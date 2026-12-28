@@ -10,7 +10,7 @@
 -- Multiply-accumulate unit of the serial FIR filters, from the input registers of the multiplier to the output.
 -- The accumulator restarts with every result, so an upset does not stay in the pipeline.
 --
--- Pipeline without protection, derived from olo_fix_fir_dec_ser_chtdm.
+-- Pipeline without protection, derived from olo_fix_fir_dec_ser_chtdm of Open Logic.
 -- osh_fix_private_fir_ser_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

@@ -10,10 +10,9 @@
 -- This entity implements a binary division of two fixed-point numbers using a non-restoring
 -- division algorithm.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_bin_div.md
+-- Documentation: doc/fix/osh_fix_bin_div.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_bin_div.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_bin_div of Open Logic.
 -- Wrappers:
 --   osh_fix_bin_div                  plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_bin_div_dtmr             ports with suffix _0/_1/_2, distributed TMR

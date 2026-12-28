@@ -10,10 +10,9 @@
 -- This entity implements an efficient priority arbiter. The highest index of
 -- the input has priority.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_arb_prio.md
+-- Documentation: doc/base/osh_base_arb_prio.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_arb_prio.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_arb_prio of Open Logic.
 -- Wrappers:
 --   osh_base_arb_prio                plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_arb_prio_dtmr           ports with suffix _0/_1/_2, distributed TMR

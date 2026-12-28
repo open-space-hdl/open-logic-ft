@@ -12,10 +12,9 @@
 -- Ready). This is important to break long logic chains that can occur in the RDY
 -- paths because Rdy is often forwarded asynchronously.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_pl_stage.md
+-- Documentation: doc/base/osh_base_pl_stage.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_pl_stage.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_pl_stage of Open Logic.
 -- Wrappers:
 --   osh_base_pl_stage                plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_pl_stage_dtmr           ports with suffix _0/_1/_2, distributed TMR

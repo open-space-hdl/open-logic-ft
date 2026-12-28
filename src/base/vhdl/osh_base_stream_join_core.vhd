@@ -10,10 +10,9 @@
 -- width (In_Be contiguous from lane 0), the output carries the bytes of each packet without
 -- gaps, every output beat full except the last beat of the packet.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_stream_join.md
+-- Documentation: doc/base/osh_base_stream_join.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_stream_join.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_stream_join of Open Logic.
 -- Wrappers:
 --   osh_base_stream_join             plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_stream_join_dtmr        ports with suffix _0/_1/_2, distributed TMR

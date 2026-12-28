@@ -10,10 +10,9 @@
 -- blocks and an optional dual basis representation (e.g. CCSDS 131.0-B-5 section 4). It corrects
 -- up to t symbol errors per codeword and reports the corrected symbols and uncorrectable codewords.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_rs_decode.md
+-- Documentation: doc/base/osh_base_rs_decode.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_rs_decode.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_rs_decode of Open Logic.
 -- Wrappers:
 --   osh_base_rs_decode               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_rs_decode_dtmr          ports with suffix _0/_1/_2, distributed TMR

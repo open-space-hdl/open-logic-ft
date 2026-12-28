@@ -11,10 +11,9 @@
 -- The clock crossing is not meant to achieve high-performance but to be
 -- simple and safe.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_cc_handshake.md
+-- Documentation: doc/base/osh_base_cc_handshake.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_handshake.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_handshake of Open Logic.
 -- Wrappers:
 --   osh_base_cc_handshake            plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_cc_handshake_dtmr       ports with suffix _0/_1/_2, distributed TMR

@@ -10,10 +10,9 @@
 -- ft instances into per-channel saturating counters with sticky DED flags, event pulses and a
 -- RAM-style read port with per-channel read-and-clear.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_ecc_monitor.md
+-- Documentation: doc/ft/osh_ft_ecc_monitor.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ecc_monitor.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ecc_monitor of Open Logic.
 -- Wrappers:
 --   osh_ft_ecc_monitor               plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_ecc_monitor_dtmr          ports with suffix _0/_1/_2, distributed TMR

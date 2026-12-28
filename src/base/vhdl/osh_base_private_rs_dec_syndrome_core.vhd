@@ -11,7 +11,7 @@
 -- Syndromes S_i = r(beta^(j0+i)) of the I codewords of a block by Horner's rule, in two chains: one
 -- receives a block while the key equation solver takes the other codeword by codeword.
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_private_rs_dec_syndrome.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_private_rs_dec_syndrome of Open Logic.
 
 ---------------------------------------------------------------------------------------------------
 -- Libraries

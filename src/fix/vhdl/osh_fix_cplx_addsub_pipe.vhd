@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements complex addtion/subtraction.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_cplx_addsub.md
+-- Documentation: doc/fix/osh_fix_cplx_addsub.md
 --
--- Pipeline without protection, derived from olo_fix_cplx_addsub.
+-- Pipeline without protection, derived from olo_fix_cplx_addsub of Open Logic.
 -- osh_fix_cplx_addsub_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

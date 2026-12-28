@@ -9,7 +9,7 @@
 ---------------------------------------------------------------------------------------------------
 -- Private entity of osh_base_pl_stage.
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_private_pl_stage_single.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_private_pl_stage_single of Open Logic.
 
 ---------------------------------------------------------------------------------------------------
 -- Libraries

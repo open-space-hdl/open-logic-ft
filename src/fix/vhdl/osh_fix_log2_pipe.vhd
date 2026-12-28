@@ -11,10 +11,9 @@
 -- The entity implements the normalization only. The approximation itself is done by
 -- osh_fix_private_lin_approx_log2, which covers the range [1, 2).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_log2.md
+-- Documentation: doc/fix/osh_fix_log2.md
 --
--- Pipeline without protection, derived from olo_fix_log2.
+-- Pipeline without protection, derived from olo_fix_log2 of Open Logic.
 -- osh_fix_log2_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

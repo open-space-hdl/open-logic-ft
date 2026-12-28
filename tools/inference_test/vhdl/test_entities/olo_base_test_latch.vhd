@@ -11,7 +11,7 @@
 -- the input has priority.
 --
 -- Documentation:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_arb_prio.md
+-- https://github.com/open-logic/open-logic/blob/main/doc/base/osh_base_arb_prio.md
 --
 -- Note: The link points to the documentation of the latest release. If you
 --       use an older version, the documentation might not match the code.

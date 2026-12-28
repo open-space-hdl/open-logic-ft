@@ -9,10 +9,9 @@
 -- Commanded reset with an AXI4-Lite register interface: a full-word write of a 32-bit key drives
 -- a registered reset pulse of a fixed number of clock cycles on RstOut (32-bit data width).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_reset_ctrl_axi.md
+-- Documentation: doc/ft/osh_ft_reset_ctrl_axi.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_reset_ctrl_axi.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_reset_ctrl_axi of Open Logic.
 -- Wrappers:
 --   osh_ft_reset_ctrl_axi            plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_reset_ctrl_axi_dtmr       ports with suffix _0/_1/_2, distributed TMR

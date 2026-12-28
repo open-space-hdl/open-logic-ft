@@ -12,10 +12,9 @@
 -- and decoded/corrected at the output. RstState_g additionally suppresses reading storage that
 -- was never written since reset (no spurious error flags during warm-up).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_delay_cfg.md
+-- Documentation: doc/ft/osh_ft_delay_cfg.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_delay_cfg.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_delay_cfg of Open Logic.
 -- Wrappers:
 --   osh_ft_delay_cfg                 plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_delay_cfg_dtmr            ports with suffix _0/_1/_2, distributed TMR

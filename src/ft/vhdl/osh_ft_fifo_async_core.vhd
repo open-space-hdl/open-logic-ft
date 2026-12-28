@@ -12,10 +12,9 @@
 -- and decoded/corrected on read. The entity is intentionally free of output pipelining (see
 -- documentation).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_fifo_async.md
+-- Documentation: doc/ft/osh_ft_fifo_async.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_fifo_async.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_fifo_async of Open Logic.
 -- Wrappers:
 --   osh_ft_fifo_async                plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_fifo_async_dtmr           ports with suffix _0/_1/_2, distributed TMR

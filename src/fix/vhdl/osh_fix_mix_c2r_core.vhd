@@ -8,10 +8,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a complex-to-real mixer.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_mix_c2r.md
+-- Documentation: doc/fix/osh_fix_mix_c2r.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_mix_c2r.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_mix_c2r of Open Logic.
 -- Wrappers:
 --   osh_fix_mix_c2r                  plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_mix_c2r_dtmr             ports with suffix _0/_1/_2, distributed TMR

@@ -12,10 +12,9 @@
 -- The entity implements the normalization only. The approximation itself is done by
 -- osh_fix_private_lin_approx_inv, which covers the range [1, 2).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_inv.md
+-- Documentation: doc/fix/osh_fix_inv.md
 --
--- Pipeline without protection, derived from olo_fix_inv.
+-- Pipeline without protection, derived from olo_fix_inv of Open Logic.
 -- osh_fix_inv_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

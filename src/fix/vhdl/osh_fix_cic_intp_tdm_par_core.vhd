@@ -10,10 +10,9 @@
 -- This entity implements a CIC interpolator for one or multiple channels. The input is received
 -- time-division multiplexed (TDM), the output is produced with all channels in parallel.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_cic_intp_tdm_par.md
+-- Documentation: doc/fix/osh_fix_cic_intp_tdm_par.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_cic_intp_tdm_par.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_cic_intp_tdm_par of Open Logic.
 -- Wrappers:
 --   osh_fix_cic_intp_tdm_par         plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_cic_intp_tdm_par_dtmr    ports with suffix _0/_1/_2, distributed TMR

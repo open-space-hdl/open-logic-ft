@@ -4,17 +4,17 @@ files:
     - "../../../src/ft/**/*.vhd"
 
 exclude_entities:
-  - "osh_*" # See osh_config.py
-  - "olo_private_*"
-  - "olo_base_*"
-  - "olo_ft_private_*" # Private entities
+  - "osh_*_core" # Used inside of other modules
+  - "osh_*_dtmr" # See tmr_config.py
+  - "osh_*_private_*" # Private entities
+  - "osh_base_*"
 
 entities:
 
   # ============================================================
-  # olo_ft_ecc_encode
+  # osh_ft_ecc_encode
   # ============================================================
-  - entity_name: "olo_ft_ecc_encode"
+  - entity_name: "osh_ft_ecc_encode"
     configurations:
       - name: "w64-pipe1"
         generics: { Width_g: 64, Pipeline_g: 1 }
@@ -22,9 +22,9 @@ entities:
         out_reduce: { Out_Codeword: 72 }
 
   # ============================================================
-  # olo_ft_ecc_decode
+  # osh_ft_ecc_decode
   # ============================================================
-  - entity_name: "olo_ft_ecc_decode"
+  - entity_name: "osh_ft_ecc_decode"
     configurations:
       - name: "w64-pipe2"
         generics: { Width_g: 64, Pipeline_g: 2 }
@@ -32,9 +32,9 @@ entities:
         out_reduce: { Out_Data: 64 }
 
   # ============================================================
-  # olo_ft_ram_sp
+  # osh_ft_ram_sp
   # ============================================================
-  - entity_name: "olo_ft_ram_sp"
+  - entity_name: "osh_ft_ram_sp"
     fixed_generics:
       Depth_g: 256
     configurations:
@@ -44,15 +44,15 @@ entities:
         out_reduce: { RdData: 64 }
 
   # ============================================================
-  # olo_ft_ram_sp_scrub
+  # osh_ft_ram_sp_scrub
   # ============================================================
-  - entity_name: "olo_ft_ram_sp_scrub"
+  - entity_name: "osh_ft_ram_sp_scrub"
     fixed_generics:
       Depth_g: 256
     configurations:
       # Pacer ON: this representative config also exercises the strobe_gen + strobe_div cascade and
       # the g_paced generate in synthesis (ScrubClkHz_g/ScrubPeriod_g give a ~1 s period at 100 MHz).
-      # olo_ft_ram_sdp_scrub keeps the pacer off, so CI synthesizes both pacer states across the two
+      # osh_ft_ram_sdp_scrub keeps the pacer off, so CI synthesizes both pacer states across the two
       # scrub wrappers while staying at one config per entity.
       - name: "w64-ecc2-lat1-paced"
         generics: { Width_g: 64, EccPipeline_g: 2, RamRdLatency_g: 1, ScrubClkHz_g: 100000000.0, ScrubPeriod_g: 1.0 }
@@ -60,9 +60,9 @@ entities:
         out_reduce: { RdData: 64 }
 
   # ============================================================
-  # olo_ft_ram_sdp
+  # osh_ft_ram_sdp
   # ============================================================
-  - entity_name: "olo_ft_ram_sdp"
+  - entity_name: "osh_ft_ram_sdp"
     fixed_generics:
       Depth_g: 256
     configurations:
@@ -72,9 +72,9 @@ entities:
         out_reduce: { Rd_Data: 32 }
 
   # ============================================================
-  # olo_ft_ram_sdp_scrub
+  # osh_ft_ram_sdp_scrub
   # ============================================================
-  - entity_name: "olo_ft_ram_sdp_scrub"
+  - entity_name: "osh_ft_ram_sdp_scrub"
     fixed_generics:
       Depth_g: 256
     configurations:
@@ -85,9 +85,9 @@ entities:
         out_reduce: { Rd_Data: 32 }
 
   # ============================================================
-  # olo_ft_ram_tdp
+  # osh_ft_ram_tdp
   # ============================================================
-  - entity_name: "olo_ft_ram_tdp"
+  - entity_name: "osh_ft_ram_tdp"
     fixed_generics:
       Depth_g: 256
       RamBehavior_g: '"WBR"'
@@ -100,9 +100,9 @@ entities:
       cologne: "TDP not supported on Cologne Chip FPGAs"
 
   # ============================================================
-  # olo_ft_fifo_sync
+  # osh_ft_fifo_sync
   # ============================================================
-  - entity_name: "olo_ft_fifo_sync"
+  - entity_name: "osh_ft_fifo_sync"
     fixed_generics:
       Depth_g: 256
     configurations:
@@ -112,9 +112,9 @@ entities:
         out_reduce: { Out_Data: 32 }
 
   # ============================================================
-  # olo_ft_fifo_async
+  # osh_ft_fifo_async
   # ============================================================
-  - entity_name: "olo_ft_fifo_async"
+  - entity_name: "osh_ft_fifo_async"
     fixed_generics:
       Depth_g: 256
     configurations:
@@ -122,15 +122,15 @@ entities:
         generics: { Width_g: 32 }
         in_reduce: { In_Data: 32, In_ErrInj_BitFlip: 39 }
         out_reduce: { Out_Data: 32 }
-      - name: "w32-synctmr"
-        generics: { Width_g: 32, SyncTmr_g: true }
+      - name: "w32-localtmr"
+        generics: { Width_g: 32, Tmr_g: '"LOCAL"' }
         in_reduce: { In_Data: 32, In_ErrInj_BitFlip: 39 }
         out_reduce: { Out_Data: 32 }
 
   # ============================================================
-  # olo_ft_fifo_packet
+  # osh_ft_fifo_packet
   # ============================================================
-  - entity_name: "olo_ft_fifo_packet"
+  - entity_name: "osh_ft_fifo_packet"
     fixed_generics:
       Depth_g: 256
     configurations:
@@ -142,9 +142,9 @@ entities:
         out_reduce: { Out_Data: 32 }
 
   # ============================================================
-  # olo_ft_axi_master_simple
+  # osh_ft_axi_master_simple
   # ============================================================
-  - entity_name: "olo_ft_axi_master_simple"
+  - entity_name: "osh_ft_axi_master_simple"
     configurations:
       - name: "addr32-data32"
         generics: { AxiAddrWidth_g: 32, AxiDataWidth_g: 32, AxiMaxBeats_g: 16 }
@@ -164,9 +164,9 @@ entities:
           M_Axi_WData: 32
 
   # ============================================================
-  # olo_ft_axi_master_full
+  # osh_ft_axi_master_full
   # ============================================================
-  - entity_name: "olo_ft_axi_master_full"
+  - entity_name: "osh_ft_axi_master_full"
     configurations:
       - name: "addr32-data32"
         generics: { AxiAddrWidth_g: 32, AxiDataWidth_g: 32, UserDataWidth_g: 16, UserTransactionSizeBits_g: 24, AxiMaxBeats_g: 16 }
@@ -186,9 +186,9 @@ entities:
           M_Axi_WData: 32
 
   # ============================================================
-  # olo_ft_delay
+  # osh_ft_delay
   # ============================================================
-  - entity_name: "olo_ft_delay"
+  - entity_name: "osh_ft_delay"
     configurations:
       # BRAM-backed delay with the registered decode output
       - name: "w32-d256-ecc1"
@@ -197,9 +197,9 @@ entities:
         out_reduce: { Out_Data: 32 }
 
   # ============================================================
-  # olo_ft_delay_cfg
+  # osh_ft_delay_cfg
   # ============================================================
-  - entity_name: "olo_ft_delay_cfg"
+  - entity_name: "osh_ft_delay_cfg"
     configurations:
       - name: "w32-max256-ecc1"
         generics: { Width_g: 32, MaxDelay_g: 256, EccPipeline_g: 1 }
@@ -207,17 +207,17 @@ entities:
         out_reduce: { Out_Data: 32 }
 
   # ============================================================
-  # olo_ft_ecc_monitor
+  # osh_ft_ecc_monitor
   # ============================================================
-  - entity_name: "olo_ft_ecc_monitor"
+  - entity_name: "osh_ft_ecc_monitor"
     configurations:
       - name: "ch8-w16"
         generics: { Channels_g: 8, CounterWidth_g: 16 }
 
   # ============================================================
-  # olo_ft_ecc_monitor_axi
+  # osh_ft_ecc_monitor_axi
   # ============================================================
-  - entity_name: "olo_ft_ecc_monitor_axi"
+  - entity_name: "osh_ft_ecc_monitor_axi"
     configurations:
       - name: "ch8-w16-addr12"
         generics: { Channels_g: 8, CounterWidth_g: 16, AxiAddrWidth_g: 12 }
@@ -229,9 +229,9 @@ entities:
           S_AxiLite_RData: 32
 
   # ============================================================
-  # olo_ft_reset_ctrl_axi
+  # osh_ft_reset_ctrl_axi
   # ============================================================
-  - entity_name: "olo_ft_reset_ctrl_axi"
+  - entity_name: "osh_ft_reset_ctrl_axi"
     configurations:
       - name: "pulse16-addr12"
         generics: { RstPulseCycles_g: 16, AxiAddrWidth_g: 12 }

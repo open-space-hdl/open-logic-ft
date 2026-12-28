@@ -7,7 +7,7 @@
 -- Description
 ---------------------------------------------------------------------------------------------------
 -- This entity implements the memory (ROM or RAM) of osh_fix_coef_storage including the pipeline registers
--- of the read data. It is derived from olo_fix_coef_storage and does not contain any TMR.
+-- of the read data. It is derived from olo_fix_coef_storage of Open Logic and does not contain any TMR.
 --
 -- This entity is private to osh_fix_coef_storage_core and not meant to be instantiated by users.
 

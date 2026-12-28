@@ -12,10 +12,9 @@
 -- Double stage synchronizers are implemeted for each bit, including then
 -- required attributes for correct synthesis
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_cc_bits.md
+-- Documentation: doc/base/osh_base_cc_bits.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_bits.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_cc_bits of Open Logic.
 -- Wrappers:
 --   osh_base_cc_bits                 plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_cc_bits_dtmr            ports with suffix _0/_1/_2, distributed TMR

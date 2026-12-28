@@ -16,10 +16,9 @@
 -- the Flush interface must be used to zero the delay lines. After power-up the RAMs are zero
 -- initialized, hence flushing is only required after resets that happen during operation.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_fir_dec_semi_chtdm.md
+-- Documentation: doc/fix/osh_fix_fir_dec_semi_chtdm.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_fir_dec_semi_chtdm.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_fix_fir_dec_semi_chtdm of Open Logic.
 -- Wrappers:
 --   osh_fix_fir_dec_semi_chtdm       plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_fix_fir_dec_semi_chtdm_dtmr  ports with suffix _0/_1/_2, distributed TMR

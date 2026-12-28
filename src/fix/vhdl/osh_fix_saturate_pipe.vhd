@@ -9,10 +9,9 @@
 -- This entity implements the cl_fix_saturate function as entity. Includes pipeline stages
 -- and allows usage from Verilog.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/fix/olo_fix_saturate.md
+-- Documentation: doc/fix/osh_fix_saturate.md
 --
--- Pipeline without protection, derived from olo_fix_saturate.
+-- Pipeline without protection, derived from olo_fix_saturate of Open Logic.
 -- osh_fix_saturate_core contains one pipeline per copy of the registers and votes the outputs.
 
 ---------------------------------------------------------------------------------------------------

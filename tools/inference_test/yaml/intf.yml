@@ -3,11 +3,12 @@ files:
     - "../../../src/intf/**/*.vhd"  # Glob expressions for files to parse
 
 exclude_entities:
-  - "osh_*" # See osh_config.py
+  - "osh_*_core" # Used inside of other modules
+  - "osh_*_dtmr" # See tmr_config.py
 
 entities:
-  # olo_intf_can
-  - entity_name: "olo_intf_can"
+  # osh_intf_can
+  - entity_name: "osh_intf_can"
     configurations:
       - name: "Default"
         in_reduce:
@@ -16,20 +17,20 @@ entities:
         out_reduce:
           Rx_Id: 29
           Rx_Data: 64
-  # olo_intf_clk_meas
-  - entity_name: "olo_intf_clk_meas"
+  # osh_intf_clk_meas
+  - entity_name: "osh_intf_clk_meas"
     configurations:
       - name: "clk100M"
         generics:
           ClkFrequency_g: 100.0e6
-  # olo_intf_debounce
-  - entity_name: "olo_intf_debounce"
+  # osh_intf_debounce
+  - entity_name: "osh_intf_debounce"
     configurations:
       - name: "clk100M"
         generics:
           ClkFrequency_g: 100.0e6
-  # olo_intf_i2c_master
-  - entity_name: "olo_intf_i2c_master"
+  # osh_intf_i2c_master
+  - entity_name: "osh_intf_i2c_master"
     configurations:
       - name: "clk100M"
         generics:
@@ -38,29 +39,29 @@ entities:
         omitted_ports:
           - I2c_Scl
           - I2c_Sda
-  # olo_intf_spi_master
-  - entity_name: "olo_intf_spi_master"
+  # osh_intf_spi_master
+  - entity_name: "osh_intf_spi_master"
     configurations:
       - name: "clk100M"
         generics:
           ClkFreq_g: 100.0e6
-  # olo_intf_spi_slave
-  - entity_name: "olo_intf_spi_slave"
+  # osh_intf_spi_slave
+  - entity_name: "osh_intf_spi_slave"
     configurations:
       - name: "ext_tristate"
         generics:
           InternalTriState_g: false
         omitted_ports:
           - Spi_Miso
-  # olo_intf_sync
-  - entity_name: "olo_intf_sync"
+  # osh_intf_sync
+  - entity_name: "osh_intf_sync"
     configurations:
       - name: "Default"
-      - name: "SyncTmr"
+      - name: "LocalTmr"
         generics:
-          SyncTmr_g: true
-  # olo_intf_uart
-  - entity_name: "olo_intf_uart"
+          Tmr_g: '"LOCAL"'
+  # osh_intf_uart
+  - entity_name: "osh_intf_uart"
     configurations:
       - name: "clk100M"
         generics:

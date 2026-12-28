@@ -11,10 +11,9 @@
 -- so user accesses are never stalled; user data is always authoritative (a user write to the
 -- address currently being scrubbed aborts the scrub operation in flight).
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/ft/olo_ft_ram_sp_scrub.md
+-- Documentation: doc/ft/osh_ft_ram_sp_scrub.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ram_sp_scrub.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_ft_ram_sp_scrub of Open Logic.
 -- Wrappers:
 --   osh_ft_ram_sp_scrub              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_ft_ram_sp_scrub_dtmr         ports with suffix _0/_1/_2, distributed TMR

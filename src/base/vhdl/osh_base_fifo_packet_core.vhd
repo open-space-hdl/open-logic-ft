@@ -13,10 +13,9 @@
 --- The FIFO assumes that all packets fit into the FIFO. Cut-through operation
 --- as required to handle packets bigger than the FIFO is not iplemented.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_fifo_packet.md
+-- Documentation: doc/base/osh_base_fifo_packet.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_base_fifo_packet.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_base_fifo_packet of Open Logic.
 -- Wrappers:
 --   osh_base_fifo_packet             plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_base_fifo_packet_dtmr        ports with suffix _0/_1/_2, distributed TMR

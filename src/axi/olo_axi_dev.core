@@ -6,12 +6,6 @@ description : "local files (release plus WIP); AXI related modules see https://g
 filesets:
   rtl:
     files:
-      - "vhdl/olo_axi_lite_decoder.vhd"
-      - "vhdl/olo_axi_lite_slave.vhd"
-      - "vhdl/olo_axi_master_full.vhd"
-      - "vhdl/olo_axi_master_simple.vhd"
-      - "vhdl/olo_axi_pkg_protocol.vhd"
-      - "vhdl/olo_axi_pl_stage.vhd"
       - "vhdl/osh_axi_lite_decoder.vhd"
       - "vhdl/osh_axi_lite_decoder_core.vhd"
       - "vhdl/osh_axi_lite_decoder_dtmr.vhd"

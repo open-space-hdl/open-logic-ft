@@ -9,10 +9,9 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements multiple pipeline stages for an axi4 interface.
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/axi/olo_axi_pl_stage.md
+-- Documentation: doc/axi/osh_axi_pl_stage.md
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_pl_stage.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_axi_pl_stage of Open Logic.
 -- Wrappers:
 --   osh_axi_pl_stage                 plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_axi_pl_stage_dtmr            ports with suffix _0/_1/_2, distributed TMR

@@ -10,14 +10,13 @@
 ---------------------------------------------------------------------------------------------------
 -- This entity implements a simple I2C-master (multi master capable)
 --
--- Documentation of the original module:
--- https://github.com/open-logic/open-logic/blob/main/doc/intf/olo_intf_i2c_master.md
+-- Documentation: doc/intf/osh_intf_i2c_master.md
 
 ---------------------------------------------------------------------------------------------------
 -- Package for Interface Simplification
 ---------------------------------------------------------------------------------------------------
 --
--- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_i2c_master.
+-- Core with selectable TMR and array ports (one element per copy), derived from olo_intf_i2c_master of Open Logic.
 -- Wrappers:
 --   osh_intf_i2c_master              plain ports, Tmr_g = "NONE" or "LOCAL"
 --   osh_intf_i2c_master_dtmr         ports with suffix _0/_1/_2, distributed TMR
