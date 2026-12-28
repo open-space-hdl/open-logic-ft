@@ -16,8 +16,8 @@ import re
 # ---------------------------------------------------------------------------------------------------
 # Reset style and local TMR (generics AsyncReset_g, ResetAll_g and Tmr_g): every option alone and TMR with the
 # asynchronous reset. Added to a representative configuration of each test bench of an entity with these generics.
-RESET_TMR_OPTIONS = [{'AsyncReset_g': True}, {'ResetAll_g': True}, {'Tmr_g': True},
-                     {'Tmr_g': True, 'AsyncReset_g': True}]
+RESET_TMR_OPTIONS = [{'AsyncReset_g': True}, {'ResetAll_g': True}, {'Tmr_g': 'LOCAL'},
+                     {'Tmr_g': 'LOCAL', 'AsyncReset_g': True}]
 
 def reset_tmr_configs(tb, base : dict = None):
     """
@@ -30,8 +30,8 @@ def reset_tmr_configs(tb, base : dict = None):
 
 def seu_configs(olo_tb, tb_name : str, base : dict = None):
     """
-    Add both reset styles to an upset test bench of the local TMR (Tmr_g). The upset test benches force signals
-    through VHDL-2008 external names and are skipped for GHDL with the LLVM backend (see run.py).
+    Add both reset styles to an upset test bench. The upset test benches instantiate the cores with distributed TMR and
+    reset the registers of single copies through the reset input of these copies.
     :param olo_tb: Testbench library
     :param tb_name: Name of the upset test bench
     :param base: Further generics of both configurations

@@ -14,9 +14,9 @@ library work;
     use work.olo_test_pkg_axi.all;
 
 library olo;
-    use olo.olo_base_pkg_math.all;
-    use olo.olo_base_pkg_logic.all;
-    use olo.olo_axi_pkg_protocol.all;
+    use olo.osh_base_pkg_math.all;
+    use olo.osh_base_pkg_logic.all;
+    use olo.osh_axi_pkg_protocol.all;
 
 library vunit_lib;
     context vunit_lib.vunit_context;
@@ -408,9 +408,9 @@ library work;
     use work.olo_test_pkg_axi.all;
 
 library olo;
-    use olo.olo_base_pkg_math.all;
-    use olo.olo_base_pkg_logic.all;
-    use olo.olo_axi_pkg_protocol.all;
+    use olo.osh_base_pkg_math.all;
+    use olo.osh_base_pkg_logic.all;
+    use olo.osh_axi_pkg_protocol.all;
 
 entity olo_test_axi_master_vc is
     generic (
@@ -879,7 +879,7 @@ library work;
     use work.olo_test_pkg_axi.all;
 
 library olo;
-    use olo.olo_base_pkg_math.all;
+    use olo.osh_base_pkg_math.all;
 
 entity olo_test_axi_lite_master_vc is
     generic (

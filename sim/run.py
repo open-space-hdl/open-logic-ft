@@ -10,9 +10,9 @@ import logging
 
 # Import open-logic test configurations
 # .. they are in separate files to keep the size of run.py in range
-from test_configs import olo_axi, olo_intf, olo_fix, olo_base, olo_ft
+from test_configs import osh_axi, osh_intf, osh_fix, osh_base, osh_ft
 from codegen import generate as codegen_generate
-import osh_adapters
+import tmr_adapters
 
 ########################################################################################################################
 # Code Generators
@@ -78,10 +78,10 @@ cli.parser.add_argument(
     help="Generate compile order list and exit",
 )
 cli.parser.add_argument(
-    "--osh",
-    choices=osh_adapters.MODES,
-    default=None,
-    help="Run the testbenches of the olo entities on the osh modules, with this TMR mode",
+    "--tmr",
+    choices=tmr_adapters.MODES,
+    default="NONE",
+    help="TMR mode of the modules under test (default: NONE), see tmr_adapters.py",
 )
 
 args = cli.parse_args()
@@ -120,7 +120,7 @@ if args.coverage and simulator not in ['modelsim', 'nvc']:
 # Suppress VUnit "matches testbench name regex but has no runner_cfg" warnings for plain VHDL (non-VUnit)
 # testbenches that are executed through a VUnit wrapper testbench.
 WRAPPED_PLAIN_TBS = [
-    'olo_fix_lin_approx_tanh_plain_tb',  # wrapped by olo_fix_lin_approx_plain_tb
+    'osh_fix_lin_approx_tanh_plain_tb',  # wrapped by osh_fix_lin_approx_plain_tb
 ]
 
 class _WrappedPlainTbFilter(logging.Filter):
@@ -142,8 +142,9 @@ olo_tb = vu.add_library('olo_tb')
 
 # Add all source VHDL files
 files = glob('../src/**/*.vhd', recursive=True)
-if args.osh:
-    files = osh_adapters.replace_sources(files, args.osh, f'vunit_out/osh_{args.osh.lower()}')
+# The compile order lists the sources only, without the adapters
+if not args.compile_list:
+    files = tmr_adapters.replace_sources(files, args.tmr, f'vunit_out/tmr_{args.tmr.lower()}')
 files += glob('../3rdParty/en_cl_fix/hdl/*.vhd', recursive=True)
 olo.add_source_files(files)
 
@@ -153,14 +154,14 @@ olo_tb.add_source_files(files)
 
 # Add all tb VHDL files
 files = glob('../test/**/*.vhd', recursive=True)
-# The SEU testbenches force registers inside the DUT through VHDL-2008 external names, which GHDL with the LLVM
+# Some SEU testbenches force registers inside the DUT through VHDL-2008 external names, which GHDL with the LLVM
 # backend does not support. They are skipped for this backend.
 if os.environ.get('VUNIT_SIMULATOR') == 'ghdl':
     from vunit.sim_if.ghdl import GHDLInterface
     if GHDLInterface.determine_backend(GHDLInterface.find_prefix()) == 'llvm':
-        files = [f for f in files if not f.endswith('_seu_tb.vhd')]
-# They also depend on the internal structure of the olo entities, which the osh modules do not have.
-if args.osh:
+        files = [f for f in files if not (f.endswith('_seu_tb.vhd') and '<<' in open(f, encoding='utf-8').read())]
+# The SEU testbenches instantiate the cores with TMR, so they do not depend on the mode of the run.
+if args.tmr != 'NONE':
     files = [f for f in files if not f.endswith('_seu_tb.vhd')]
 olo_tb.add_source_files(files)
 
@@ -176,23 +177,15 @@ vu.add_compile_option('nvc.a_flags', ['--relaxed'])
 olo_tb.set_sim_option('nvc.heap_size', '5000M')
 
 # Load all TB configs. For the exact configurations, see the test_configs folder.
-for area in [olo_base, olo_axi, olo_intf, olo_fix, olo_ft]:
+for area in [osh_base, osh_axi, osh_intf, osh_fix, osh_ft]:
     area.add_configs(olo_tb)
 
-# The osh modules have one TMR mode for the whole run. The testbenches with the generic Tmr_g need to know it, because the
-# entities they test reset every register with TMR.
-if args.osh:
+# With --tmr, the whole run has one TMR mode. The testbenches with the generic Tmr_g need to know it, because some modules
+# reset every register with TMR.
+if args.tmr != 'NONE':
     for f in files:
         if f.endswith('_tb.vhd') and re.search(r'(?m)^\s*Tmr_g\s*:', open(f, encoding='utf-8').read()):
-            olo_tb.test_bench(os.path.basename(f)[:-len('.vhd')]).set_generic('Tmr_g', args.osh != 'NONE')
-
-# Some testbenches refer to this package without a use clause. The olo entities they test bring it in, but the osh modules
-# use a package of their own.
-if args.osh:
-    package = olo.get_source_file('*olo_fix_lin_approx_calc.vhd')
-    for f in files:
-        if 'olo.olo_fix_lin_approx_pkg.' in open(f, encoding='utf-8').read():
-            olo_tb.get_source_file(f).add_dependency_on(package)
+            olo_tb.test_bench(os.path.basename(f)[:-len('.vhd')]).set_generic('Tmr_g', args.tmr)
 
 ########################################################################################################################
 # Execution
@@ -229,7 +222,7 @@ except ValueError as e:
 vu.set_sim_option("disable_ieee_warnings", True)
 # Configurations with the IEEE warnings enabled (GHDL only): added after the suppression above, which sets its options
 # in the configurations that exist at this point
-olo_axi.add_ieee_configs(olo_tb)
+osh_axi.add_ieee_configs(olo_tb)
 # Disable optimization - it's faster for Open Logic to run without
 vu.set_sim_option("modelsim.vopt_flags", ["-O0"])
 # Would be better than above option but does not work on AWS. Enable later if it works on AWS.

@@ -50,13 +50,13 @@ jobs:
           area: ${{ matrix.area }}
           coverage: ${{ matrix.simulator == 'nvc' }}
 
-  simulation-osh:
-    name: simulation-osh-${{ matrix.osh }}-${{ matrix.area }}
+  simulation-tmr:
+    name: simulation-tmr-${{ matrix.tmr }}-${{ matrix.area }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        osh: [NONE, LOCAL, DISTRIBUTED, SINGLE_RAM]
+        tmr: [LOCAL, DISTRIBUTED, SINGLE_RAM]
         area: [base, axi, intf, fix, ft]
     steps:
       #General Setup
@@ -79,7 +79,7 @@ jobs:
           os: ${{ runner.os }}
           simulator: nvc
           area: ${{ matrix.area }}
-          osh: ${{ matrix.osh }}
+          tmr: ${{ matrix.tmr }}
 
   linting:
     runs-on: ubuntu-24.04
@@ -101,7 +101,7 @@ jobs:
           cd ./lint/script
           python3 -u script.py
       #Check generated files
-      - name: Check osh wrappers
+      - name: Check generated cores and wrappers
         shell: bash
         run: python3 tools/gen_wrappers.py --check
       #Upload Linting results
@@ -144,10 +144,10 @@ jobs:
         run: |
           cd ./tools/inference_test
           python3 -u ./InferenceTest.py --yml=./yaml/fix.yml --no-tables --check-coverage --dry-run
-      - name: osh
+      - name: tmr
         run: |
           cd ./tools/inference_test
-          python3 -u ./osh_config.py
-          python3 -u ./InferenceTest.py --yml=./yaml/osh.yml --no-tables --check-coverage --dry-run
+          python3 -u ./tmr_config.py
+          python3 -u ./InferenceTest.py --yml=./yaml/tmr.yml --no-tables --check-coverage --dry-run
       
       

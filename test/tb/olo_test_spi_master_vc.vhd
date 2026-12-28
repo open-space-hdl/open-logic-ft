@@ -13,8 +13,8 @@ library ieee;
     use ieee.math_real.all;
 
 library olo;
-    use olo.olo_base_pkg_math.all;
-    use olo.olo_base_pkg_logic.all;
+    use olo.osh_base_pkg_math.all;
+    use olo.osh_base_pkg_logic.all;
 
 library vunit_lib;
     context vunit_lib.vunit_context;
@@ -145,8 +145,8 @@ library work;
     use work.olo_test_activity_pkg.all;
 
 library olo;
-    use olo.olo_base_pkg_math.all;
-    use olo.olo_base_pkg_logic.all;
+    use olo.osh_base_pkg_math.all;
+    use olo.osh_base_pkg_logic.all;
 
 entity olo_test_spi_master_vc is
     generic (

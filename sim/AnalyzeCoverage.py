@@ -34,7 +34,7 @@ parser.add_argument(
 parser.add_argument(
     "--filter",
     default="*",
-    help="Only analyze entities whose name matches this wildcard pattern, e.g. 'olo_base_*' (default: all)."
+    help="Only analyze entities whose name matches this wildcard pattern, e.g. 'osh_base_*' (default: all)."
 )
 args = parser.parse_args()
 
@@ -156,8 +156,11 @@ for entity in entities:
     # SKip TBs
     if entity.name.endswith("_tb"):
         continue
-    # Skip non OLO entities
-    if not entity.name.startswith("olo_"):
+    # Skip the wrappers for distributed TMR, most testbenches only use them with run.py --tmr DISTRIBUTED
+    if entity.name.endswith("_dtmr"):
+        continue
+    # Skip other entities (e.g. 3rd party)
+    if not entity.name.startswith("osh_"):
         continue
     # Check coverage
     if entity.statements < args.min_coverage:

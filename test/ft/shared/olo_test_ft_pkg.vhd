@@ -26,8 +26,8 @@ library work;
     use work.olo_test_axis_slave_pkg.all;
 
 library olo;
-    use olo.olo_base_pkg_math.all;
-    use olo.olo_ft_pkg_ecc.all;
+    use olo.osh_base_pkg_math.all;
+    use olo.osh_ft_pkg_ecc.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Package Header

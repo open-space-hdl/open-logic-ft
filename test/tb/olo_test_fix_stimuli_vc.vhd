@@ -142,7 +142,7 @@ library work;
 
 library olo;
     use olo.en_cl_fix_pkg.all;
-    use olo.olo_fix_pkg.all;
+    use olo.osh_fix_pkg.all;
 
 entity olo_test_fix_stimuli_vc is
     generic (

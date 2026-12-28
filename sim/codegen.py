@@ -10,7 +10,7 @@ from olo_fix import olo_fix_pkg_writer
 from en_cl_fix_pkg import *
 
 #Import test specific code generators
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../test/fix/olo_fix_lin_approx")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../test/fix/osh_fix_lin_approx")))
 from lin_approx_codegen import generate as lin_approx_generate
 
 
@@ -40,7 +40,7 @@ def generate():
     pkg_writer.add_vector("VectorFloatAsString_c", float, [1.0, 2.0, 3.0], as_string=True)
     pkg_writer.add_vector("VectorFixFormatAsString_c", FixFormat, [FixFormat(1, 8, 8), FixFormat(1, 16, 16)], as_string=True)
 
-    pkg_writer.write_vhdl_pkg("pkg_writer_test_pkg", "../test/fix/olo_fix_pkg_writer", olo_library="olo")
+    pkg_writer.write_vhdl_pkg("pkg_writer_test_pkg", "../test/fix/osh_fix_pkg_writer", olo_library="olo")
 
     # Linear approximation (entities, testbenches and co-simulation files)
     lin_approx_generate()
