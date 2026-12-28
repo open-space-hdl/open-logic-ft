@@ -42,6 +42,16 @@ from [doc/EntityList.md](./doc/EntityList.md). It must also be integrated into t
 - Reuse existing entities from [doc/EntityList.md](./doc/EntityList.md) instead of writing custom RTL. In particular,
   never hand-write a synchronizer: use the `olo_base_cc_*` clock crossings or `olo_base_fifo_async`.
 
+## osh Modules (Selectable TMR)
+
+The `osh_*` modules are replacements of the `olo_*` entities in `base`, `axi`, `intf` and `ft` with selectable TMR. Read
+[doc/osh_modules.md](./doc/osh_modules.md) before changing them.
+
+- Change only the cores (`osh_*_core.vhd`), then regenerate the wrappers with `python3 tools/gen_wrappers.py`.
+- Test with `python3 run.py --osh NONE|LOCAL|DISTRIBUTED|SINGLE_RAM` (from `sim`). The testbenches are the ones of the
+  `olo_*` entities.
+- A change of an `olo_*` entity that has an _osh_ module is needed in the core as well.
+
 ## Fixed-Point Code (`olo_fix`)
 
 **All arithmetic in `olo_fix` components must be done through `olo_fix` entities or `en_cl_fix_pkg` functions -

@@ -27,6 +27,9 @@ triplication. With the defaults the implementation is unchanged.
 
 Entities that instantiate other entities of this list pass the generics on.
 
+The [osh modules](../osh_modules.md) offer local and distributed TMR for all entities of the areas _base_, _axi_, _intf_
+and _ft_.
+
 | Area | Entities                                                                                                     |
 | :--- | :----------------------------------------------------------------------------------------------------------- |
 | base | [olo_base_fifo_sync](./olo_base_fifo_sync.md), [olo_base_ram_sp](./olo_base_ram_sp.md), [olo_base_ram_sdp](./olo_base_ram_sdp.md), [olo_base_pl_stage](./olo_base_pl_stage.md), [olo_base_arb_prio](./olo_base_arb_prio.md), [olo_base_strobe_gen](./olo_base_strobe_gen.md), [olo_base_strobe_div](./olo_base_strobe_div.md), [olo_base_crc](./olo_base_crc.md) |

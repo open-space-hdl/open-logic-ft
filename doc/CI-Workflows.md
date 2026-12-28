@@ -45,7 +45,9 @@ This workflow does the following things:
 - HDL Simulations without coverage using free Simulators (NVC, GHDL)
   - No coverage check
   - One parallel job per simulator and area (`base`, `axi`, `intf`, `fix`, `ft`) to reduce the runtime
+- HDL Simulations of the [osh modules](./osh_modules.md) with NVC, one parallel job per TMR mode and area
 - HDL Linting (VSG)
+- Check if the generated wrappers of the _osh_ modules are up to date
 - Check if all entities are covered by the YAML files for _Synthesis Test_
   - But not actually running synthesis (synthesis requires an AWS runner)
 

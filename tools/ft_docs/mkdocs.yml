@@ -51,6 +51,7 @@ nav:
   - Comparison with Open Logic: comparison.md
   - Fault tolerance:
       - Principles: doc/ft/olo_ft_principles.md
+      - osh modules with selectable TMR: doc/osh_modules.md
       - doc/ft/*.md
   - Entity list: doc/EntityList.md
   - base:

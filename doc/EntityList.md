@@ -10,6 +10,7 @@ Note that components are split into categories.
 
 - [Entity List](#entity-list)
   - [Table of Contents](#table-of-contents)
+  - [osh Modules (Selectable TMR)](#osh-modules-selectable-tmr)
   - [base](#base)
     - [Packages (olo\_base\_pkg\_\<...\>)](#packages-olo_base_pkg_)
     - [Clock Crossings (_olo\_base\_cc_\<...\>\_)](#clock-crossings-olo_base_cc_)
@@ -44,6 +45,11 @@ Note that components are split into categories.
     - [Monitoring (olo\_ft\_ecc\_monitor\<...\>)](#monitoring-olo_ft_ecc_monitor)
     - [Reset Control (olo\_ft\_reset\_ctrl\<...\>)](#reset-control-olo_ft_reset_ctrl)
     - [Private Entities](#private-entities)
+
+## osh Modules (Selectable TMR)
+
+For every entity of the areas _base_, _axi_, _intf_ and _ft_ there is a module with the prefix _osh_ and selectable TMR
+(none, local or distributed), see [osh Modules](./osh_modules.md).
 
 ## base
 

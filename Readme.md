@@ -88,6 +88,8 @@ user-code.
 - [Entity List](./doc/EntityList.md)
   - Detailed list of all entities available
   - Includes links to the documentation of each entity
+- [osh Modules](./doc/osh_modules.md)
+  - Replacements of the _base_, _axi_, _intf_ and _ft_ entities with selectable TMR (none, local, distributed)
 - [Coding Conventions](./doc/Conventions.md)
   - Interesting for the ones to contribute
 - [How To...](./doc/HowTo.md)
