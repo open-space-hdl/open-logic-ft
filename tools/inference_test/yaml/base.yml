@@ -3,6 +3,7 @@ files:
     - "../../../src/base/**/*.vhd"  # Glob expressions for files to parse
 
 exclude_entities:
+  - "osh_*" # See osh_config.py
   - "olo_private_*" # Private entities
 
 entities:

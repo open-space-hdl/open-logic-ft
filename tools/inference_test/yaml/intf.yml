@@ -2,6 +2,9 @@ files:
   include:
     - "../../../src/intf/**/*.vhd"  # Glob expressions for files to parse
 
+exclude_entities:
+  - "osh_*" # See osh_config.py
+
 entities:
   # olo_intf_can
   - entity_name: "olo_intf_can"

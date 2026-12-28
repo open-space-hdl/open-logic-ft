@@ -5,12 +5,14 @@
 from vunit import VUnit, VUnitCLI
 from glob import glob
 import os
+import re
 import logging
 
 # Import open-logic test configurations
 # .. they are in separate files to keep the size of run.py in range
 from test_configs import olo_axi, olo_intf, olo_fix, olo_base, olo_ft
 from codegen import generate as codegen_generate
+import osh_adapters
 
 ########################################################################################################################
 # Code Generators
@@ -75,6 +77,12 @@ cli.parser.add_argument(
     default=False,
     help="Generate compile order list and exit",
 )
+cli.parser.add_argument(
+    "--osh",
+    choices=osh_adapters.MODES,
+    default=None,
+    help="Run the testbenches of the olo entities on the osh modules, with this TMR mode",
+)
 
 args = cli.parse_args()
 
@@ -134,6 +142,8 @@ olo_tb = vu.add_library('olo_tb')
 
 # Add all source VHDL files
 files = glob('../src/**/*.vhd', recursive=True)
+if args.osh:
+    files = osh_adapters.replace_sources(files, args.osh, f'vunit_out/osh_{args.osh.lower()}')
 files += glob('../3rdParty/en_cl_fix/hdl/*.vhd', recursive=True)
 olo.add_source_files(files)
 
@@ -149,6 +159,9 @@ if os.environ.get('VUNIT_SIMULATOR') == 'ghdl':
     from vunit.sim_if.ghdl import GHDLInterface
     if GHDLInterface.determine_backend(GHDLInterface.find_prefix()) == 'llvm':
         files = [f for f in files if not f.endswith('_seu_tb.vhd')]
+# They also depend on the internal structure of the olo entities, which the osh modules do not have.
+if args.osh:
+    files = [f for f in files if not f.endswith('_seu_tb.vhd')]
 olo_tb.add_source_files(files)
 
 # Obviously flags must be set after files are imported
@@ -165,6 +178,13 @@ olo_tb.set_sim_option('nvc.heap_size', '5000M')
 # Load all TB configs. For the exact configurations, see the test_configs folder.
 for area in [olo_base, olo_axi, olo_intf, olo_fix, olo_ft]:
     area.add_configs(olo_tb)
+
+# The osh modules have one TMR mode for the whole run. The testbenches with the generic Tmr_g need to know it, because the
+# entities they test reset every register with TMR.
+if args.osh:
+    for f in files:
+        if f.endswith('_tb.vhd') and re.search(r'(?m)^\s*Tmr_g\s*:', open(f, encoding='utf-8').read()):
+            olo_tb.test_bench(os.path.basename(f)[:-len('.vhd')]).set_generic('Tmr_g', args.osh != 'NONE')
 
 ########################################################################################################################
 # Execution

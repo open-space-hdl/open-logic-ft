@@ -2,6 +2,9 @@ files:
   include:
     - "../../../src/axi/**/*.vhd"  # Glob expressions for files to parse
 
+exclude_entities:
+  - "osh_*" # See osh_config.py
+
 entities:
   # olo_axi_lite_slave
   - entity_name: "olo_axi_lite_slave"

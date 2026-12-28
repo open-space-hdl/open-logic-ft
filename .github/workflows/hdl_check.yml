@@ -50,6 +50,37 @@ jobs:
           area: ${{ matrix.area }}
           coverage: ${{ matrix.simulator == 'nvc' }}
 
+  simulation-osh:
+    name: simulation-osh-${{ matrix.osh }}-${{ matrix.area }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        osh: [NONE, LOCAL, DISTRIBUTED, SINGLE_RAM]
+        area: [base, axi, intf, ft]
+    steps:
+      #General Setup
+      - name: Setup node
+        uses: actions/setup-node@v5
+      - name: Checkout repo
+        uses: actions/checkout@v5
+        with:
+          submodules: true
+      #Setup environment
+      - name: Setup environment
+        uses: ./.github/actions/setup-environment
+        with:
+          os: ${{ runner.os }}
+          nvc: true
+      #Run Simulation
+      - name: Run Simulation
+        uses: ./.github/actions/simulation
+        with:
+          os: ${{ runner.os }}
+          simulator: nvc
+          area: ${{ matrix.area }}
+          osh: ${{ matrix.osh }}
+
   linting:
     runs-on: ubuntu-24.04
     steps:
@@ -69,6 +100,10 @@ jobs:
         run: |
           cd ./lint/script
           python3 -u script.py
+      #Check generated files
+      - name: Check osh wrappers
+        shell: bash
+        run: python3 tools/gen_wrappers.py --check
       #Upload Linting results
       - name: Upload Linting results
         if: always()
@@ -109,5 +144,10 @@ jobs:
         run: |
           cd ./tools/inference_test
           python3 -u ./InferenceTest.py --yml=./yaml/fix.yml --no-tables --check-coverage --dry-run
+      - name: osh
+        run: |
+          cd ./tools/inference_test
+          python3 -u ./osh_config.py
+          python3 -u ./InferenceTest.py --yml=./yaml/osh.yml --no-tables --check-coverage --dry-run
       
       

@@ -4,6 +4,7 @@ files:
     - "../../../src/ft/**/*.vhd"
 
 exclude_entities:
+  - "osh_*" # See osh_config.py
   - "olo_private_*"
   - "olo_base_*"
   - "olo_ft_private_*" # Private entities
