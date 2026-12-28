@@ -47,6 +47,12 @@ namespace eval olo_import_sources {
 		set_property FILE_TYPE {VHDL 2008} [get_files -all *olo_$area\_*]
 	}
 
+	#Library and VHDL version of the osh modules (there are none in the fix area)
+	foreach area {base axi intf ft} {
+		set_property LIBRARY olo [get_files -all *osh_$area\_*]
+		set_property FILE_TYPE {VHDL 2008} [get_files -all *osh_$area\_*]
+	}
+
 	#Add 3rd party files
 	add_files $oloRoot/3rdParty/en_cl_fix/hdl
 	set_property LIBRARY olo [get_files -all *en_cl_fix\_*]
