@@ -8,10 +8,22 @@
 
 ### Entities
 
-All entities are named in the form _olo\_\<area\>\_\<function\>_ where _area_ is according to the definition in this
+All entities are named in the form _osh\_\<area\>\_\<function\>_ where _area_ is according to the definition in this
 [Readme.md](../Readme.md) and _function_ describes the functionality of the entity.
 
-Example: An asynchronous FIFO (_fifo_async_) in the _base_ area would be named _olo_base_fifo_async_.
+Example: An asynchronous FIFO (_fifo_async_) in the _base_ area would be named _osh_base_fifo_async_.
+
+Entities with registers exist in up to four variants, see [Selectable TMR](./Tmr.md#entities):
+
+| Suffix  | Content                                                                         | Written by          |
+| :------ | :------------------------------------------------------------------------------ | :------------------ |
+| (none)  | Wrapper with plain ports, no or local TMR                                       | _gen_wrappers.py_   |
+| `_dtmr` | Wrapper with distributed TMR, every port except the clocks once per copy        | _gen_wrappers.py_   |
+| `_core` | The function, ports are arrays with one element per copy                        | Hand (pipelines: _gen_wrappers.py_) |
+| `_pipe` | Arithmetic pipeline without TMR (area _fix_ only)                               | Hand                |
+
+Entities with the name _osh\_\<area\>\_private\_\<function\>_ are only used inside of other entities. They have no
+wrappers.
 
 The naming convention is important to avoid name-clashes when compiling many _Open Logic_ files into the same VHDL
 library (where also user-code may be compiled into).
@@ -203,8 +215,8 @@ Rules:
 
 The entities blocks can be used to convert between parallel channel handling and TDM:
 
-- [olo_base_wconv_xn2n](./base/olo_base_wconv_xn2n.md) - Parallel to TDM
-- [olo_base_wconv_n2xn](./base/olo_base_wconv_n2xn.md) - TMD to Parallel
+- [osh_base_wconv_xn2n](./base/osh_base_wconv_xn2n.md) - Parallel to TDM
+- [osh_base_wconv_n2xn](./base/osh_base_wconv_n2xn.md) - TMD to Parallel
 
 TDM signals can be difficult to debug because the channel mapping is hard to identify at runtime. It usually is a good
 idea to mark the last channel for each sample by _Last_ as shown in the figure below. This way, it is easily known which

@@ -6,7 +6,7 @@ library ieee;
     use ieee.numeric_std.all;
 
 library olo;
-    use olo.olo_base_pkg_array.all;
+    use olo.osh_base_pkg_array.all;
     use olo.en_cl_fix_pkg.all;
 
 ---------------------------------------------------------------------------------------------------

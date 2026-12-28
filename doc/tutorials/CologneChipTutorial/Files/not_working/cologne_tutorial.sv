@@ -20,7 +20,7 @@ module cologne_tutorial (
     );  
 
     // Debounce Switches
-    olo_intf_debounce #(
+    osh_intf_debounce #(
         .ClkFrequency_g(10.0e6),
         .DebounceTime_g(25.0e-3),
         .Width_g(4)
@@ -55,7 +55,7 @@ module cologne_tutorial (
     end
 
     // FIFO
-    olo_base_fifo_sync #(
+    osh_base_fifo_sync #(
         .Width_g(4),
         .Depth_g(4096)
     ) i_fifo (

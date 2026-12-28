@@ -14,10 +14,10 @@ comment banners and coding style. Additional references:
 
 - [Contributing.md](./Contributing.md) - contribution workflow, branch naming, PR rules.
 - [doc/HowTo.md](./doc/HowTo.md) - detailed instructions for all tooling described below.
-- [doc/fix/olo_fix_principles.md](./doc/fix/olo_fix_principles.md) - concepts behind the `olo_fix` area.
-- [doc/ft/olo_ft_principles.md](./doc/ft/olo_ft_principles.md) - concepts behind the `olo_ft` (fault-tolerance)
+- [doc/fix/osh_fix_principles.md](./doc/fix/osh_fix_principles.md) - concepts behind the `fix` area.
+- [doc/ft/osh_ft_principles.md](./doc/ft/osh_ft_principles.md) - concepts behind the `ft` (fault-tolerance)
   area (SECDED ECC, error injection, error status flags).
-- `.claude/skills/olo-fix-new-entity/` - step-by-step skill for adding a new `olo_fix` entity.
+- `.claude/skills/olo-fix-new-entity/` - step-by-step skill for adding a new entity in `fix`.
 - For Headers, NEVER add "all rights reserved" (it is in conflict with the license of this repository).
 - NEVER add "Co-Authorship" for AI tools in Commit Messages. The Author still is the human developer.
 - Whenever you suspect I instructed you wrong or you see a CLEARLY better approach, raise it immediately.
@@ -38,28 +38,29 @@ from [doc/EntityList.md](./doc/EntityList.md). It must also be integrated into t
 - Entities with non-trivial state use the two-process pattern: all registers in one `TwoProcess_r` record, signals
   `r` / `r_next`, a combinational process starting with `v := r;` and ending with `r_next <= v;`, and a sequential
   process doing `r <= r_next` plus the reset override. FSMs are a field of that record, not separate processes.
-  Mirror an existing entity such as `olo_base_fifo_packet`.
+  Every copy of the logic has its own combinational process, which starts with the voted registers instead of `r`.
+  Mirror an existing entity such as `osh_base_fifo_packet_core`.
 - Reuse existing entities from [doc/EntityList.md](./doc/EntityList.md) instead of writing custom RTL. In particular,
-  never hand-write a synchronizer: use the `olo_base_cc_*` clock crossings or `olo_base_fifo_async`.
+  never hand-write a synchronizer: use the `osh_base_cc_*` clock crossings or `osh_base_fifo_async`.
 
-## osh Modules (Selectable TMR)
+## Selectable TMR
 
-The `osh_*` modules are replacements of the `olo_*` entities with selectable TMR. Read
-[doc/osh_modules.md](./doc/osh_modules.md) before changing them.
+Every entity with registers has three TMR modes (none, local, distributed). Read [doc/Tmr.md](./doc/Tmr.md) before
+changing or adding an entity.
 
 - Change only the cores (`osh_*_core.vhd`), then regenerate the wrappers with `python3 tools/gen_wrappers.py`.
   Arithmetic pipelines in `fix` are the exception: change `osh_*_pipe.vhd`, the script generates the core as well.
-- Test with `python3 run.py --osh NONE|LOCAL|DISTRIBUTED|SINGLE_RAM` (from `sim`). The testbenches are the ones of the
-  `olo_*` entities.
-- A change of an `olo_*` entity that has an _osh_ module is needed in the core as well.
+- Test all modes: `python3 run.py --tmr NONE|LOCAL|DISTRIBUTED|SINGLE_RAM` (from `sim`, default `NONE`).
+- These names keep `olo` on purpose: the VHDL library, the Python packages (`olo_fix`, `olo_base_rs`) with their
+  models, the FuseSoC cores and the verification components (`test/tb`). Everything else has the prefix `osh`.
 
-## Fixed-Point Code (`olo_fix`)
+## Fixed-Point Code (Area `fix`)
 
-**All arithmetic in `olo_fix` components must be done through `olo_fix` entities or `en_cl_fix_pkg` functions -
+**All arithmetic in the area `fix` must be done through `osh_fix` entities or `en_cl_fix_pkg` functions -
 never with plain `ieee.numeric_std` `signed`/`unsigned` arithmetic.**
 
-- Prefer instantiating existing entities (`olo_fix_add`, `olo_fix_sub`, `olo_fix_mult`, `olo_fix_madd`,
-  `olo_fix_resize`, `olo_fix_round`, `olo_fix_saturate`, `olo_fix_limit`, ...) over writing custom RTL.
+- Prefer instantiating existing entities (`osh_fix_add`, `osh_fix_sub`, `osh_fix_mult`, `osh_fix_madd`,
+  `osh_fix_resize`, `osh_fix_round`, `osh_fix_saturate`, `osh_fix_limit`, ...) over writing custom RTL.
 - In VHDL-only code paths, `cl_fix_*` functions from `work.en_cl_fix_pkg` (`cl_fix_add`, `cl_fix_mult`,
   `cl_fix_resize`, `cl_fix_add_fmt`, `cl_fix_width`, ...) are the alternative. Both are fully supported.
 - Formats, rounding and saturation are passed as strings on generics (e.g. `"(1,8,23)"`, `"Trunc_s"`, `"Sat_s"`)
@@ -68,10 +69,10 @@ never with plain `ieee.numeric_std` `signed`/`unsigned` arithmetic.**
 - `numeric_std` conversions are acceptable only for non-arithmetic purposes, e.g. `fromUslv(Addr)` for table/RAM
   addressing.
 
-Rationale: doing the math in `olo_fix`/`en_cl_fix` keeps the VHDL bit-true against the Python model in
+Rationale: doing the math in `osh_fix`/`en_cl_fix` keeps the VHDL bit-true against the Python model in
 `src/fix/python/olo_fix`, and keeps rounding/saturation behaviour consistent across the library.
 
-Each `olo_fix` entity has a bit-true Python model in `src/fix/python/olo_fix/` with unit tests in
+Each `osh_fix` entity has a bit-true Python model in `src/fix/python/olo_fix/` with unit tests in
 `src/fix/python/tests/`, and a cosim script in `test/fix/<entity>/cosim.py`. Keep the VHDL and the Python model in
 sync; the testbenches compare against the model.
 
@@ -103,11 +104,11 @@ python3 run.py                 # all tests, GHDL (default)
 python3 run.py --nvc           # NVC
 python3 run.py --modelsim      # Modelsim/Questasim
 python3 run.py -p 16           # 16 threads, much faster
-python3 run.py "*olo_fix_sin*" # filter by test-name pattern
+python3 run.py "*osh_fix_sin*" # filter by test-name pattern
 python3 run.py <testcase> --gui  # open waveforms (GTKWave for GHDL/NVC)
 ```
 
-New testbenches must be registered in `sim/test_configs/olo_<area>.py`. Testbenches use VUnit and the VUnit
+New testbenches must be registered in `sim/test_configs/osh_<area>.py`. Testbenches use VUnit and the VUnit
 verification components (`vunit_lib.vc_context`) only; do not introduce other verification frameworks such as UVVM.
 
 Code coverage (Questasim only):
@@ -188,8 +189,9 @@ configuration; results are also written to `tools/inference_test/results/`.
 - **Synthesis config:** every entity in `src/<area>/vhdl` must be configured in
   `tools/inference_test/yaml/<area>.yml` (one representative configuration, use `in_reduce` / `out_reduce` for wide
   ports) or excluded. CI fails otherwise (`InferenceTest.py --check-coverage`). Do not add exact-name excludes; name
-  private entities so the existing wildcards cover them: `olo_private_*` for secondary entities inside another
-  entity's file, `olo_<area>_private_*` for standalone private files.
+  private entities so that the existing wildcards cover them: `osh_<area>_private_<name>`.
+- **TMR wrappers:** write the core (or the pipeline in `fix`), then run `python3 tools/gen_wrappers.py`. CI fails if a
+  generated file is out of date (`--check`).
 - **Compile order:** regenerate `compile_order.txt` with `python3 run.py --compile_list` (from `sim`). Never edit it
   by hand.
 - **FuseSoC:** regenerate `src/<area>/olo_<area>_dev.core` with
@@ -203,7 +205,7 @@ A new **area** additionally has to be registered in:
 | File | What to add |
 | ---- | ----------- |
 | `tools/fusesoc/UpdateCoreFiles.py` | `DESCRIPTIONS` and `DEPENDENCIES` entries |
-| `sim/run.py` | import and area loop for `sim/test_configs/olo_<area>.py` |
+| `sim/run.py` | import and area loop for `sim/test_configs/osh_<area>.py` |
 | `tools/<tool>/import_sources.tcl` | area list of each vendor tool |
 | `.github/workflows/hdl_check.yml`, `.github/workflows/synthesis.yml` | inference-test step for `<area>.yml` |
 | `tools/inference_test/yaml/<area>.yml` | new file with `files` and `exclude_entities` (private wildcards) |
@@ -211,7 +213,7 @@ A new **area** additionally has to be registered in:
 
 ## Before Declaring a Task Complete
 
-1. Simulations pass (`sim/run.py`).
+1. Simulations pass in all TMR modes (`sim/run.py --tmr ...`).
 2. VSG lint clean for production code and testbenches.
 3. Python unit tests pass with 100% statement coverage (for `olo_fix` changes).
 4. Documentation added/updated and linked from [doc/EntityList.md](./doc/EntityList.md).

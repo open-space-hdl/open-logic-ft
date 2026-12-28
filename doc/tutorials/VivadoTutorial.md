@@ -141,7 +141,7 @@ The timing report shows two things:
 - Output delays are missing. This makes sense because we let a FIFO drive outputs directly and no output delay was
   constrained. For LEDs this is tolerable but in a productive design of course you would want to add those constraints
   manually.
-- **No** missing input delays are reported. The _olo_intf_sync_ input synchronizer comes with scoped constraints and
+- **No** missing input delays are reported. The _osh_intf_sync_ input synchronizer comes with scoped constraints and
   adds these constraints automatically. This demonstrates the usefulness of scoped constraints _Open Logic_ provides
   wherever possible.
   - For Verilog **there are** missing input delays, because scoped constraints only work for VHDL at the moment.
@@ -184,7 +184,7 @@ comments apply as well.
 The FIFO instance only sets two generics:
 
 ```vhdl
-    i_fifo : entity olo.olo_base_fifo_sync
+    i_fifo : entity olo.osh_base_fifo_sync
         generic map ( 
             Width_g         => 4,               
             Depth_g         => 4096                 
@@ -192,11 +192,11 @@ The FIFO instance only sets two generics:
         ...
 ```
 
-The _olo_base_fifo_sync_ entity would have much more generics but due to the concept of providing default values for
+The _osh_base_fifo_sync_ entity would have much more generics but due to the concept of providing default values for
 optional generics, it is not necessary to obfuscate source-code with many lines of actually unused generics.
 
 ```vhdl
-entity olo_base_fifo_sync is
+entity osh_base_fifo_sync is
     generic ( 
         Width_g         : positive;                   
         Depth_g         : positive;                  
@@ -217,7 +217,7 @@ The same concept applies to unused ports. In this case we do neither require ful
 Full/Empty/Level - hence all these signals can be omitted:
 
 ```vhdl
-    i_fifo : entity olo.olo_base_fifo_sync
+    i_fifo : entity olo.osh_base_fifo_sync
         ...
         port map (    
               Clk           => Clk,
@@ -229,11 +229,11 @@ Full/Empty/Level - hence all these signals can be omitted:
         );
 ```
 
-Again compared to the full list of signals the _olo_base_fifo_sync_ provides many lines of obfuscating code can be
+Again compared to the full list of signals the _osh_base_fifo_sync_ provides many lines of obfuscating code can be
 omitted because all optional input ports come with default values.
 
 ```vhdl
-entity olo_base_fifo_sync is
+entity osh_base_fifo_sync is
     ...
     port (    
         -- Control Ports

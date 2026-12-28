@@ -69,8 +69,8 @@ Add a constant to the package.
   - Valid options are: int, FixFormat, str, float
 - value: Value of the constant
 - _as_string_: Whether to write the constant as string
-  - _olo_fix_ entities take number formats as string for verilog compatibility
-  - For formats that are passed to _olo_fix_ entities, it is recommended to use _as_string=True_ to avoid needless
+  - _osh_fix_ entities take number formats as string for verilog compatibility
+  - For formats that are passed to _osh_fix_ entities, it is recommended to use _as_string=True_ to avoid needless
     conversion to string in the HDL Code
 
 Note that in Verilog, no _FixedFormat_ type exists. So `typle=FixFormat` is only allowed in combination

@@ -44,7 +44,7 @@ wiring. Use:
 Boxes are only for real building blocks:
 
 - Grey (`fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333`): Open Logic entities, named exactly
-  like the entity (`olo_base_dyn_sft`, `olo_base_latency_comp`, `olo_fix_resize`, ...)
+  like the entity (`osh_base_dyn_sft`, `osh_base_latency_comp`, `osh_fix_resize`, ...)
 - Blue (`fillColor=#dae8fc;strokeColor=#6c8ebf`): custom logic that has no symbol (e.g. "Leading Zeros")
 - Yellow (`fillColor=#fff2cc;strokeColor=#d6b656`): tables / memories
 

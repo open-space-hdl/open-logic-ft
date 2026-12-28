@@ -16,13 +16,13 @@ module efinity_tutorial (
     wire Rst;
 
     // Assert reset after power up
-    olo_base_reset_gen i_reset (                  
+    osh_base_reset_gen i_reset (                  
         .Clk(Clk),
         .RstOut(Rst)
     );  
 
     // Debounce Buttons
-    olo_intf_debounce #(
+    osh_intf_debounce #(
         .ClkFrequency_g(50.0e6),
         .DebounceTime_g(25.0e-3),
         .Width_g(2)
@@ -34,7 +34,7 @@ module efinity_tutorial (
     );
 
     // Debounce Buttons
-    olo_intf_debounce #(
+    osh_intf_debounce #(
         .ClkFrequency_g(50.0e6),
         .DebounceTime_g(25.0e-3),
         .Width_g(4)
@@ -59,7 +59,7 @@ module efinity_tutorial (
     end
 
     // FIFO
-    olo_base_fifo_sync #(
+    osh_base_fifo_sync #(
         .Width_g(4),
         .Depth_g(4096)
     ) i_fifo (

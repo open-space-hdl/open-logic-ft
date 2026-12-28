@@ -13,7 +13,7 @@ library ieee;
 
 library olo;
     use olo.en_cl_fix_pkg.all;
-    use olo.olo_fix_pkg.all;
+    use olo.osh_fix_pkg.all;
 
 library work;
     use work.fix_formats_pkg.all;
@@ -116,7 +116,7 @@ begin
     -----------------------------------------------------------------------------------------------
     -- Verification Components
     -----------------------------------------------------------------------------------------------
-    vc_stimuli_target : entity olo.olo_fix_sim_stimuli
+    vc_stimuli_target : entity olo.osh_fix_sim_stimuli
         generic map (
             FilePath_g         => InFileTarget_c,
             Fmt_g              => to_string(FmtIn_c),
@@ -131,7 +131,7 @@ begin
             Data     => In_Target
         );
 
-    vc_stimuli_actual : entity olo.olo_fix_sim_stimuli
+    vc_stimuli_actual : entity olo.osh_fix_sim_stimuli
         generic map (
             FilePath_g         => InFileActual_c,
             Fmt_g              => to_string(FmtIn_c),
@@ -145,7 +145,7 @@ begin
             Data     => In_Actual
         );
 
-    vc_checker : entity olo.olo_fix_sim_checker
+    vc_checker : entity olo.osh_fix_sim_checker
         generic map (
             FilePath_g         => OutFile_c,
             Fmt_g              => to_string(FmtOut_c)

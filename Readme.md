@@ -1,12 +1,13 @@
 <img src="./doc/Logo.png" alt="Logo" width="400">
 
-![example workflow](https://github.com/obruendl/open-logic/actions/workflows/hdl_check.yml/badge.svg)
-![example workflow](https://github.com/obruendl/open-logic/actions/workflows/synthesis.yml/badge.svg)
-![Endpoint Badge](https://img.shields.io/endpoint?url=https://storage.googleapis.com/open-logic-badges/coverage/version.json?cacheSeconds=0)
-![Endpoint Badge](https://img.shields.io/endpoint?url=https://storage.googleapis.com/open-logic-badges/coverage/date.json?cacheSeconds=0)
-[![Join the chat at https://gitter.im/open-logic/general](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/open-logic/general?utm_source=badge&utm_medium=badge&utm_content=badge)
+# Open Logic FT - A VHDL Standard* Library
 
-# Open Logic - A VHDL Standard* Library
+> [!NOTE]
+> This repository is the fault-tolerant fork of [Open Logic](https://github.com/open-logic/open-logic), maintained by
+> [Open Space HDL](https://openspacehdl.org). On this branch, _feature/osh-selectable-tmr_, the entities have the prefix
+> _osh_ instead of _olo_ and offer [selectable TMR](./doc/Tmr.md). The default branch _fault-tolerant_ stays close to
+> Open Logic and has the prefix _olo_. The text below is the introduction of Open Logic; contact, donations and
+> sponsors refer to that project.
 
 _Open Logic_ aims to be for HDL projects what _stdlib_ is for C/C++ projects.
 
@@ -50,20 +51,17 @@ Submodules used:
 To include submodules, it is important to use the _--recursive_ switch:
 
 ```shell
-git clone --recurse-submodules https://github.com/open-logic/open-logic.git
+git clone --recurse-submodules -b feature/osh-selectable-tmr https://github.com/open-space-hdl/open-logic-ft.git
 ```
 
 ### Download Archive
 
-When downloading the archive from the release page, make sure you download _CompleteSources.zip_ and not one of
-the auto-generated archives (in those, submodules are missing):
-
-![download](./doc/general/Download.png)
+The auto-generated archives of GitHub do not contain the submodules. Clone the repository instead.
 
 ### FuseSoC
 
-When using FuseSoC (see [HowTo](./doc/HowTo.md)), all dependencies are resolved automatically and not special actions
-are required.
+When using FuseSoC, all dependencies are resolved automatically. Use the packages _open-logic:open-logic-dev_, see
+[HowTo](./doc/HowTo.md#use-open-logic-through-fusesoc).
 
 ## Structure
 
@@ -88,8 +86,8 @@ user-code.
 - [Entity List](./doc/EntityList.md)
   - Detailed list of all entities available
   - Includes links to the documentation of each entity
-- [osh Modules](./doc/osh_modules.md)
-  - Replacements of the _base_, _axi_, _intf_ and _ft_ entities with selectable TMR (none, local, distributed)
+- [Selectable TMR](./doc/Tmr.md)
+  - The three TMR modes (none, local, distributed) of all entities
 - [Coding Conventions](./doc/Conventions.md)
   - Interesting for the ones to contribute
 - [How To...](./doc/HowTo.md)
@@ -127,24 +125,6 @@ for every individual piece of code in the library. The following measures are im
 1. Every entity comes with a testbench.
 2. The project comes with a CI workflow, which regularly runs all simulations and synthesis tasks. For details
    see [CI Worfklows](./doc/CI-Workflows.md)
-3. indicates if there is a problem. As long as it is green - you know that all testbenches pass. <br>
-   ![example workflow](https://github.com/obruendl/open-logic/actions/workflows/hdl_check.yml/badge.svg)
-4. Indicators for open issues on every entity. In the documentation of every piece of code, you can find a badge, which
-   informs you about the number of issues related to this piece of code and if there are _potential bugs_ (orange color)
-   or even _confirmed bugs_ (red color).<br>
-   ![issues](https://img.shields.io/badge/issues-0-green)
-   ![issues](https://img.shields.io/badge/issues-2-orange)
-   ![issues](https://img.shields.io/badge/issues-2-red)
-5. Indicator for code coverage on every entity. In the documentation of every piece of code, you can find badges stating
-   the code coverage. <br>
-   ![Endpoint Badge](https://img.shields.io/endpoint?url=https://storage.googleapis.com/open-logic-badges/coverage/olo_base_cc_bits.json?cacheSeconds=0)
-   ![Endpoint Badge](https://img.shields.io/endpoint?url=https://storage.googleapis.com/open-logic-badges/branches/olo_base_cc_bits.json?cacheSeconds=0)<br>
-   Additionally badges in this readme state when and for which git-commit coverage was last analyzed. <br>
-   ![Endpoint Badge](https://img.shields.io/endpoint?url=https://storage.googleapis.com/open-logic-badges/coverage/version.json?cacheSeconds=0)
-   ![Endpoint Badge](https://img.shields.io/endpoint?url=https://storage.googleapis.com/open-logic-badges/coverage/date.json?cacheSeconds=0)
-
-Note that a non-zero number of issues not necessarily is a bad sign - issues include things like feature requests.
-But probably you at least want to check the issues in detail if the color of the _issues badge_ (3) is not green.
 
 ### Ease of Use
 

@@ -30,14 +30,14 @@ architecture rtl of cologne_tutorial is
 begin
 
     -- Assert reset
-    i_reset : entity olo.olo_base_reset_gen
+    i_reset : entity olo.osh_base_reset_gen
         port map (
             Clk         => Clk,
             RstOut      => Rst
         );
 
     -- Debounce Switches
-    i_switches : entity olo.olo_intf_debounce
+    i_switches : entity olo.osh_intf_debounce
         generic map (
             ClkFrequency_g  => 10.0e6,
             DebounceTime_g  => 25.0e-3,
@@ -87,7 +87,7 @@ begin
     end process;
 
     -- FIFO
-    i_fifo : entity olo.olo_base_fifo_sync
+    i_fifo : entity olo.osh_base_fifo_sync
         generic map (
             Width_g         => 4,
             Depth_g         => 4096

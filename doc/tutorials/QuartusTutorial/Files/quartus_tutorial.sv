@@ -11,7 +11,7 @@ module quartus_tutorial (
 	 output wire [15:0] Out_Ang
 );
 
-    olo_fix_cordic_vect 
+    osh_fix_cordic_vect 
     # (
         .InFmt_g           ("(1,0,16)" ),
         .OutMagFmt_g       ("(0,0,16)" ),
@@ -23,7 +23,7 @@ module quartus_tutorial (
         .GainCorrCoefFmt_g ("(0,0,17)" ),
         .Round_g           ("Trunc_s"  ),
         .Saturate_g        ("Sat_s"    )
-    ) olo_fix_cordic_vect_inst
+    ) osh_fix_cordic_vect_inst
     (
      .Clk       (Clk),
      .Rst       (Rst),

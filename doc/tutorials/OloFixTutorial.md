@@ -11,13 +11,16 @@ This allows for efficient algorithm development because extensive mathematics li
 available and results can easily be analyzed (plots, FFTs, etc.).
 
 The models produced are bit-true - this means they include all quantization effects. The exact same mathematics can then
-be built in HDL using the _olo_fix_ components and equivalence is checked in a co-simulation.
+be built in HDL using the _osh_fix_ components and equivalence is checked in a co-simulation.
 
 This tutorial walks the user through this process.
 
+**Note:** _olo_fix_ is the name of the Python package and, in this tutorial, of the whole infrastructure. The VHDL
+entities have the prefix _osh_fix_.
+
 Before you start into the tutorial, it is strongly suggested that you read through
 [en_cl_fix documentation](https://github.com/open-logic/en_cl_fix/blob/open-logic/README.md) and
-[olo_fix_principles](../fix/olo_fix_principles.md) now, which are applicable to _Open Logic_ fixed point mathematics.
+[osh_fix_principles](../fix/osh_fix_principles.md) now, which are applicable to _Open Logic_ fixed point mathematics.
 
 **Note:** All files mentioned in the tutorial are stored in the folder
 _\<open-logic-root\>/doc/tutorials/OploFixTutorial/Files_.
@@ -233,7 +236,7 @@ Note that a sample and hold block is used to keep the value of the integrator fr
 
 From here on many fixed-point formats are used. If you are not familiar to them yet, it is strongly suggested that you
 go through [en_cl_fix documentation](https://github.com/open-logic/en_cl_fix/blob/open-logic/README.md) and
-[olo_fix_principles](../fix/olo_fix_principles.md) now.
+[osh_fix_principles](../fix/osh_fix_principles.md) now.
 
 ![fixed](./OloFixTutorial/Pictures/fixed.drawio.png)
 
@@ -399,7 +402,7 @@ vhdl_pkg_writer.write_vhdl_pkg("fix_formats_pkg", out_dir)
 
 The resulting VHDL package can be viewed at [fix_formats_pkg.vhd](./OloFixTutorial/Files/fix_formats_pkg.vhd).
 
-Alternatively (e.g. if _olo_fix_ entities are used without doing a python model first), the formats could be defined
+Alternatively (e.g. if _osh_fix_ entities are used without doing a python model first), the formats could be defined
 in VHDL manually as shown below. However, transferring them from Python to HDL automatically is more safe regarding
 consistency.
 
@@ -427,7 +430,7 @@ Of course the fixed-point packages from _Open Logic_ and the underlying _en_cl_f
 ```vhdl
 library olo;
     use olo.en_cl_fix_pkg.all;
-    use olo.olo_fix_pkg.all;
+    use olo.osh_fix_pkg.all;
 ```
 
 In _en_cl_fix_ (and therefore in _Open Logic_) fixed-point numbers are represented as _std_logic_vector_ and the
@@ -471,8 +474,8 @@ For each operator an entity is instantiated. The generics and ports are easily m
 ```vhdl
 ...    
     -- Error Calculation
-    -- Python: self._error_sub = olo_fix_sub(FMT_IN, FMT_IN, FMT_ERR)
-    i_error_sub : entity olo.olo_fix_sub
+    -- Python: self._error_sub = osh_fix_sub(FMT_IN, FMT_IN, FMT_ERR)
+    i_error_sub : entity olo.osh_fix_sub
         generic map (
             AFmt_g      => to_string(FmtIn_c),
             BFmt_g      => to_string(FmtIn_c),
@@ -491,12 +494,12 @@ For each operator an entity is instantiated. The generics and ports are easily m
 ...
 ```
 
-Note that formats are passed as strings (_to_string()_) to _olo_fix_ entities. This is required to make them verilog
-compatible as described in [olo_fix_principles](../fix/olo_fix_principles.md). Note that a verilog example for the
+Note that formats are passed as strings (_to_string()_) to _osh_fix_ entities. This is required to make them verilog
+compatible as described in [osh_fix_principles](../fix/osh_fix_principles.md). Note that a verilog example for the
 tutorial is provided in [Appendix C](#appendix-c-verilog-rtl-implementation)
 
-Like all other Open Logic entities, _olo_fix_ entities are documented. For the code given above refer to
- [olo_fix_sub](../fix/olo_fix_sub.md).
+Like all other Open Logic entities, _osh_fix_ entities are documented. For the code given above refer to
+ [osh_fix_sub](../fix/osh_fix_sub.md).
 
 ### Pipeline Equalization
 
@@ -505,7 +508,7 @@ difference to all other blocks that come with the default of one operation regis
 
 ```vhdl
     -- P Part
-    i_p_mult : entity olo.olo_fix_mult
+    i_p_mult : entity olo.osh_fix_mult
         generic map (
             AFmt_g      => to_string(FmtErr_c),
             BFmt_g      => to_string(FmtKp_c),
@@ -527,14 +530,14 @@ registers are rounding and saturation registers where rounding and saturation is
 ![olo-fix_balancing](./OloFixTutorial/Pictures/olo_fix.drawio.png)
 
 It's obvious that with less than 8 operation registers in the KP multiplier the pipeline would be imbalanced and as a
-result the processing would not work because samples from _olo_fix_limit_ and _olo_fix_mult_ would not arrive at the
-same time at the output adder (_olo_fix_add_).
+result the processing would not work because samples from _osh_fix_limit_ and _osh_fix_mult_ would not arrive at the
+same time at the output adder (_osh_fix_add_).
 
-The imbalance around the _olo_fix_neg_ for the calculation of the lower integration limit may seem suspicious.
+The imbalance around the _osh_fix_neg_ for the calculation of the lower integration limit may seem suspicious.
 However, keep in mind that parameters (_KP, KI, ILIM_) are considered static - and hence their value won't change when
 the controller is running. As a result, this imbalance does not have any effect.
 
-The register at the output of _olo_fix_sample_hold_ does not have any impact because the loop latency is much
+The register at the output of _osh_fix_sample_hold_ does not have any impact because the loop latency is much
 shorter than the sample period.
 
 ### Synthesis Results
@@ -596,13 +599,13 @@ For the VHDL testbench [controller_tb.vhd](./OloFixTutorial/Files/controller_tb.
 is assumed that the reader is familiar with VHDL testbenching in general.
 
 What is discussed, is the part of the testbench responsible for handling data-exchange with Python. One
-[olo_fix_sim_stimuli](../fix/olo_fix_sim_stimuli.md) entity is instantiated to provide the target value stream to
+[osh_fix_sim_stimuli](../fix/osh_fix_sim_stimuli.md) entity is instantiated to provide the target value stream to
 the DUT.
 
 ```vhdl
     constant InFileTarget_c  : string := "InputTarget.fix";
 ...    
-    vc_stimuli_target : entity olo.olo_fix_sim_stimuli
+    vc_stimuli_target : entity olo.osh_fix_sim_stimuli
         generic map (
             FilePath_g         => InFileTarget_c,
             Fmt_g              => to_string(FmtIn_c),
@@ -624,14 +627,14 @@ controls the _In_Valid_ signal and produces the sample rate of 1 MSPS - this is 
 and lower limit.
 
 The controller requires a second input (the _In_Actual_ value). For this another
-[olo_fix_sim_stimuli](../fix/olo_fix_sim_stimuli.md) entity is instantiated but this time in timing-slave mode
+[osh_fix_sim_stimuli](../fix/osh_fix_sim_stimuli.md) entity is instantiated but this time in timing-slave mode
 (_IsTimingMaser_g => false_). This means that the entity does not drive _In_Valid_ but only observe the _Valid_
 and _Ready_ inputs and produce _In_Actual_ with respective timing.
 
 ```vhdl
     constant InFileActual_c  : string := "InputActual.fix";
 ...    
-    vc_stimuli_actual : entity olo.olo_fix_sim_stimuli
+    vc_stimuli_actual : entity olo.osh_fix_sim_stimuli
         generic map (
             FilePath_g         => InFileActual_c,
             Fmt_g              => to_string(FmtIn_c),
@@ -646,14 +649,14 @@ and _Ready_ inputs and produce _In_Actual_ with respective timing.
         );
 ```
 
-And last but not least a [olo_fix_sim_checker](../fix/olo_fix_sim_checker.md) entity is used to check if the produced
+And last but not least a [osh_fix_sim_checker](../fix/osh_fix_sim_checker.md) entity is used to check if the produced
 output matches the expected value produced by the Python simulation exactly. The entity would report errors if this
 was not the case.
 
 ```vhdl
     constant OutFile_c  : string := "Result.fix";
 ...
-    vc_checker : entity olo.olo_fix_sim_checker
+    vc_checker : entity olo.osh_fix_sim_checker
         generic map (
             FilePath_g         => OutFile_c,
             Fmt_g              => to_string(FmtOut_c)
@@ -699,13 +702,13 @@ If you do not trust errors being thrown in case of mismatches, just edit the _Ou
 is reported if you re-run the simulation. You should get an error in the form below:
 
 ```shell
- ** Error: olo_fix_sim_checker - Data mismatch: expected 011111110011, got 011111111111 - file Output.fix - line 12
+ ** Error: osh_fix_sim_checker - Data mismatch: expected 011111110011, got 011111111111 - file Output.fix - line 12
 #    Time: 11205 ns  Iteration: 0  Instance: /controller_tb/vc_checker
 ```
 
 ## Appendix A: cl_fix Model
 
-As described in [olo_fix_principles](../fix/olo_fix_principles.md), for basic operations either _olo_fix_ entities or
+As described in [osh_fix_principles](../fix/osh_fix_principles.md), for basic operations either _osh_fix_ entities or
 _cl_fix_ functions can be used. They behave mathematically equivalent.
 
 As demonstration the very same functionality as described in the tutorial is also implemented with _cl_fix_ functions.
@@ -757,7 +760,7 @@ is less than half the one for _olo_fix_. The reason for this is that with _cl_fi
 execute a operation including rounding and saturation on one line. This of course leads to long logic paths.
 
 In contrast for _olo_fix_ it is most natural to have all optional pipeline stages enabled (see
-[olo_fix_principles](../fix/olo_fix_principles.md)). Defaults are chosen accordingly to encourage proper pipelining
+[osh_fix_principles](../fix/osh_fix_principles.md)). Defaults are chosen accordingly to encourage proper pipelining
 and users have to actively disable pipeline stages if they are not wanted.
 
 However, it is possible to achieve the very same logic with both approaches. It is just that in _cl_fix_ adding
@@ -901,7 +904,7 @@ import fix_formats_hdr::*;
 Instantiation looks rather similar to VHDL then.
 
 ```verilog
-    \olo.olo_fix_neg #(                  
+    \olo.osh_fix_neg #(                  
         .AFmt_g(FmtIlim_c),
         .ResultFmt_g(FmtIlimNeg_c)
     ) i_ilim_neg (

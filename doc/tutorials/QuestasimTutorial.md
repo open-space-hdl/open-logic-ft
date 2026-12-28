@@ -127,7 +127,7 @@ comments apply as well.
 The FIFO instance only sets two generics:
 
 ```vhdl
-    i_fifo : entity olo.olo_base_fifo_sync
+    i_fifo : entity olo.osh_base_fifo_sync
         generic map ( 
             Width_g         => 4,               
             Depth_g         => 4096                 
@@ -135,11 +135,11 @@ The FIFO instance only sets two generics:
         ...
 ```
 
-The _olo_base_fifo_sync_ entity would have much more generics but due to the concept of providing default values for
+The _osh_base_fifo_sync_ entity would have much more generics but due to the concept of providing default values for
 optional generics, it is not necessary to obfuscate source-code with many lines of actually unused generics.
 
 ```vhdl
-entity olo_base_fifo_sync is
+entity osh_base_fifo_sync is
     generic ( 
         Width_g         : positive;                   
         Depth_g         : positive;                  
@@ -160,7 +160,7 @@ The same concept applies to unused ports. In this case we do neither require ful
 Full/Empty/Level - hence all these signals can be omitted:
 
 ```vhdl
-    i_fifo : entity olo.olo_base_fifo_sync
+    i_fifo : entity olo.osh_base_fifo_sync
         ...
         port map (    
               Clk           => Clk,
@@ -172,11 +172,11 @@ Full/Empty/Level - hence all these signals can be omitted:
         );
 ```
 
-Again compared to the full list of signals the _olo_base_fifo_sync_ provides many lines of obfuscating code can be
+Again compared to the full list of signals the _osh_base_fifo_sync_ provides many lines of obfuscating code can be
 omitted because all optional input ports come with default values.
 
 ```vhdl
-entity olo_base_fifo_sync is
+entity osh_base_fifo_sync is
     ...
     port (    
         -- Control Ports
@@ -206,7 +206,7 @@ entity olo_base_fifo_sync is
 A unusually slow clock frequency is used (100 kHz) in order to keep simulation times low:
 
 ```vhdl
-    i_buttons : entity olo.olo_intf_debounce
+    i_buttons : entity olo.osh_intf_debounce
         generic map (
             ClkFrequency_g  => 100.0e3,
             ...

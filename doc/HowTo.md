@@ -25,7 +25,6 @@ AKA Table of Content
   - [Use VHDL Language Server](#use-vhdl-language-server)
   - [Run Simulations](#run-simulations)
   - [Analyze Coverage](#analyze-coverage)
-  - [Update Badges](#update-badges)
 
 ## Use Open Logic from Verilog
 
@@ -40,7 +39,7 @@ assign all input ports explicitly. For unused ports, assign the default value gi
 Example:
 
 ```verilog
-olo_base_wconv_xn2n
+osh_base_wconv_xn2n
 #(
     .InWidth_g  (256),
     .OutWidth_g (128))
@@ -226,8 +225,8 @@ the target library through the `--library=<library-name>` argument to the script
 `--library=work`.
 
 > [!WARNING]
-> True dual port RAMs (_olo_base_ram_tdp_ and _olo_ft_ram_tdp_) are _NOT_ supported on **Cologne Chip** FPGAs. Please
-> use the simple dual port variants (_olo_base_ram_sdp_ and _olo_ft_ram_sdp_) instead.
+> True dual port RAMs (_osh_base_ram_tdp_ and _osh_ft_ram_tdp_) are _NOT_ supported on **Cologne Chip** FPGAs. Please
+> use the simple dual port variants (_osh_base_ram_sdp_ and _osh_ft_ram_sdp_) instead.
 
 ## Use Open Logic through FuseSoC
 
@@ -235,22 +234,17 @@ the target library through the `--library=<library-name>` argument to the script
 fuse-soc. To use Open Logic through fusesoc, just add open logic as a library:
 
 ```shell
-fusesoc library add open-logic https://github.com/open-logic/open-logic
+fusesoc library add --sync-version feature/osh-selectable-tmr open-logic https://github.com/open-space-hdl/open-logic-ft
 ```
 
-Open Logic is also published into the [FuseSoC standard core library](https://github.com/fusesoc/fusesoc-cores) hence
-you can also use Open Logic by adding the standard core library:
-
-```shell
-fusesoc library add fusesoc-cores https://github.com/fusesoc/fusesoc-cores
-```
+> [!WARNING]
+> Use the packages **open-logic:open-logic-dev** (local files). The packages _open-logic:open-logic_ and the
+> [FuseSoC standard core library](https://github.com/fusesoc/fusesoc-cores) deliver the release of the upstream project
+> [Open Logic](https://github.com/open-logic/open-logic), which has the entities with the prefix _olo_ and without
+> selectable TMR.
 
 Like for all other tool integrations, Open Logic entities are compiled into the library _olo_ and can be
-instantiated using e.g. `i_fifo : entity olo.olo_base_fifo_sync`.
-
-**Note:** Sometimes there is some lag in pull-requests to the _fusesoc-cores_ repo and as a result the Open Logic
-version available through _fusesoc-cores_ may be a few releases behind. Add Open Logic directly (see above) if you want
-to be sure to use the latest release.
+instantiated using e.g. `i_fifo : entity olo.osh_base_fifo_sync`.
 
 You should now get one package listed for every area in Open Logic (plus the _en_cl_fix_ third-party library the
 _fix_ area depends on). You can use the areas independently (dependencies are modeled in FuseSoC correctly and resolved
@@ -285,39 +279,23 @@ open-logic:tutorials:vivado_tutorial:4.7.0       : downloaded : stable release (
 
 Packages are provided in two libraries:
 
-- Use **open-logic:open-logic** for **downloading the stable release from GitHub**
+- _open-logic:open-logic_ downloads the stable release of the upstream project from GitHub (prefix _olo_)
 - Use **open-logic:open-logic-dev** for using the **local files** (the release number mentioned plus all work in
   progress which is not released)
   - This option also allows using content of a feature branch that is checked out.
 
-The commands listed at the very beginning of the section will add the latest release of Open Logic. However, this is not
-always exactly what is wanted. Therefore a few alternative scenarios are described below. The `--sync-version` switch
-allows selecting the exact version to add.
+The command listed at the very beginning of the section will add the newest state of the branch with the _osh_
+entities. However, this is not always exactly what is wanted. Therefore a few alternative scenarios are described
+below. The `--sync-version` switch allows selecting the exact version to add.
 
-### Adding a Specific Release
+### Adding a Specific Version
 
-In cases where a project uses a specific release of Open Logic, exactly this version shall be added and not the latest
-one. This especially is true in cases where the latest release contains non-backward compatible changes (major version
-number increments). Adding a specific version of Open Logic can be achieved by the command below (the example adds
-version 2.3.0):
+In cases where a project uses a specific version, exactly this version shall be added and not the latest one. This is
+achieved by passing the tag or the branch (_\<version\>_ in the command below):
 
 ```shell
-fusesoc library add --sync-version 2.3.0 open-logic https://github.com/open-logic/open-logic
+fusesoc library add --sync-version <version> open-logic https://github.com/open-space-hdl/open-logic-ft
 ```
-
-For releases, _open-logic_ and _open-logic-dev_ contain the same files. Normally using **open-logic** is most safe and
-therefore recommended.
-
-### Using Newest (not yet Released) Features
-
-In case you want to use features which are not released yet, you can add the corresponding branch. A common case is to
-use the _develop_ branch, on which features are integrated prior to release. This can be achieved by below command:
-
-```shell
-fusesoc library add --sync-version develop open-logic https://github.com/open-logic/open-logic
-```
-
-In this case, the local files - **open-logic-dev** must be used - because this branch is not a stable release.
 
 ### Adding Multiple Versions
 
@@ -325,8 +303,8 @@ If you should want to add multiple versions of Open Logic to FuseSoC for any rea
 different names:
 
 ```shell
-fusesoc library add --sync-version 3.0.1 open-logic-3 https://github.com/open-logic/open-logic
-fusesoc library add --sync-version 2.3.0 open-logic-2 https://github.com/open-logic/open-logic
+fusesoc library add --sync-version <version-a> open-logic-a https://github.com/open-space-hdl/open-logic-ft
+fusesoc library add --sync-version <version-b> open-logic-b https://github.com/open-space-hdl/open-logic-ft
 ```
 
 ### Open Logic Modifications
@@ -516,11 +494,11 @@ To show simulation results in the GUI, navigate to _\<root\>/sim_ and execute th
 python3 run.py <testcase> --gui
 ```
 
-Where test-case is the exact test-case to display, e.g. "olo_tb.olo_base_cc_bits_tb.D=19-N=20.SimpleTransfer" in above
+Where test-case is the exact test-case to display, e.g. "olo_tb.osh_base_cc_bits_tb.D=19-N=20.SimpleTransfer" in above
 printscreen.
 
 ```shell
-python3 run.py olo_tb.olo_base_cc_bits_tb.D=19-N=20.SimpleTransfer --gui
+python3 run.py olo_tb.osh_base_cc_bits_tb.D=19-N=20.SimpleTransfer --gui
 ```
 
 The simulator GUI will show up (the example is showing GTKWave - the GHDL/NVC GUI): <br>
@@ -570,7 +548,7 @@ coverage can be reported nicely formatted in the console by running the correspo
 
 ### Coverage with Questasim
 
-Questasim is the reference for code-coverage in Open Logic (the coverage badges are produced with it).
+Questasim is the reference for code-coverage in Open Logic.
 
 Below commands must be run from the _\<root\>/sim_ directory:
 
@@ -610,33 +588,11 @@ To analyze the coverage of a single entity (recommended for NVC, see note above)
 analysis:
 
 ```shell
-python3 run.py --nvc --coverage "olo_tb.olo_base_fifo_sync_tb*"
-python3 ./AnalyzeCoverage.py --simulator=nvc --filter="olo_base_fifo_sync"
+python3 run.py --nvc --coverage "olo_tb.osh_base_fifo_sync_tb*"
+python3 ./AnalyzeCoverage.py --simulator=nvc --filter="osh_base_fifo_sync"
 ```
 
-The `--filter` argument accepts wildcards (e.g. `--filter="olo_base_*"`).
+The `--filter` argument accepts wildcards (e.g. `--filter="osh_base_*"`).
 
 Besides the console summary, NVC produces a detailed HTML report in _\<root\>/sim/nvc_coverage_. It shows which
 statements and branches are not covered and is helpful for finding gaps in the testbench.
-
-## Update Badges
-
-The issue badges are updated every night using a GitHub workflow.
-
-For the code coverage badges, the situation is a bit more complicated because Questasim is required to produce coverage
-and Questasim is non-free and licensed to specific PCs.
-
-In order to update coverage badges, a PC with the following prerequisites is required:
-
-1. Questasim must be installed (including license setup)
-2. A credential JSON file giving access to the google cloud storage folder below is required and the path to it must be
-   stored in the environment variable _GCS_FILE_:<br>
-   [https://storage.googleapis.com/open-logic-badges](https://storage.googleapis.com/open-logic-badges)<br>
-   The google cloud storage is maintained by [obruendl](oliver.bruendler@gmx.ch).
-
-To update the coverage badges, simply execute the following commands in the _\<root\>/sim_ directory:
-
-```shell
-python3 run.py --modelsim --coverage
-python3 ./AnalyzeCoverage.py --badges
-```

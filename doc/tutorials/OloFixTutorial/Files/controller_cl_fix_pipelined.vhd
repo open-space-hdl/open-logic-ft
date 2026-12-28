@@ -15,7 +15,7 @@ library work;
 
 library olo;
     use olo.en_cl_fix_pkg.all;
-    use olo.olo_fix_pkg.all;
+    use olo.osh_fix_pkg.all;
 
 ---------------------------------------------------------------------------------------------------
 -- Entity Declaration

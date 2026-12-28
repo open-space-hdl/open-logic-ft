@@ -1,6 +1,6 @@
 ## Instructions
 
-Implement a new Open Logic olo_fix entity. Use context from the open repository (check a few items in:
+Implement a new entity of the area fix. Use context from the open repository (check a few items in:
 
 - /doc/fix
 - /src/fix (python and VHDL)
@@ -14,7 +14,7 @@ Before you start, always ask the following questions:
 4. What generics shall it have
 5. What ports shall it have
 
-Use existing open logic entities where required (e.g. olo_fix_add, olo_fix_mult and olo_fix_resize).
+Use existing open logic entities where required (e.g. osh_fix_add, osh_fix_mult and osh_fix_resize).
 
 Create the production code first. Then create the bit-true python model plus unit tests for it. Reach 100% statement
 coverage. Then create teh testbenc hand cosim.py. Also add entries in sim/test_configs/fix.py and
@@ -108,16 +108,20 @@ Write two separate output files: `Resync_ResultReal.fix` (the expected real outp
 
 ### Checklist for a New Entity
 
-1. `src/fix/vhdl/olo_fix_<name>.vhd` -- production VHDL
-2. `src/fix/python/olo_fix/olo_fix_<name>.py` -- bit-true model
-3. `src/fix/python/olo_fix/__init__.py` -- add `from .olo_fix_<name> import *`
-4. `src/fix/python/tests/test_olo_fix_<name>.py` -- unit tests (100% coverage)
-5. `test/fix/olo_fix_<name>/cosim.py` -- generates .fix stimulus/reference files
-6. `test/fix/olo_fix_<name>/olo_fix_<name>_tb.vhd` -- VUnit testbench
-7. `sim/test_configs/olo_fix.py` -- add `tb` block with `named_config` calls
-8. `tools/inference_test/yaml/fix.yml` -- add entity with in_reduce/out_reduce
-9. `doc/fix/olo_fix_<name>.md` -- documentation
-10. `doc/EntityList.md` -- add link in the correct alphabetical position
+1. `src/fix/vhdl/osh_fix_<name>_pipe.vhd` (arithmetic pipeline without state) or `osh_fix_<name>_core.vhd` (everything
+   else) -- production VHDL, see the rules in `doc/Tmr.md`
+2. `python3 tools/gen_wrappers.py` -- generates `osh_fix_<name>.vhd` and `osh_fix_<name>_dtmr.vhd` (and the core of a
+   pipeline)
+3. `src/fix/python/olo_fix/olo_fix_<name>.py` -- bit-true model
+4. `src/fix/python/olo_fix/__init__.py` -- add `from .olo_fix_<name> import *`
+5. `src/fix/python/tests/test_olo_fix_<name>.py` -- unit tests (100% coverage)
+6. `test/fix/osh_fix_<name>/cosim.py` -- generates .fix stimulus/reference files
+7. `test/fix/osh_fix_<name>/osh_fix_<name>_tb.vhd` -- VUnit testbench of the plain entity (`run.py --tmr` runs it in
+   the other TMR modes)
+8. `sim/test_configs/osh_fix.py` -- add `tb` block with `named_config` calls
+9. `tools/inference_test/yaml/fix.yml` -- add entity with in_reduce/out_reduce
+10. `doc/fix/osh_fix_<name>.md` -- documentation
+11. `doc/EntityList.md` -- add link in the correct alphabetical position
 
 ### Verification Flow
 
@@ -128,11 +132,13 @@ python3 -m pytest tests/test_olo_fix_<name>.py -v --tb=short
 python3 -m pytest tests/test_olo_fix_<name>.py --cov=olo_fix --cov-report=term-missing
 
 # VSG linter
-vsg -f src/fix/vhdl/olo_fix_<name>.vhd --rules_file tools/vsg/vsg_rules.yaml
-vsg -f test/fix/olo_fix_<name>/olo_fix_<name>_tb.vhd --rules_file tools/vsg/vsg_rules.yaml
+vsg -f src/fix/vhdl/osh_fix_<name>_core.vhd --rules_file tools/vsg/vsg_rules.yaml
+vsg -f test/fix/osh_fix_<name>/osh_fix_<name>_tb.vhd --rules_file tools/vsg/vsg_rules.yaml
 
 # Simulation
 python3 sim/run.py -p 16 "*<name>*"
+python3 sim/run.py -p 16 "*<name>*" --tmr LOCAL
+python3 sim/run.py -p 16 "*<name>*" --tmr DISTRIBUTED
 ```
 
 All three must pass before the entity is considered done.

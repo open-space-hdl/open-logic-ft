@@ -67,12 +67,12 @@ In this tutorial we will build the following design:
 
 This design slightly differs from the normal reference design because the ICICLE board does only have four buttons and
 one of them is required to be used as reset input, because Microchip PolarFire FPGAs do not support defining the FF
-initialization state (see [olo_base_reset_gen](../base/olo_base_reset_gen.md) documentation).
+initialization state (see [osh_base_reset_gen](../base/osh_base_reset_gen.md) documentation).
 
 All _Open Logic_ blocks are shown in grey. Custom logic is shown in blue.
 
 _Switch[3]_ is used as reset - when it is pressed the design is reset (it must be pressed once before the design is
-functional). _olo_base_reset_gen_ is used to synchronize the reset.
+functional). _osh_base_reset_gen_ is used to synchronize the reset.
 
 The design does de-bounce all four switches resp. buttons.
 
@@ -251,7 +251,7 @@ comments apply as well.
 The FIFO instance only sets two generics:
 
 ```vhdl
-    i_fifo : entity olo.olo_base_fifo_sync
+    i_fifo : entity olo.osh_base_fifo_sync
         generic map ( 
             Width_g         => 4,               
             Depth_g         => 4096                 
@@ -259,11 +259,11 @@ The FIFO instance only sets two generics:
         ...
 ```
 
-The _olo_base_fifo_sync_ entity would have much more generics but due to the concept of providing default values for
+The _osh_base_fifo_sync_ entity would have much more generics but due to the concept of providing default values for
 optional generics, it is not necessary to obfuscate source-code with many lines of actually unused generics.
 
 ```vhdl
-entity olo_base_fifo_sync is
+entity osh_base_fifo_sync is
     generic ( 
         Width_g         : positive;                   
         Depth_g         : positive;                  
@@ -284,7 +284,7 @@ The same concept applies to unused ports. In this case we do neither require ful
 Full/Empty/Level - hence all these signals can be omitted:
 
 ```vhdl
-    i_fifo : entity olo.olo_base_fifo_sync
+    i_fifo : entity olo.osh_base_fifo_sync
         ...
         port map (    
               Clk           => Clk,
@@ -296,11 +296,11 @@ Full/Empty/Level - hence all these signals can be omitted:
         );
 ```
 
-Again compared to the full list of signals the _olo_base_fifo_sync_ provides many lines of obfuscating code can be
+Again compared to the full list of signals the _osh_base_fifo_sync_ provides many lines of obfuscating code can be
 omitted because all optional input ports come with default values.
 
 ```vhdl
-entity olo_base_fifo_sync is
+entity osh_base_fifo_sync is
     ...
     port (    
         -- Control Ports

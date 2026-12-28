@@ -50,18 +50,18 @@ nav:
   - Home: index.md
   - Comparison with Open Logic: comparison.md
   - Fault tolerance:
-      - Principles: doc/ft/olo_ft_principles.md
-      - osh modules with selectable TMR: doc/osh_modules.md
+      - Principles: doc/ft/osh_ft_principles.md
+      - Selectable TMR: doc/Tmr.md
       - doc/ft/*.md
   - Entity list: doc/EntityList.md
   - base:
       - Clock crossing principles: doc/base/clock_crossing_principles.md
-      - Reset style and local TMR: doc/base/reset_and_tmr.md
+      - Reset style: doc/base/reset_style.md
       - doc/base/*.md
   - axi: doc/axi/*.md
   - intf: doc/intf/*.md
   - fix:
-      - Principles: doc/fix/olo_fix_principles.md
+      - Principles: doc/fix/osh_fix_principles.md
       - doc/fix/*.md
   - Tutorials: doc/tutorials/*.md
   - Open Logic:

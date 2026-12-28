@@ -1,0 +1,65 @@
+<img src="../Logo.png" alt="Logo" width="400">
+
+# osh_base_cc_bits
+
+[Back to **Entity List**](../EntityList.md)
+
+## Source Code
+
+VHDL Source: [osh_base_cc_bits_core](../../src/base/vhdl/osh_base_cc_bits_core.vhd)
+
+## Description
+
+This component implements a clock crossing for multiple independent single-bit signals. It contains double-stage
+synchronizers and sets all the attributes required for proper synthesis.
+
+Note that this clock crossing does not guarantee that all bits arrive in the same clock cycle at the destination clock
+domain, therefore it can only be used for independent single-bit signals. Do not use it to transfer multi-bit signals
+(e.g. numbers) where it is important that all the bits are updated in the same clock cycle.
+
+This block follows the general [clock-crossing principles](clock_crossing_principles.md). Read through them for more
+information.
+
+## Generics
+
+| Name         | Type     | Default | Description                                             |
+| :----------- | :------- | ------- | :------------------------------------------------------ |
+| Width_g      | positive | 1       | Number of data bits to implement the clock crossing for |
+| SyncStages_g | positive | 2       | Number of synchronization stages. <br />Range: 2 ... 4  |
+| Tmr_g        | string   | "NONE"  | **"NONE"**: no TMR<br>**"LOCAL"**: local TMR, every register three times with a majority voter. Synchronizers: see [clock crossing principles](clock_crossing_principles.md#triplicated-synchronizers)<br>Distributed TMR: see [Selectable TMR](../Tmr.md) |
+
+## Interfaces
+
+| Name     | In/Out | Length    | Default | Description                                                  |
+| :------- | :----- | :-------- | ------- | :----------------------------------------------------------- |
+| In_Clk   | in     | 1         | -       | Source clock                                                 |
+| In_Rst   | in     | 1         | '0'     | Reset input (high-active, synchronous to _In_Clk_)           |
+| In_Data  | in     | _Width_g_ | -       | Vector of independent input bits (synchronous to _In_Clk_)   |
+| Out_Clk  | in     | 1         | -       | Destination clock                                            |
+| Out_Rst  | in     | 1         | '0'     | Reset input (high-active, synchronous to _Out_Clk_)          |
+| Out_Data | out    | _Width_g_ | N/A     | Vector of independent output bits (synchronous to _Out_Clk_) |
+
+## Architecture
+
+_In_Data_ is first synchronized to _In_Clk_. The synchronization register is included to cover cases where users connect
+a combinatorial signal (from the _In_Clk_ domain) to _In_Data_. Although this is in-line with synchronous design
+practices, without the input FF this would lead to a clock crossing containing combinatorial logic which is
+problematic.
+
+On the _Out_Clk_ domain, the signal is then synchronized using an ordinary ordinary N-stage synchronizer. In most cases,
+the default value of two synchronization stages is fine. However, in special cases more stages might be required to
+increase MTBF.
+
+Below figures shows the implementation for _SyncStages_g=2_.
+
+![architecture](./clock_crossings/olo_base_cc_bits.svg)
+
+The VHDL code contains all synthesis attributes required to ensure correct behavior of tools (e.g. avoid mapping of the
+synchronizer FFs into shift registers) for all supported tools.
+
+The synchronizer FFs are excluded from automatic TMR, see
+[clock-crossing principles](clock_crossing_principles.md#radiation-hardening). With local or distributed TMR, the
+input register and the synchronizer are implemented three times and followed by a bitwise majority voter. An upset is
+then masked in all cases if every level of _In_Data_ is held for at least two clock cycles of the slower clock.
+
+Regarding timing constraints, refer to [clock-crossing principles](clock_crossing_principles.md).

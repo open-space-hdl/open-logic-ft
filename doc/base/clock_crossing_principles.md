@@ -40,7 +40,7 @@ To alternatively configure usage of the scoped constraints manually , follow the
 Most clock crossings need logic in both clock domains to be reset if a reset in one of the two domains is detected. The
 logic to transfer a reset from one clock domain to the other and ensure that both clock domains stay in reset at the
 same time for at least one clock cycle before resets are released is implemented in
-[olo_base_cc_reset](./olo_base_cc_reset.md), which is used within most clock crossings.
+[osh_base_cc_reset](./osh_base_cc_reset.md), which is used within most clock crossings.
 
 Because logic around clock crossings usually must be reset along with them, most clock crossings provide not only reset
 inputs (_Xxx_RstIn_) but also reset outputs (_Xxx_RstOut_) on both clock domains. The reset input is the port through
@@ -59,33 +59,31 @@ Designs for radiation environments often triplicate all registers automatically,
 path that determines the metastability MTBF. Therefore the synchronizer registers of all _Open Logic_ clock crossings
 are excluded from automatic TMR (`syn_radhardlevel = "none"`): the tool triplicates the registers around the
 synchronizers but not the synchronizers themselves. This concerns the synchronizers of
-[olo_base_cc_bits](./olo_base_cc_bits.md), [olo_base_cc_reset](./olo_base_cc_reset.md),
-[olo_base_reset_gen](./olo_base_reset_gen.md) and [olo_intf_sync](../intf/olo_intf_sync.md), and thus all clock
+[osh_base_cc_bits](./osh_base_cc_bits.md), [osh_base_cc_reset](./osh_base_cc_reset.md),
+[osh_base_reset_gen](./osh_base_reset_gen.md) and [osh_intf_sync](../intf/osh_intf_sync.md), and thus all clock
 crossings built on them. Other tools ignore the attribute.
 
-The generic _SyncTmr_g_ selects whether the synchronizers are implemented once or three times. It is available on all
-entities that have a _SyncStages_g_ generic.
+With local or distributed TMR of the entity (see [Selectable TMR](../Tmr.md)), the synchronizers are implemented three
+times.
 
 ### Single Synchronizers
 
-By default (_SyncTmr_g_ = false), every synchronizer is implemented once. A single-event upset of a synchronizer
-register is not masked: the receiving side sees a wrong value for one clock cycle. Depending on the clock crossing, this
-can lead to a wrong level for one cycle, a spurious or lost pulse or transfer (toggle-based crossings such as
-[olo_base_cc_pulse](./olo_base_cc_pulse.md)), a wrong pointer value for one cycle
-([olo_base_fifo_async](./olo_base_fifo_async.md)) or a spurious reset. Take this into account in the radiation analysis
+Without TMR of the entity (_Tmr_g_ = "NONE"), every synchronizer is implemented once. A single-event upset of a
+synchronizer register is not masked: the receiving side sees a wrong value for one clock cycle. Depending on the clock
+crossing, this can lead to a wrong level for one cycle, a spurious or lost pulse or transfer (toggle-based crossings
+such as [osh_base_cc_pulse](./osh_base_cc_pulse.md)), a wrong pointer value for one cycle
+([osh_base_fifo_async](./osh_base_fifo_async.md)) or a spurious reset. Take this into account in the radiation analysis
 of the design.
 
 ### Triplicated Synchronizers
 
-With _SyncTmr_g_ = true, every synchronizer is implemented as three independent chains (including the input register
-of [olo_base_cc_bits](./olo_base_cc_bits.md)), followed by a bitwise majority voter after the last stage. The chains are
-excluded from automatic TMR as well, so there are no voters between the stages and the metastability MTBF of each chain
-is the one of a single synchronizer. The voter masks an upset of a register in one of the chains. The chains carry the
-same synthesis attributes as a single synchronizer, which also keep the tools from merging them. The latency does not
-change; the cost is three times the synchronizer registers plus one voter per bit.
-
-Only the synchronizers are triplicated. All other registers of the clock crossings are left to the automatic TMR of the
-design. _SyncTmr_g_ = true is therefore meant for designs that use automatic TMR.
+With local or distributed TMR, every synchronizer is implemented as three independent chains (including the input
+register of [osh_base_cc_bits](./osh_base_cc_bits.md)), followed by a bitwise majority voter after the last stage. The
+chains are excluded from automatic TMR as well, so there are no voters between the stages and the metastability MTBF of
+each chain is the one of a single synchronizer. The voter masks an upset of a register in one of the chains. The chains
+carry the same synthesis attributes as a single synchronizer, which also keep the tools from merging them. The latency
+does not change; the cost is three times the synchronizer registers plus one voter per bit (one per bit and copy with
+distributed TMR). All other registers of the clock crossings are triplicated as well.
 
 Without upsets, the behavior is the same as with single synchronizers. However, the three chains can see a change of
 their input one clock cycle apart (skew between the chains, metastability), so after a change they can disagree for one
@@ -95,22 +93,22 @@ appears one clock cycle later at the output. If a level is shorter, an upset in 
 with a single synchronizer. The constraints (see [Constraining](#constraining)) limit the skew between the chains to
 the period of the faster clock, which is what the two clock cycles are based on.
 
-- [olo_base_cc_simple](./olo_base_cc_simple.md), [olo_base_cc_status](./olo_base_cc_status.md),
-  [olo_base_cc_handshake](./olo_base_cc_handshake.md), [olo_base_cc_reset](./olo_base_cc_reset.md),
-  [olo_base_reset_gen](./olo_base_reset_gen.md), [olo_base_cc_n2xn](./olo_base_cc_n2xn.md),
-  [olo_base_cc_xn2n](./olo_base_cc_xn2n.md) and [olo_intf_clk_meas](../intf/olo_intf_clk_meas.md) fulfill this
+- [osh_base_cc_simple](./osh_base_cc_simple.md), [osh_base_cc_status](./osh_base_cc_status.md),
+  [osh_base_cc_handshake](./osh_base_cc_handshake.md), [osh_base_cc_reset](./osh_base_cc_reset.md),
+  [osh_base_reset_gen](./osh_base_reset_gen.md), [osh_base_cc_n2xn](./osh_base_cc_n2xn.md),
+  [osh_base_cc_xn2n](./osh_base_cc_xn2n.md) and [osh_intf_clk_meas](../intf/osh_intf_clk_meas.md) fulfill this
   requirement by design.
-- [olo_intf_i2c_master](../intf/olo_intf_i2c_master.md), [olo_intf_spi_slave](../intf/olo_intf_spi_slave.md) and
-  [olo_intf_uart](../intf/olo_intf_uart.md) fulfill it within their minimum ratio between the _Clk_ frequency and the
+- [osh_intf_i2c_master](../intf/osh_intf_i2c_master.md), [osh_intf_spi_slave](../intf/osh_intf_spi_slave.md) and
+  [osh_intf_uart](../intf/osh_intf_uart.md) fulfill it within their minimum ratio between the _Clk_ frequency and the
   interface frequency, as long as the interface lines do not glitch.
-- For [olo_intf_debounce](../intf/olo_intf_debounce.md), an upset during a short level has the same effect as a bounce,
+- For [osh_intf_debounce](../intf/osh_intf_debounce.md), an upset during a short level has the same effect as a bounce,
   which the debouncing handles.
-- [olo_base_fifo_async](./olo_base_fifo_async.md) does not need it: the Gray-coded pointers change only one bit at a
+- [osh_base_fifo_async](./osh_base_fifo_async.md) does not need it: the Gray-coded pointers change only one bit at a
   time, so every chain sees either the old or the new pointer value and the voted value is always one of the two.
-- [olo_base_cc_pulse](./olo_base_cc_pulse.md) fulfills it if the pulses are at least two clock cycles of the slower
+- [osh_base_cc_pulse](./osh_base_cc_pulse.md) fulfills it if the pulses are at least two clock cycles of the slower
   clock apart, which is the maximum pulse rate of the entity.
-- For [olo_base_cc_bits](./olo_base_cc_bits.md) and [olo_intf_sync](../intf/olo_intf_sync.md), the user must hold every
-  level of the input for at least two clock cycles of the slower clock (_Clk_ for _olo_intf_sync_) to profit from the
+- For [osh_base_cc_bits](./osh_base_cc_bits.md) and [osh_intf_sync](../intf/osh_intf_sync.md), the user must hold every
+  level of the input for at least two clock cycles of the slower clock (_Clk_ for _osh_intf_sync_) to profit from the
   full protection.
 
 ## Selection Table
@@ -119,15 +117,15 @@ Every clock crossing has certain pros and cons. The table below aims to summariz
 
 | Entity                                              | Async. Clocks | Data | Multi Bits | Valid (Sampled) | Ready | Reset Crossing | 100% Perf. | No RAM |
 | --------------------------------------------------- | :-----------: | :--: | :--------: | :-------------: | :---: | :------------: | :--------: | :----: |
-| [olo_base_cc_reset](./olo_base_cc_reset.md)         |       x       |      |            |                 |       |       x        |            |   x    |
-| [olo_base_cc_bits](./olo_base_cc_bits.md)           |       x       |  x   |            |                 |       |                |     x      |   x    |
-| [olo_base_cc_pulse](./olo_base_cc_pulse.md)         |       x       |      |            |        x        |       |       x        |     x      |   x    |
-| [olo_base_cc_simple](./olo_base_cc_simple.md)       |       x       |  x   |     x      |        x        |       |       x        |            |   x    |
-| [olo_base_cc_status](./olo_base_cc_status.md)       |       x       |  x   |     x      |                 |       |       x        |            |   x    |
-| [olo_base_cc_handshake](./olo_base_cc_handshake.md) |       x       |  x   |     x      |        x        |   x   |       x        |            |   x    |
-| [olo_base_fifo_async](./olo_base_fifo_async.md)     |       x       |  x   |     x      |        x        |   x   |       x        |     x      |        |
-| [olo_base_cc_n2xn](./olo_base_cc_n2xn.md)           |               |  x   |     x      |        x        |   x   |                |     x      |   x    |
-| [olo_base_cc_xn2n](./olo_base_cc_xn2n.md)           |               |  x   |     x      |        x        |   x   |                |     x      |   x    |
+| [osh_base_cc_reset](./osh_base_cc_reset.md)         |       x       |      |            |                 |       |       x        |            |   x    |
+| [osh_base_cc_bits](./osh_base_cc_bits.md)           |       x       |  x   |            |                 |       |                |     x      |   x    |
+| [osh_base_cc_pulse](./osh_base_cc_pulse.md)         |       x       |      |            |        x        |       |       x        |     x      |   x    |
+| [osh_base_cc_simple](./osh_base_cc_simple.md)       |       x       |  x   |     x      |        x        |       |       x        |            |   x    |
+| [osh_base_cc_status](./osh_base_cc_status.md)       |       x       |  x   |     x      |                 |       |       x        |            |   x    |
+| [osh_base_cc_handshake](./osh_base_cc_handshake.md) |       x       |  x   |     x      |        x        |   x   |       x        |            |   x    |
+| [osh_base_fifo_async](./osh_base_fifo_async.md)     |       x       |  x   |     x      |        x        |   x   |       x        |     x      |        |
+| [osh_base_cc_n2xn](./osh_base_cc_n2xn.md)           |               |  x   |     x      |        x        |   x   |                |     x      |   x    |
+| [osh_base_cc_xn2n](./osh_base_cc_xn2n.md)           |               |  x   |     x      |        x        |   x   |                |     x      |   x    |
 
 The meanings of the columns are as follows:
 

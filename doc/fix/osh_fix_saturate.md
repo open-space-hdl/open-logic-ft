@@ -1,0 +1,61 @@
+<img src="../Logo.png" alt="Logo" width="400">
+
+# osh_fix_saturate
+
+[Back to **Entity List**](../EntityList.md)
+
+## Source Code
+
+VHDL Source: [osh_fix_saturate_pipe](../../src/fix/vhdl/osh_fix_saturate_pipe.vhd)<br />
+Bit-true Model: [olo_fix_saturate](../../src/fix/python/olo_fix/olo_fix_saturate.py)
+
+## Description
+
+This entity allows reducing the number of integer bits in a fixed-point number and executes saturation.
+
+**Note:** The output format _MUST_ be one that _ONLY_ requires saturation. It is not allowed to select any other number
+of fractional bits than the input format has.
+
+**Latency** of this entity is given by the optional saturation register. The default generics lead
+to a latency of 1 clock cycle.
+
+For details about the fixed-point number format used in _Open Logic_, refer to the
+[fixed point principles](./osh_fix_principles.md).
+
+## Generics
+
+| Name        | Type    | Default   | Description                                                  |
+| :---------- | :------ | --------- | :----------------------------------------------------------- |
+| AFmt_g      | string  | -         | Input A format<br />String representation of an _en_cl_fix Format_t_ (e.g. "(1,1,15)") |
+| ResultFmt_g | string  | -         | Format of the result<br />String representation of an _en_cl_fix Format_t_ (e.g. "(0,1,15)") |
+| Saturate_g  | string  | "Sat_s"   | Saturation mode<br />String representation of an _en_cl_fix FixSaturate_t_. |
+| SatReg_g    | string  | "YES"     | Presence of saturation pipeline stage<br />"YES": Always implement register<br />"NO": Never implement register<br />"AUTO": Implement register if saturation is needed according to the formats chosen |
+| Tmr_g       | string  | "NONE"    | **"NONE"**: no TMR<br>**"LOCAL"**: local TMR, three copies of the pipeline with voted outputs<br>Distributed TMR: see [Selectable TMR](../Tmr.md) |
+
+## Interfaces
+
+### Control
+
+| Name | In/Out | Length | Default | Description                                                  |
+| :--- | :----- | :----- | ------- | :----------------------------------------------------------- |
+| Clk  | in     | 1      | '0'     | Clock<br />Not required if all registers are disabled (_SatReg_g="NO"_) |
+| Rst  | in     | 1      | '0'     | Reset input (high-active, synchronous to _Clk_)<br />Not required if all registers are disabled (_SatReg_g="NO"_) |
+
+### Input Data
+
+| Name     | In/Out | Length          | Default | Description                               |
+| :------- | :----- | :-------------- | ------- | :---------------------------------------- |
+| In_A     | in     | _width(AFmt_g)_ | -       | Input data<br />Format: _AFmt_g_          |
+| In_Valid | in     | 1               | '1'     | AXI4-Stream handshaking signal for _In_A_ |
+
+### Output Data
+
+| Name       | In/Out | Length               | Default | Description                               |
+| :--------- | :----- | :------------------- | ------- | :---------------------------------------- |
+| Out_Result | out    | _width(ResultFmt_g)_ | N/A     | Result data<br />Format _ResultFmt_g_     |
+| Out_Valid  | out    | 1                    | N/A     | AXI-S handshaking signal for _Out_Result_ |
+
+## Detail
+
+No detailed description required. All details that could be mentioned here are already covered by
+[fixed point principles](./osh_fix_principles.md).
