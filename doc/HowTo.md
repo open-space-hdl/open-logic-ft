@@ -181,6 +181,9 @@ That's it. Nothing more.
 
   ![Constraints](./general/vivado/import_sources_constraints.png)
 
+- Modules with distributed TMR (`osh_*_dtmr`) need one placement region per copy, see
+  [Placement and Check in Vivado](./Tmr.md#placement-and-check-in-vivado).
+
 ## Use Open Logic in a altera Quartus Project
 
 There is a script to import all _Open Logic_ sources into a Quartus project.

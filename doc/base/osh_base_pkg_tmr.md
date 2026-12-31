@@ -34,6 +34,8 @@ other two, in any number of bits, is therefore outvoted.
 ```vhdl
 function tmrVote (Copies : tmr_sl_t) return std_logic;
 function tmrVote (Copies : tmr_slv_t) return std_logic_vector;
+function tmrVote (Copies : tmr_sl_t; Bypass : std_logic) return std_logic;
+function tmrVote (Copies : tmr_slv_t; Bypass : std_logic) return std_logic_vector;
 function tmrVote (a, b, c : std_logic) return std_logic;
 function tmrVote (a, b, c : std_logic_vector) return std_logic_vector;
 function tmrVote (a, b, c : unsigned) return unsigned;
@@ -43,6 +45,9 @@ function tmrVote (a, b, c : integer) return integer;
 ```
 
 - The array variants pass a single copy through, so they can be used without TMR as well.
+- The variants with _Bypass_ are for logic that exists once per copy. They return the first copy if _Bypass_ is '1'. The
+  signal is always '0' and keeps synthesis from merging the voters of the copies, see
+  [Selectable TMR](../Tmr.md#implementation).
 - The vector variants return a value with the index range of _a_. All three arguments must have the same length.
 - The _integer_ variant votes bitwise on the 32-bit two's complement representation. A register of an integer
   subtype keeps only the bits of its range after synthesis. If at most one copy differs from the other two (a single
@@ -50,17 +55,16 @@ function tmrVote (a, b, c : integer) return integer;
   subtype of the register.
 
 Enumeration types are not covered by the package. A module with an enumeration in a register (for example the state of
-a state machine) votes on the whole value instead:
+a state machine) votes on the position of the value:
 
 ```vhdl
 function tmrVote (a, b, c : Fsm_t) return Fsm_t is
 begin
-    if a = b or a = c then
-        return a;
-    end if;
-    return b;
+    return Fsm_t'val(tmrVote(Fsm_t'pos(a), Fsm_t'pos(b), Fsm_t'pos(c)));
 end function;
 ```
+
+Do not compare whole values instead (`if a = b ...`): this needs more logic than one voter per bit.
 
 ### tmrRegCopies()
 

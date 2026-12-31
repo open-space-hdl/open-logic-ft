@@ -50,6 +50,8 @@ changing or adding an entity.
 
 - Change only the cores (`osh_*_core.vhd`), then regenerate the wrappers with `python3 tools/gen_wrappers.py`.
   Arithmetic pipelines in `fix` are the exception: change `osh_*_pipe.vhd`, the script generates the core as well.
+- Voters: always `vote(r, Bypass(copy))` or `tmrVote(X, Bypass(copy))` into a signal with `dont_touch`. Without
+  _Bypass_, Vivado merges the voters of the copies, and distributed TMR does not protect against configuration upsets.
 - Test all modes: `python3 run.py --tmr NONE|LOCAL|DISTRIBUTED|SINGLE_RAM` (from `sim`, default `NONE`).
 - The VHDL libraries are `osh` and `osh_tb`. These names keep `olo` on purpose: the Python packages (`olo_fix`,
   `olo_base_rs`) with their models, the FuseSoC cores and the verification components (`test/tb`). Everything else has
