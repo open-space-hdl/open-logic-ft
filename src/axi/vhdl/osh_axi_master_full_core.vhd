@@ -236,47 +236,34 @@ architecture rtl of osh_axi_master_full_core is
 
     function tmrVote (a, b, c : WriteCmdFsm_t) return WriteCmdFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return WriteCmdFsm_t'val(tmrVote(WriteCmdFsm_t'pos(a), WriteCmdFsm_t'pos(b), WriteCmdFsm_t'pos(c)));
     end function;
 
     function tmrVote (a, b, c : WriteWconvFsm_t) return WriteWconvFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return WriteWconvFsm_t'val(tmrVote(WriteWconvFsm_t'pos(a), WriteWconvFsm_t'pos(b), WriteWconvFsm_t'pos(c)));
     end function;
 
     function tmrVote (a, b, c : WriteAlignFsm_t) return WriteAlignFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return WriteAlignFsm_t'val(tmrVote(WriteAlignFsm_t'pos(a), WriteAlignFsm_t'pos(b), WriteAlignFsm_t'pos(c)));
     end function;
 
     function tmrVote (a, b, c : ReadCmdFsm_t) return ReadCmdFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return ReadCmdFsm_t'val(tmrVote(ReadCmdFsm_t'pos(a), ReadCmdFsm_t'pos(b), ReadCmdFsm_t'pos(c)));
     end function;
 
     function tmrVote (a, b, c : ReadDataFsm_t) return ReadDataFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return ReadDataFsm_t'val(tmrVote(ReadDataFsm_t'pos(a), ReadDataFsm_t'pos(b), ReadDataFsm_t'pos(c)));
     end function;
 
-    function vote (Regs : TwoProcess_t) return TwoProcess_r is
+    function vote (
+        Regs   : TwoProcess_t;
+        Bypass : std_logic) return TwoProcess_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -386,11 +373,22 @@ architecture rtl of osh_axi_master_full_core is
     attribute syn_preserve of r               : signal is KeepInt_c;
     attribute syn_keep of r_vote, r_next      : signal is KeepInt_c;
 
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_axi_master_full_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -- *** Assertions ***
     assert isPower2(AxiDataWidth_g/8)
@@ -411,7 +409,7 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        r_vote(copy) <= vote(r);
+        r_vote(copy) <= vote(r, Bypass(copy));
 
         -- *** Combinatorial Process ***
         p_comb : process (all) is

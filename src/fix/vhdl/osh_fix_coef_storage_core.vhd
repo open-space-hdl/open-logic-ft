@@ -105,9 +105,11 @@ architecture rtl of osh_fix_coef_storage_core is
 
     type TwoProcess_t is array (natural range <>) of TwoProcess_r;
 
-    function vote (Regs : TwoProcess_t) return TwoProcess_r is
+    function vote (
+        Regs   : TwoProcess_t;
+        Bypass : std_logic) return TwoProcess_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -131,11 +133,30 @@ architecture rtl of osh_fix_coef_storage_core is
     attribute syn_preserve of r               : signal is KeepInt_c;
     attribute syn_keep of r_vote, r_next      : signal is KeepInt_c;
 
+    -- Voted values, one element per copy of the logic
+    signal Coef_RdData_Vote : tmr_slv_t(Tmr_g'range)(Width_c - 1 downto 0);
+    signal Cfg_RdData_Vote  : tmr_slv_t(Tmr_g'range)(Width_c - 1 downto 0);
+
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of Coef_RdData_Vote, Cfg_RdData_Vote : signal is Keep_c;
+    attribute syn_keep of Coef_RdData_Vote, Cfg_RdData_Vote   : signal is KeepInt_c;
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_fix_coef_storage_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -- *** Assertions ***
     -- synthesis translate_off
@@ -193,12 +214,15 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        r_vote(copy) <= vote(r);
+        r_vote(copy) <= vote(r, Bypass(copy));
 
         -- *** Read Data ***
         -- The content of the memories is not corrected. It is voted once per copy of the logic after the read.
-        Coef_RdData(copy) <= tmrVote(MemCoef_RdData);
-        Cfg_RdData(copy)  <= tmrVote(MemCfg_RdData) when RamReadback_g else (others => '0');
+        Coef_RdData_Vote(copy) <= tmrVote(MemCoef_RdData, Bypass(copy));
+        Cfg_RdData_Vote(copy)  <= tmrVote(MemCfg_RdData, Bypass(copy));
+
+        Coef_RdData(copy) <= Coef_RdData_Vote(copy);
+        Cfg_RdData(copy)  <= Cfg_RdData_Vote(copy) when RamReadback_g else (others => '0');
 
         -- *** Read Valid ***
         -- The read data registers are memory: they are neither reset nor triplicated for local TMR.

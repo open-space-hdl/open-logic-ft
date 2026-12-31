@@ -99,9 +99,11 @@ architecture rtl of osh_base_ram_sdp_core is
 
     type TwoProcess_t is array (natural range <>) of TwoProcess_r;
 
-    function vote (Regs : TwoProcess_t) return TwoProcess_r is
+    function vote (
+        Regs   : TwoProcess_t;
+        Bypass : std_logic) return TwoProcess_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -124,11 +126,29 @@ architecture rtl of osh_base_ram_sdp_core is
     attribute syn_preserve of r               : signal is KeepInt_c;
     attribute syn_keep of r_vote, r_next      : signal is KeepInt_c;
 
+    -- Voted values, one element per copy of the logic
+    signal Rd_Data_Vote : tmr_slv_t(Tmr_g'range)(Width_g - 1 downto 0);
+
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of Rd_Data_Vote : signal is Keep_c;
+    attribute syn_keep of Rd_Data_Vote   : signal is KeepInt_c;
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_base_ram_sdp_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -- Assertions
     assert (Width_g mod 8 = 0) or (not UseByteEnable_g)
@@ -226,11 +246,12 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        r_vote(copy) <= vote(r);
+        r_vote(copy) <= vote(r, Bypass(copy));
 
         -- *** Read Data ***
         -- The content of the RAMs is not corrected. It is voted once per copy of the logic after the read.
-        Rd_Data(copy) <= tmrVote(RamRdData);
+        Rd_Data_Vote(copy) <= tmrVote(RamRdData, Bypass(copy));
+        Rd_Data(copy)      <= Rd_Data_Vote(copy);
 
         -- *** Read Valid ***
         -- The read data registers are memory: they are neither reset nor triplicated for local TMR. Every other

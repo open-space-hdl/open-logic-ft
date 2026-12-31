@@ -56,6 +56,15 @@ package osh_base_pkg_tmr is
     function tmrVote (Copies : tmr_sl_t) return std_logic;
     function tmrVote (Copies : tmr_slv_t) return std_logic_vector;
 
+    -- Same for logic that exists once per copy. The voter of each copy needs its own Bypass from
+    -- osh_base_private_tmr_bypass, otherwise synthesis merges the voters of the copies.
+    function tmrVote (
+        Copies : tmr_sl_t;
+        Bypass : std_logic) return std_logic;
+    function tmrVote (
+        Copies : tmr_slv_t;
+        Bypass : std_logic) return std_logic_vector;
+
     -- Bitwise majority of three values. The result has the index range of a.
     function tmrVote (a, b, c : std_logic) return std_logic;
     function tmrVote (a, b, c : std_logic_vector) return std_logic_vector;
@@ -121,6 +130,28 @@ package body osh_base_pkg_tmr is
         constant L_c : natural := Copies'low;
     begin
         if Copies'length = 1 then
+            return Copies(L_c);
+        end if;
+        return tmrVote(Copies(L_c), Copies(L_c + 1), Copies(L_c + 2));
+    end function;
+
+    function tmrVote (
+        Copies : tmr_sl_t;
+        Bypass : std_logic) return std_logic is
+        constant L_c : natural := Copies'low;
+    begin
+        if Copies'length = 1 or Bypass = '1' then
+            return Copies(L_c);
+        end if;
+        return tmrVote(Copies(L_c), Copies(L_c + 1), Copies(L_c + 2));
+    end function;
+
+    function tmrVote (
+        Copies : tmr_slv_t;
+        Bypass : std_logic) return std_logic_vector is
+        constant L_c : natural := Copies'low;
+    begin
+        if Copies'length = 1 or Bypass = '1' then
             return Copies(L_c);
         end if;
         return tmrVote(Copies(L_c), Copies(L_c + 1), Copies(L_c + 2));

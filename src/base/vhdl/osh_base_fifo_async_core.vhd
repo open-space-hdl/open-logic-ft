@@ -131,9 +131,11 @@ architecture rtl of osh_base_fifo_async_core is
 
     type TwoProcessIn_t is array (natural range <>) of TwoProcessIn_r;
 
-    function vote (Regs : TwoProcessIn_t) return TwoProcessIn_r is
+    function vote (
+        Regs   : TwoProcessIn_t;
+        Bypass : std_logic) return TwoProcessIn_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -153,9 +155,11 @@ architecture rtl of osh_base_fifo_async_core is
 
     type TwoProcessOut_t is array (natural range <>) of TwoProcessOut_r;
 
-    function vote (Regs : TwoProcessOut_t) return TwoProcessOut_r is
+    function vote (
+        Regs   : TwoProcessOut_t;
+        Bypass : std_logic) return TwoProcessOut_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -194,11 +198,22 @@ architecture rtl of osh_base_fifo_async_core is
     attribute syn_keep of ri_vote, ri_next       : signal is KeepInt_c;
     attribute syn_keep of ro_vote, ro_next       : signal is KeepInt_c;
 
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_base_fifo_async_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     assert log2(Depth_g) = log2ceil(Depth_g)
         report errorMessage(EntityName_c, "only power of two Depth_g is allowed")
@@ -206,8 +221,8 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        ri_vote(copy) <= vote(ri);
-        ro_vote(copy) <= vote(ro);
+        ri_vote(copy) <= vote(ri, Bypass(copy));
+        ro_vote(copy) <= vote(ro, Bypass(copy));
 
         p_comb : process (all) is
             variable ci, vi    : TwoProcessIn_r;

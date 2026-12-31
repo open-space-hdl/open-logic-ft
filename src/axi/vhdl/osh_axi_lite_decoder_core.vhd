@@ -146,23 +146,19 @@ architecture rtl of osh_axi_lite_decoder_core is
 
     function tmrVote (a, b, c : WrFsm_t) return WrFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return WrFsm_t'val(tmrVote(WrFsm_t'pos(a), WrFsm_t'pos(b), WrFsm_t'pos(c)));
     end function;
 
     function tmrVote (a, b, c : RdFsm_t) return RdFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return RdFsm_t'val(tmrVote(RdFsm_t'pos(a), RdFsm_t'pos(b), RdFsm_t'pos(c)));
     end function;
 
-    function vote (Regs : TwoProcess_t) return TwoProcess_r is
+    function vote (
+        Regs   : TwoProcess_t;
+        Bypass : std_logic) return TwoProcess_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -213,11 +209,22 @@ architecture rtl of osh_axi_lite_decoder_core is
     attribute syn_preserve of r               : signal is KeepInt_c;
     attribute syn_keep of r_vote, r_next      : signal is KeepInt_c;
 
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_axi_lite_decoder_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -----------------------------------------------------------------------------------------------
     -- Assertions
@@ -232,7 +239,7 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        r_vote(copy) <= vote(r);
+        r_vote(copy) <= vote(r, Bypass(copy));
 
         -------------------------------------------------------------------------------------------
         -- Combinatorial Process

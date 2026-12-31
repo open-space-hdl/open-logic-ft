@@ -82,9 +82,11 @@ architecture rtl of osh_intf_clk_meas_core is
 
     type TwoProcess_t is array (natural range <>) of TwoProcess_r;
 
-    function vote (Regs : TwoProcess_t) return TwoProcess_r is
+    function vote (
+        Regs   : TwoProcess_t;
+        Bypass : std_logic) return TwoProcess_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -101,9 +103,11 @@ architecture rtl of osh_intf_clk_meas_core is
 
     type TwoProcessTest_t is array (natural range <>) of TwoProcessTest_r;
 
-    function vote (Regs : TwoProcessTest_t) return TwoProcessTest_r is
+    function vote (
+        Regs   : TwoProcessTest_t;
+        Bypass : std_logic) return TwoProcessTest_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -142,11 +146,22 @@ architecture rtl of osh_intf_clk_meas_core is
     attribute syn_keep of r_vote, r_next         : signal is KeepInt_c;
     attribute syn_keep of rt_vote, rt_next       : signal is KeepInt_c;
 
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_intf_clk_meas_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     assert ClkFrequency_g >= 100.0
         report errorMessage(EntityName_c, "ClkFrequency_g must >= 100 Hz")
@@ -158,8 +173,8 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        r_vote(copy)  <= vote(r);
-        rt_vote(copy) <= vote(rt);
+        r_vote(copy)  <= vote(r, Bypass(copy));
+        rt_vote(copy) <= vote(rt, Bypass(copy));
 
         -- *** Control Logic ***
         p_comb : process (all) is

@@ -49,17 +49,42 @@ architecture rtl of osh_fix_private_cordic_rot_input_core is
     -- *** TMR ***
     constant RegCopies_c : positive := tmrRegCopies(Tmr_g);
     constant Keep_c      : boolean  := RegCopies_c > 1;
+    constant KeepInt_c   : integer  := choose(Keep_c, 1, 0);
 
     -- Outputs of the pipelines
     signal Pipe_Out_Valid : tmr_sl_t(0 to RegCopies_c - 1);
     signal Pipe_Out_Mag   : tmr_slv_t(0 to RegCopies_c - 1)(fixFmtWidthFromString(IntXyFmt_g) - 1 downto 0);
     signal Pipe_Out_Ang   : tmr_slv_t(0 to RegCopies_c - 1)(fixFmtWidthFromString(InAngFmt_g) - 1 downto 0);
 
+    -- Voted outputs
+    signal Out_Valid_Vote : tmr_sl_t(Tmr_g'range);
+    signal Out_Mag_Vote   : tmr_slv_t(Tmr_g'range)(fixFmtWidthFromString(IntXyFmt_g) - 1 downto 0);
+    signal Out_Ang_Vote   : tmr_slv_t(Tmr_g'range)(fixFmtWidthFromString(InAngFmt_g) - 1 downto 0);
+
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of Out_Valid_Vote : signal is Keep_c;
+    attribute dont_touch of Out_Mag_Vote   : signal is Keep_c;
+    attribute dont_touch of Out_Ang_Vote   : signal is Keep_c;
+    attribute syn_keep of Out_Valid_Vote   : signal is KeepInt_c;
+    attribute syn_keep of Out_Mag_Vote     : signal is KeepInt_c;
+    attribute syn_keep of Out_Ang_Vote     : signal is KeepInt_c;
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_fix_private_cordic_rot_input_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     g_pipe : for i in 0 to RegCopies_c - 1 generate
         -- Copy of the logic that feeds this pipeline
@@ -94,9 +119,13 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        Out_Valid(copy) <= tmrVote(Pipe_Out_Valid);
-        Out_Mag(copy)   <= tmrVote(Pipe_Out_Mag);
-        Out_Ang(copy)   <= tmrVote(Pipe_Out_Ang);
+        Out_Valid_Vote(copy) <= tmrVote(Pipe_Out_Valid, Bypass(copy));
+        Out_Mag_Vote(copy)   <= tmrVote(Pipe_Out_Mag, Bypass(copy));
+        Out_Ang_Vote(copy)   <= tmrVote(Pipe_Out_Ang, Bypass(copy));
+
+        Out_Valid(copy) <= Out_Valid_Vote(copy);
+        Out_Mag(copy)   <= Out_Mag_Vote(copy);
+        Out_Ang(copy)   <= Out_Ang_Vote(copy);
 
     end generate;
 

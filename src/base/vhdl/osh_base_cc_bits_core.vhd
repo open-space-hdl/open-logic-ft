@@ -27,6 +27,7 @@ library ieee;
     use ieee.numeric_std.all;
 
 library work;
+    use work.osh_base_pkg_math.all;
     use work.osh_base_pkg_attribute.all;
     use work.osh_base_pkg_tmr.all;
 
@@ -59,6 +60,7 @@ architecture struct of osh_base_cc_bits_core is
     -- *** TMR ***
     constant RegCopies_c : positive := tmrRegCopies(Tmr_g);
     constant Keep_c      : boolean  := RegCopies_c > 1;
+    constant KeepInt_c   : integer  := choose(Keep_c, 1, 0);
 
     type SyncStages_t is array (0 to SyncStages_g - 2) of std_logic_vector(Width_g - 1 downto 0);
 
@@ -71,11 +73,29 @@ architecture struct of osh_base_cc_bits_core is
     attribute dont_touch of In_Clk_Sig : signal is DontTouch_SuppressChanges_c;
     attribute keep of In_Clk_Sig       : signal is Keep_SuppressChanges_c;
 
+    -- Voted values, one element per copy of the logic
+    signal Out_Data_Vote : tmr_slv_t(Tmr_g'range)(Width_g - 1 downto 0);
+
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of Out_Data_Vote : signal is Keep_c;
+    attribute syn_keep of Out_Data_Vote   : signal is KeepInt_c;
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_base_cc_bits_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     In_Clk_Sig <= In_Clk;
 
@@ -154,7 +174,8 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        Out_Data(copy) <= tmrVote(ChainOut);
+        Out_Data_Vote(copy) <= tmrVote(ChainOut, Bypass(copy));
+        Out_Data(copy)      <= Out_Data_Vote(copy);
 
     end generate;
 

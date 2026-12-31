@@ -137,7 +137,7 @@ def parse_pipe(path):
 def pipe_core(path):
     """Core of a _pipe entity: one pipeline per copy of the registers, voted at the output"""
     name, generics, ports, header, uses = parse_pipe(path)
-    items, signals, portmap, votes = [], [], [], []
+    items, signals, voted, portmap, votes, outputs = [], [], [], [], [], []
     for port, direction, typ, default in ports:
         if port == "Clk" or port.endswith("_Clk"):
             items.append((port, f"{direction:<6}{typ}", default))
@@ -149,8 +149,10 @@ def pipe_core(path):
             portmap.append((port, f"{port}(Src_c)"))
         else:
             signals.append((f"Pipe_{port}", array.format("0 to RegCopies_c - 1")))
+            voted.append((f"{port}_Vote", array.format(RANGE)))
             portmap.append((port, f"Pipe_{port}(i)"))
-            votes.append((f"{port}(copy)", f"tmrVote(Pipe_{port})"))
+            votes.append((f"{port}_Vote(copy)", f"tmrVote(Pipe_{port}, Bypass(copy))"))
+            outputs.append((f"{port}(copy)", f"{port}_Vote(copy)"))
     for package in ("math", "attribute", "tmr"):
         use = f"use work.osh_base_pkg_{package}.all;"
         if use not in uses:
@@ -168,13 +170,24 @@ def pipe_core(path):
            "    -- *** TMR ***",
            "    constant RegCopies_c : positive := tmrRegCopies(Tmr_g);",
            "    constant Keep_c      : boolean  := RegCopies_c > 1;",
+           "    constant KeepInt_c   : integer  := choose(Keep_c, 1, 0);",
            "",
            "    -- Outputs of the pipelines",
            *(f"    signal {signal:<{width}} : {typ};" for signal, typ in signals), "",
+           "    -- Voted outputs",
+           *(f"    signal {signal:<{width}} : {typ};" for signal, typ in voted), "",
+           "    -- Synthesis attributes - keep the voted values apart (no effect without TMR)",
+           *(f"    attribute dont_touch of {signal:<{width}} : signal is Keep_c;" for signal, _ in voted),
+           *(f"    attribute syn_keep of {signal:<{width}}   : signal is KeepInt_c;" for signal, _ in voted), "",
+           "    -- Always '0', keeps the voters of the copies apart",
+           "    signal Bypass : tmr_sl_t(Tmr_g'range);", "",
            "begin", "",
            "    assert tmrModeValid(Tmr_g)",
            f'        report "{name}_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"',
            "        severity failure;", "",
+           "    i_bypass : entity work.osh_base_private_tmr_bypass",
+           "        generic map (", associate([("Tmr_g", "Tmr_g")]), "        )",
+           "        port map (", associate([("Bypass", "Bypass")]), "        );", "",
            "    g_pipe : for i in 0 to RegCopies_c - 1 generate",
            "        -- Copy of the logic that feeds this pipeline",
            "        constant Src_c : natural := i mod Tmr_g'length;", "",
@@ -188,7 +201,8 @@ def pipe_core(path):
         out += ["            generic map (", associate([(g[0], g[0]) for g in generics], 16), "            )"]
     out += ["            port map (", associate(portmap, 16), "            );", "", "    end generate;", "",
             "    g_copy : for copy in Tmr_g'range generate", "",
-            *("    " + line for line in assign(votes)), "", "    end generate;", "", "end architecture;", ""]
+            *("    " + line for line in assign(votes)), "", *("    " + line for line in assign(outputs)), "",
+            "    end generate;", "", "end architecture;", ""]
     return f"{name}_core", "\n".join(out)
 
 

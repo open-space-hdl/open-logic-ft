@@ -82,11 +82,22 @@ architecture rtl of osh_base_latency_comp_core is
     signal In_Beat  : tmr_sl_t(Tmr_g'range);
     signal Out_Beat : tmr_sl_t(Tmr_g'range);
 
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_base_latency_comp_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -- *** Assertions ***
     assert compareNoCase(Mode_g, "DYNAMIC") or compareNoCase(Mode_g, "FIXED_CYCLES")
@@ -110,9 +121,11 @@ begin
 
         type TwoProcess_t is array (natural range <>) of TwoProcess_r;
 
-        function vote (Regs : TwoProcess_t) return TwoProcess_r is
+        function vote (
+            Regs   : TwoProcess_t;
+            Bypass : std_logic) return TwoProcess_r is
         begin
-            if Regs'length = 1 then
+            if Regs'length = 1 or Bypass = '1' then
                 return Regs(0);
             end if;
             return (
@@ -163,7 +176,7 @@ begin
 
         g_copy : for copy in Tmr_g'range generate
 
-            r_vote(copy) <= vote(r);
+            r_vote(copy) <= vote(r, Bypass(copy));
 
             -- Error Detection
             p_comb : process (all) is
@@ -233,9 +246,11 @@ begin
 
         type TwoProcess_t is array (natural range <>) of TwoProcess_r;
 
-        function vote (Regs : TwoProcess_t) return TwoProcess_r is
+        function vote (
+            Regs   : TwoProcess_t;
+            Bypass : std_logic) return TwoProcess_r is
         begin
-            if Regs'length = 1 then
+            if Regs'length = 1 or Bypass = '1' then
                 return Regs(0);
             end if;
             return (
@@ -266,7 +281,7 @@ begin
 
         g_copy : for copy in Tmr_g'range generate
 
-            r_vote(copy) <= vote(r);
+            r_vote(copy) <= vote(r, Bypass(copy));
 
             -- Input assembly
             InData(copy)(Width_g-1 downto 0) <= In_Data(copy);

@@ -119,10 +119,7 @@ architecture rtl of osh_base_private_rs_dec_kes_core is
 
     function tmrVote (a, b, c : BlkFsm_t) return BlkFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return BlkFsm_t'val(tmrVote(BlkFsm_t'pos(a), BlkFsm_t'pos(b), BlkFsm_t'pos(c)));
     end function;
 
     function tmrVote (a, b, c : Syndromes_t) return Syndromes_t is
@@ -138,10 +135,7 @@ architecture rtl of osh_base_private_rs_dec_kes_core is
 
     function tmrVote (a, b, c : RiFsm_t) return RiFsm_t is
     begin
-        if a = b then
-            return a;
-        end if;
-        return c;
+        return RiFsm_t'val(tmrVote(RiFsm_t'pos(a), RiFsm_t'pos(b), RiFsm_t'pos(c)));
     end function;
 
     function tmrVote (a, b, c : Pe_t) return Pe_t is
@@ -155,9 +149,11 @@ architecture rtl of osh_base_private_rs_dec_kes_core is
         return Result_v;
     end function;
 
-    function vote (Regs : TwoProcess_t) return TwoProcess_r is
+    function vote (
+        Regs   : TwoProcess_t;
+        Bypass : std_logic) return TwoProcess_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -199,15 +195,26 @@ architecture rtl of osh_base_private_rs_dec_kes_core is
     attribute syn_preserve of r               : signal is KeepInt_c;
     attribute syn_keep of r_vote, r_next      : signal is KeepInt_c;
 
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_base_private_rs_dec_kes_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
 
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
+
     g_copy : for copy in Tmr_g'range generate
 
-        r_vote(copy) <= vote(r);
+        r_vote(copy) <= vote(r, Bypass(copy));
 
         -- *** Combinatorial Process ***
         p_comb : process (all) is

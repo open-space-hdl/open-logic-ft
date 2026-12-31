@@ -15,6 +15,7 @@ library ieee;
     use ieee.numeric_std.all;
 
 library work;
+    use work.osh_base_pkg_math.all;
     use work.osh_base_pkg_attribute.all;
     use work.osh_base_pkg_tmr.all;
     use work.osh_base_pkg_string.all;

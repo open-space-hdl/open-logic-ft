@@ -183,11 +183,22 @@ architecture rtl of osh_fix_cordic_rot_core is
     signal Y       : tmr_slv_t(Tmr_g'range)(cl_fix_width(IntXyFmt_c)-1 downto 0);
     signal Quad    : tmr_slv_t(Tmr_g'range)(1 downto 0);
 
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_fix_cordic_rot_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -- *** Assertions ***
     assert InMagFmt_c.S = 0
@@ -274,9 +285,11 @@ begin
 
         type TwoProcess_t is array (natural range <>) of TwoProcess_r;
 
-        function vote (Regs : TwoProcess_t) return TwoProcess_r is
+        function vote (
+            Regs   : TwoProcess_t;
+            Bypass : std_logic) return TwoProcess_r is
         begin
-            if Regs'length = 1 then
+            if Regs'length = 1 or Bypass = '1' then
                 return Regs(0);
             end if;
             return (
@@ -316,7 +329,7 @@ begin
 
         g_copy : for copy in Tmr_g'range generate
 
-            r_vote(copy) <= vote(r);
+            r_vote(copy) <= vote(r, Bypass(copy));
 
             -- *** Combinatorial Process ***
             p_comb : process (all) is

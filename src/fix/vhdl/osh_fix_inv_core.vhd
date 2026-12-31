@@ -47,16 +47,38 @@ architecture rtl of osh_fix_inv_core is
     -- *** TMR ***
     constant RegCopies_c : positive := tmrRegCopies(Tmr_g);
     constant Keep_c      : boolean  := RegCopies_c > 1;
+    constant KeepInt_c   : integer  := choose(Keep_c, 1, 0);
 
     -- Outputs of the pipelines
     signal Pipe_Out_Valid  : tmr_sl_t(0 to RegCopies_c - 1);
     signal Pipe_Out_Result : tmr_slv_t(0 to RegCopies_c - 1)(fixFmtWidthFromString(OutFmt_g) - 1 downto 0);
+
+    -- Voted outputs
+    signal Out_Valid_Vote  : tmr_sl_t(Tmr_g'range);
+    signal Out_Result_Vote : tmr_slv_t(Tmr_g'range)(fixFmtWidthFromString(OutFmt_g) - 1 downto 0);
+
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of Out_Valid_Vote  : signal is Keep_c;
+    attribute dont_touch of Out_Result_Vote : signal is Keep_c;
+    attribute syn_keep of Out_Valid_Vote    : signal is KeepInt_c;
+    attribute syn_keep of Out_Result_Vote   : signal is KeepInt_c;
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
 
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_fix_inv_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     g_pipe : for i in 0 to RegCopies_c - 1 generate
         -- Copy of the logic that feeds this pipeline
@@ -90,8 +112,11 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        Out_Valid(copy)  <= tmrVote(Pipe_Out_Valid);
-        Out_Result(copy) <= tmrVote(Pipe_Out_Result);
+        Out_Valid_Vote(copy)  <= tmrVote(Pipe_Out_Valid, Bypass(copy));
+        Out_Result_Vote(copy) <= tmrVote(Pipe_Out_Result, Bypass(copy));
+
+        Out_Valid(copy)  <= Out_Valid_Vote(copy);
+        Out_Result(copy) <= Out_Result_Vote(copy);
 
     end generate;
 

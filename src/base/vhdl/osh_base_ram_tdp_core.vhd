@@ -105,9 +105,11 @@ architecture rtl of osh_base_ram_tdp_core is
 
     type TwoProcessA_t is array (natural range <>) of TwoProcessA_r;
 
-    function vote (Regs : TwoProcessA_t) return TwoProcessA_r is
+    function vote (
+        Regs   : TwoProcessA_t;
+        Bypass : std_logic) return TwoProcessA_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -129,9 +131,11 @@ architecture rtl of osh_base_ram_tdp_core is
 
     type TwoProcessB_t is array (natural range <>) of TwoProcessB_r;
 
-    function vote (Regs : TwoProcessB_t) return TwoProcessB_r is
+    function vote (
+        Regs   : TwoProcessB_t;
+        Bypass : std_logic) return TwoProcessB_r is
     begin
-        if Regs'length = 1 then
+        if Regs'length = 1 or Bypass = '1' then
             return Regs(0);
         end if;
         return (
@@ -159,11 +163,30 @@ architecture rtl of osh_base_ram_tdp_core is
     attribute syn_keep of ra_vote, ra_next       : signal is KeepInt_c;
     attribute syn_keep of rb_vote, rb_next       : signal is KeepInt_c;
 
+    -- Voted values, one element per copy of the logic
+    signal A_RdData_Vote : tmr_slv_t(Tmr_g'range)(Width_g - 1 downto 0);
+    signal B_RdData_Vote : tmr_slv_t(Tmr_g'range)(Width_g - 1 downto 0);
+
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of A_RdData_Vote, B_RdData_Vote : signal is Keep_c;
+    attribute syn_keep of A_RdData_Vote, B_RdData_Vote   : signal is KeepInt_c;
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_base_ram_tdp_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -- Assertions
     assert (Width_g mod 8 = 0) or (not UseByteEnable_g)
@@ -269,13 +292,15 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        ra_vote(copy) <= vote(ra);
-        rb_vote(copy) <= vote(rb);
+        ra_vote(copy) <= vote(ra, Bypass(copy));
+        rb_vote(copy) <= vote(rb, Bypass(copy));
 
         -- *** Read Data ***
         -- The content of the RAMs is not corrected. It is voted once per copy of the logic after the read.
-        A_RdData(copy) <= tmrVote(RamARdData);
-        B_RdData(copy) <= tmrVote(RamBRdData);
+        A_RdData_Vote(copy) <= tmrVote(RamARdData, Bypass(copy));
+        B_RdData_Vote(copy) <= tmrVote(RamBRdData, Bypass(copy));
+        A_RdData(copy)      <= A_RdData_Vote(copy);
+        B_RdData(copy)      <= B_RdData_Vote(copy);
 
         -- *** Read Valid ***
         -- The read data registers are memory: they are neither reset nor triplicated for local TMR.

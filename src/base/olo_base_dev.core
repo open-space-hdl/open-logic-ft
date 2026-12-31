@@ -101,6 +101,7 @@ filesets:
       - "vhdl/osh_base_private_ram_tdp_nobe.vhd"
       - "vhdl/osh_base_private_rs_dec_kes_core.vhd"
       - "vhdl/osh_base_private_rs_dec_syndrome_core.vhd"
+      - "vhdl/osh_base_private_tmr_bypass.vhd"
       - "vhdl/osh_base_ram_sdp.vhd"
       - "vhdl/osh_base_ram_sdp_core.vhd"
       - "vhdl/osh_base_ram_sdp_dtmr.vhd"

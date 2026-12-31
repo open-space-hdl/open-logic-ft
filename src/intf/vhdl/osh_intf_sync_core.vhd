@@ -25,6 +25,7 @@ library ieee;
     use ieee.numeric_std.all;
 
 library work;
+    use work.osh_base_pkg_math.all;
     use work.osh_base_pkg_attribute.all;
     use work.osh_base_pkg_tmr.all;
 
@@ -58,6 +59,7 @@ architecture struct of osh_intf_sync_core is
     -- *** TMR ***
     constant RegCopies_c : positive := tmrRegCopies(Tmr_g);
     constant Keep_c      : boolean  := RegCopies_c > 1;
+    constant KeepInt_c   : integer  := choose(Keep_c, 1, 0);
 
     -- Types
     type SyncStages_t is array(0 to SyncStages_g - 2) of std_logic_vector(Width_g - 1 downto 0);
@@ -65,11 +67,29 @@ architecture struct of osh_intf_sync_core is
     -- Outputs of the synchronizer chains
     signal ChainOut : tmr_slv_t(0 to RegCopies_c - 1)(Width_g - 1 downto 0);
 
+    -- Voted values, one element per copy of the logic
+    signal DataSync_Vote : tmr_slv_t(Tmr_g'range)(Width_g - 1 downto 0);
+
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of DataSync_Vote : signal is Keep_c;
+    attribute syn_keep of DataSync_Vote   : signal is KeepInt_c;
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_intf_sync_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -- *** Synchronizer chains ***
     -- There is one complete chain per copy of the registers. There is no logic between the registers of a
@@ -132,7 +152,8 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        DataSync(copy) <= tmrVote(ChainOut);
+        DataSync_Vote(copy) <= tmrVote(ChainOut, Bypass(copy));
+        DataSync(copy)      <= DataSync_Vote(copy);
 
     end generate;
 

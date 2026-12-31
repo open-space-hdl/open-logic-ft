@@ -77,15 +77,32 @@ architecture struct of osh_base_cc_reset_core is
     signal RstRqstB2A_Vote : tmr_slv_t(Tmr_g'range)(0 downto 0);
     signal RstRqstA2B_Vote : tmr_slv_t(Tmr_g'range)(0 downto 0);
 
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of RstALatch_Vote, RstBLatch_Vote   : signal is Keep_c;
+    attribute dont_touch of RstRqstB2A_Vote, RstRqstA2B_Vote : signal is Keep_c;
+    attribute syn_keep of RstALatch_Vote, RstBLatch_Vote     : signal is KeepInt_c;
+    attribute syn_keep of RstRqstB2A_Vote, RstRqstA2B_Vote   : signal is KeepInt_c;
+
     -- Acknowledges
     signal RstAckB2A : tmr_slv_t(Tmr_g'range)(0 downto 0);
     signal RstAckA2B : tmr_slv_t(Tmr_g'range)(0 downto 0);
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
 
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_base_cc_reset_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     -- *** Latches and synchronizer chains ***
     -- Every chain is set asynchronously by the latch of the same copy, without a voter in between. An upset
@@ -174,10 +191,10 @@ begin
     g_copy : for copy in Tmr_g'range generate
 
         -- *** Voters and outputs ***
-        RstALatch_Vote(copy)     <= tmrVote(RstALatch);
-        RstBLatch_Vote(copy)     <= tmrVote(RstBLatch);
-        RstRqstB2A_Vote(copy)(0) <= tmrVote(ChainOutA);
-        RstRqstA2B_Vote(copy)(0) <= tmrVote(ChainOutB);
+        RstALatch_Vote(copy)     <= tmrVote(RstALatch, Bypass(copy));
+        RstBLatch_Vote(copy)     <= tmrVote(RstBLatch, Bypass(copy));
+        RstRqstB2A_Vote(copy)(0) <= tmrVote(ChainOutA, Bypass(copy));
+        RstRqstA2B_Vote(copy)(0) <= tmrVote(ChainOutB, Bypass(copy));
 
         A_RstOut(copy) <= RstALatch_Vote(copy) or RstRqstB2A_Vote(copy)(0);
         B_RstOut(copy) <= RstBLatch_Vote(copy) or RstRqstA2B_Vote(copy)(0);

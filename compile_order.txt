@@ -9,6 +9,7 @@ src/base/vhdl/osh_base_private_ram_tdp_nobe.vhd
 src/base/vhdl/osh_base_private_ram_sp_nobe.vhd
 src/base/vhdl/osh_base_private_ram_sdp_nobe.vhd
 src/base/vhdl/osh_base_pkg_tmr.vhd
+src/base/vhdl/osh_base_private_tmr_bypass.vhd
 src/intf/vhdl/osh_intf_sync_core.vhd
 src/intf/vhdl/osh_intf_sync_dtmr.vhd
 src/intf/vhdl/osh_intf_sync.vhd

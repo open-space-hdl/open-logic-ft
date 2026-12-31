@@ -59,6 +59,7 @@ architecture rtl of osh_fix_cplx_addsub_core is
     -- *** TMR ***
     constant RegCopies_c : positive := tmrRegCopies(Tmr_g);
     constant Keep_c      : boolean  := RegCopies_c > 1;
+    constant KeepInt_c   : integer  := choose(Keep_c, 1, 0);
 
     -- Outputs of the pipelines
     signal Pipe_Out_Valid : tmr_sl_t(0 to RegCopies_c - 1);
@@ -67,11 +68,41 @@ architecture rtl of osh_fix_cplx_addsub_core is
     signal Pipe_Out_IQ    : tmr_slv_t(0 to RegCopies_c - 1)(fixFmtWidthFromString(ResultFmt_g) - 1 downto 0);
     signal Pipe_Out_Last  : tmr_sl_t(0 to RegCopies_c - 1);
 
+    -- Voted outputs
+    signal Out_Valid_Vote : tmr_sl_t(Tmr_g'range);
+    signal Out_I_Vote     : tmr_slv_t(Tmr_g'range)(fixFmtWidthFromString(ResultFmt_g) - 1 downto 0);
+    signal Out_Q_Vote     : tmr_slv_t(Tmr_g'range)(fixFmtWidthFromString(ResultFmt_g) - 1 downto 0);
+    signal Out_IQ_Vote    : tmr_slv_t(Tmr_g'range)(fixFmtWidthFromString(ResultFmt_g) - 1 downto 0);
+    signal Out_Last_Vote  : tmr_sl_t(Tmr_g'range);
+
+    -- Synthesis attributes - keep the voted values apart (no effect without TMR)
+    attribute dont_touch of Out_Valid_Vote : signal is Keep_c;
+    attribute dont_touch of Out_I_Vote     : signal is Keep_c;
+    attribute dont_touch of Out_Q_Vote     : signal is Keep_c;
+    attribute dont_touch of Out_IQ_Vote    : signal is Keep_c;
+    attribute dont_touch of Out_Last_Vote  : signal is Keep_c;
+    attribute syn_keep of Out_Valid_Vote   : signal is KeepInt_c;
+    attribute syn_keep of Out_I_Vote       : signal is KeepInt_c;
+    attribute syn_keep of Out_Q_Vote       : signal is KeepInt_c;
+    attribute syn_keep of Out_IQ_Vote      : signal is KeepInt_c;
+    attribute syn_keep of Out_Last_Vote    : signal is KeepInt_c;
+
+    -- Always '0', keeps the voters of the copies apart
+    signal Bypass : tmr_sl_t(Tmr_g'range);
+
 begin
 
     assert tmrModeValid(Tmr_g)
         report "osh_fix_cplx_addsub_core - Tmr_g must be TmrNone_c, TmrLocal_c or TmrDistributed_c"
         severity failure;
+
+    i_bypass : entity work.osh_base_private_tmr_bypass
+        generic map (
+            Tmr_g => Tmr_g
+        )
+        port map (
+            Bypass => Bypass
+        );
 
     g_pipe : for i in 0 to RegCopies_c - 1 generate
         -- Copy of the logic that feeds this pipeline
@@ -118,11 +149,17 @@ begin
 
     g_copy : for copy in Tmr_g'range generate
 
-        Out_Valid(copy) <= tmrVote(Pipe_Out_Valid);
-        Out_I(copy)     <= tmrVote(Pipe_Out_I);
-        Out_Q(copy)     <= tmrVote(Pipe_Out_Q);
-        Out_IQ(copy)    <= tmrVote(Pipe_Out_IQ);
-        Out_Last(copy)  <= tmrVote(Pipe_Out_Last);
+        Out_Valid_Vote(copy) <= tmrVote(Pipe_Out_Valid, Bypass(copy));
+        Out_I_Vote(copy)     <= tmrVote(Pipe_Out_I, Bypass(copy));
+        Out_Q_Vote(copy)     <= tmrVote(Pipe_Out_Q, Bypass(copy));
+        Out_IQ_Vote(copy)    <= tmrVote(Pipe_Out_IQ, Bypass(copy));
+        Out_Last_Vote(copy)  <= tmrVote(Pipe_Out_Last, Bypass(copy));
+
+        Out_Valid(copy) <= Out_Valid_Vote(copy);
+        Out_I(copy)     <= Out_I_Vote(copy);
+        Out_Q(copy)     <= Out_Q_Vote(copy);
+        Out_IQ(copy)    <= Out_IQ_Vote(copy);
+        Out_Last(copy)  <= Out_Last_Vote(copy);
 
     end generate;
 
